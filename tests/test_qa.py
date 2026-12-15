@@ -156,7 +156,8 @@ def test_quality_engine_fails_on_blank_pdf_pages(tmp_path: Path) -> None:
     pdf_path = root / "publication" / "pdf" / "article.pdf"
     blank_pdf = tmp_path / "with-blank-page.pdf"
     with pymupdf.open(pdf_path) as document:
-        document.new_page()
+        blank_page = document.new_page()
+        blank_page.insert_text((72, blank_page.rect.height - 20), "3 / 3")
         document.save(blank_pdf)
     blank_pdf.replace(pdf_path)
 

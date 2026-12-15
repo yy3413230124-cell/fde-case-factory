@@ -19,3 +19,11 @@
 - `legacy-skills/`：21 个旧 Harness Skills 与注册表/外部来源；仅作能力参考，不自动激活。
 - `legacy-standards/`：旧真实性、执行、安全、历史制作规范与操作手册；需与新 V1.0 基线映射。
 - `case-benchmarks/vehicle-review/`：V5.1 R2 G9 历史签收和 V5.2 教学文章候选，必须严格区分。
+
+- `ui-benchmarks/vehicle-review-v5.1-r2/`：V5.1 R2 的 UI 基准、报告和选定 Chromium 截图；历史签收身份与截图数量差异见审计清单。
+- `case-benchmarks/vehicle-review/`：V5.1 R2 案例证据与 V5.2 候选文章/工程/视觉材料；V5.2 的 G9/G10 仍 BLOCKED。
+- `negative-cases/vehicle-review-v5.2/`：六份 V5.2 规划/评审材料的负面案例索引镜像，与 case-benchmarks 中的同源文件字节一致。
+
+## 完整性账目
+
+当前共有 153 条迁移记录、141 个唯一源文件版本和 139 个唯一字节内容。12 组同源镜像、13 组重复 Git blob 内容均在 `docs/audit/asset-sha256-audit.json` 中列明。每项资产的来源、目标、Git blob SHA、SHA-256、字节数和许可边界以 `docs/audit/asset-manifest.json` 为准。

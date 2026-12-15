@@ -1,23 +1,23 @@
 {
-  "report_version": "1.1",
+  "report_version": "1.2",
   "source_repository": "yy3413230124-cell/fde-case-portfolio",
   "source_branch": "work-teaching-benchmarks",
   "source_commit": "b53310434ca0d75461b51c1b79a12b9ff3ce1e66",
   "destination_repository": "yy3413230124-cell/fde-case-factory",
   "destination_branch": "audit/first-asset-migration-2026-12-15",
-  "verified_at_destination_commit": "5fa0987bb1ec23ffac27f7d03d338862e0e0e800",
-  "method": "SHA-256 recomputed from raw base64-decoded Git blob bytes. For each source file, Git object SHA-1 was independently recomputed over `blob <byte-length>\\0<bytes>` and matched GitHub's source blob SHA. Destination Git blob SHA matched the same source blob SHA. Standard SHA-256 test vectors `abc` and `The quick brown fox jumps over the lazy dog` passed.",
+  "verified_at_destination_commit": "138c248ca680b8183ad6d5c1b0b2048aa136c376",
+  "method": "For all 153 migration records, source and destination Git tree blob SHAs and byte lengths were compared with the manifest. Raw source bytes were fetched as base64 and SHA-256 was recomputed from the decoded bytes using the complete standard 64-round-constant algorithm; the abc and quick-brown-fox test vectors passed. The 34 embedded city/factory provenance fileSha256 claims were individually checked against the recomputed source-byte hashes.",
   "summary": {
     "checked": 34,
     "match": 34,
     "mismatch": 0
   },
   "migration_integrity": {
-    "assets_checked": 95,
-    "source_blob_matches": 95,
-    "destination_blob_matches": 95,
-    "source_destination_sha256_matches": 95,
-    "byte_size_matches": 95
+    "assets_checked": 153,
+    "source_blob_matches": 153,
+    "destination_blob_matches": 153,
+    "source_destination_sha256_matches": 153,
+    "byte_size_matches": 153
   },
   "files": [
     {
@@ -361,5 +361,5 @@
       "status": "MATCH"
     }
   ],
-  "interpretation": "All 34 embedded fileSha256 claims match the current source bytes. No source provenance mismatch was found. The previous report was invalid because its SHA-256 implementation used an incomplete round-constant table; this corrected report supersedes it. Original city/provenance.json and factory/provenance.json files remain unchanged."
+  "interpretation": "All 34 embedded fileSha256 claims match the current source bytes. All 153 migration records have matching source/destination Git blob SHAs and byte lengths; after correcting 79 inaccurate manifest SHA-256 values, all 153 source/destination SHA-256 values match. The previous report used an incomplete SHA-256 round-constant table and is superseded by this corrected report and docs/audit/asset-sha256-audit.json. Original source files remain unchanged."
 }

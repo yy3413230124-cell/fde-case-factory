@@ -2,6 +2,24 @@
 
 本清单区分“资产存在”“来源已核验”“质量已评审”“允许迁移”四种状态。文件名或 PR 描述不构成质量结论。
 
+## 当前迁移总览（2026-12-15）
+
+| 批次 | 资产范围 | 迁移记录 | 唯一源文件版本 | 镜像记录 |
+|---|---|---:|---:|---:|
+| 001 | 旧 Harness 决策与负面案例 | 6 | 6 | 0 |
+| 002 | 跨境物流智能装车 | 11 | 11 | 0 |
+| 003 | Work 教学样板 | 41 | 41 | 0 |
+| 004 | 旧 Harness PRD 与架构 | 5 | 5 | 0 |
+| 005 | 旧 Harness Skills | 25 | 25 | 0 |
+| 006 | 旧规范与操作手册 | 7 | 7 | 0 |
+| 007 | 车辆审核 V5.1 R2 与 V5.2 候选参考 | 52 | 46 | 6 |
+| 008 | V5.2 负面案例索引镜像 | 6 | 0 | 6 |
+| **合计** | | **153** | **141** | **12** |
+
+153 条记录对应 141 个唯一源文件版本、139 个唯一字节内容。12 条同源镜像记录用于不同参考分类；另有跨版本复用和不同路径同内容文件，详见 `docs/audit/asset-sha256-audit.json`。
+
+完整性复验：153/153 源与目标 Git blob SHA 一致，153/153 字节数一致，原始字节 SHA-256 复算后 153/153 匹配。修正了 79 项旧 Manifest SHA-256 声明；74 项原声明正确。12 组同源镜像、13 组重复内容 blob 均已登记，资产 ID 与目标路径均唯一。
+
 ## 1. 旧 Harness 核心资产
 
 来源：[fde-case-harness main](https://github.com/yy3413230124-cell/fde-case-harness/tree/main)，Commit 107f47ece694fbdfbf925c4898046b2bbb89bd43。
@@ -159,27 +177,30 @@ Library 中的 Infographic Design Harness / Style Harness 属于独立科研绘�
 迁移后发现并登记的历史漂移：旧视觉 runbook 声称 20 个本地 Skills，而 registry 实际为 21 个。相关文件未被静默修订。
 
 
-## 12. 车辆材料审核 V5.1 / V5.2 版本化参考（2026-12-15）
 
-来源仓库：`fde-vehicle-review`。本批迁移 41 项资产，严格分成两套版本：
 
-### V5.1 R2 G9
+## 12. 车辆审核 V5.1 R2 与 V5.2 候选参考（2026-12-15）
 
-- 来源分支 `acceptance/v5.1-r2`，Commit `a29726a8a17dd3bf337d2a5c7cd4afd6224e501c`。
-- 源 signoff JSON 记录 `SIGNED`、92/100；reviewer 字段为角色级 `Independent reviewer`，没有在本次迁移中重新识别真实评审人身份。
-- 产品指纹 `2c655b98209055d5d2c026f326ef4068c98f4ae279e9d47f92a4d49f06ca3ce9`。
-- 迁移 G9 报告、签收 JSON、视觉 QA JSON、原始证据 manifest/SHA256SUMS 和 5 张代表性 Chromium 截图；完整 18 张证据仍留在原仓库。
+Batch 007 共 52 条迁移记录，来自两个固定来源：
 
-### V5.2 教学文章候选
+- V5.1 R2：`fde-vehicle-review acceptance/v5.1-r2@a29726a8a17dd3bf337d2a5c7cd4afd6224e501c`，22 条记录、16 个唯一源文件版本。
+- V5.2 候选：`fde-vehicle-review work/v5.2-fde-article-20261212@d55b0faa96ae16e5c3e13cf35d55db7fdbfbca80`，30 条记录、30 个唯一源文件版本。
 
-- 来源分支 `work/v5.2-fde-article-20261212`，Commit `d55b0faa96ae16e5c3e13cf35d55db7fdbfbca80`。
-- 产品源码指纹 `fe708788630d9b3bb2da33764f880a6dea8f6ab24f278580dd6a8fec8c410fd0`。
-- 9/11 门禁通过，G9/G10 BLOCKED，PR #5 Draft；产品视觉 93 和文章预审 90.5 均为 AI 评审，不是人类签收。
-- 迁移主文章、Article Plan、FDE 能力证据矩阵、需求追踪矩阵、编辑/视觉审查、交付清单、原始证据记录、3 张 SVG、2 张细节裁切 PNG 和 4 张代表性 Chromium 截图。
-- 大尺寸桌面主截图和完整文章渲染长图保留在原仓库。Git tree 中部分 `case/assets/screenshots/*.png` 只有 70–83 字节，是 LFS 指针，不是真实图片；未作为截图迁移。
+V5.1 R2 保留 G9/G10 报告、评审决定、版本身份、复现说明、证据清单和 5 张选定的真实 Chromium 截图。最终 G9 报告与最终证据 manifest 均列出 17 张截图；较早的 FAIL 报告列出 16 张，部分迁移说明写成 18 张。本次保留这一历史计数差异，不静默统一。历史 G9 92/100 结论的评审身份仅到角色层级，不能替代当前项目的独立人类签收。G10 报告仅证明 SQLite 跨进程持久化子门禁，不代表整个产品已完成发布验收。
 
-### 重要写作与证据边界
+V5.2 候选保留文章、需求与 FDE 能力矩阵、评审记录、交付清单、运行证据、4 张完整浏览器截图、2 张细节裁切图和 3 张 SVG。源记录为 9/11 门禁通过，但 G9/G10 仍 BLOCKED，源 PR #5 仍为 Draft；AI 视觉/编辑预审不是独立人类签收。较大的 V5.2 桌面与文章渲染图片仍保留在来源仓库。V5.2 VIN 截图与 V5.1 的 VIN 定位截图具有相同 Git blob，不能描述为独立新拍摄证据。
 
-- V5.2 文章具有项目叙事、业务流程和 FDE 能力证据的参考价值，但开头仍有一段合成数据/非真实访谈的说明性文字，不是写作 Gold。
-- V5.1 的 92 分签收只适用于 V5.1 R2 对应指纹，不能继承给 V5.2。
-- 车型图片来源与许可见迁移的 `THIRD_PARTY_NOTICES.md`；最终展示图不叠加来源标签，许可保留内部记录。
+### 镜像与内容复用关系
+
+V5.1 的 6 个源文件分别出现在 `ui-benchmarks/vehicle-review-v5.1-r2/` 与 `case-benchmarks/vehicle-review/v5.1-r2-g9/`，用于 UI 参考与完整案例证据两种目录索引。V5.2 的 6 个规划/评审文件又从 Batch 007 的候选目录镜像到 Batch 008 的 `negative-cases/vehicle-review-v5.2/`，便于负面案例检索。以上均为同一来源 Commit、同一原路径和同一 Git blob 的字节级镜像，不是不同版本。
+
+此外，V5.1 的 G9 review-decision JSON 与 case/review 下的 signoff JSON 内容完全相同但路径不同；V5.2 的 VIN 截图与 V5.1 对应截图也为相同字节。完整 blob 重复组见 SHA-256 审计报告。
+
+来源无明确的通用外部再分发许可。第三方图片通知随 V5.2 候选保留；外部复用前必须遵守原有归属与 CC BY-SA 4.0 的署名、相同方式共享要求。
+
+
+## 13. V5.2 负面案例索引镜像（2026-12-15）
+
+Batch 008 迁移 6 条记录，均来自 V5.2 工作分支的规划/评审材料，并在 `references/negative-cases/vehicle-review-v5.2/` 下建立负面案例索引副本。它们与 Batch 007 的 V5.2 候选目录中对应文件完全同源、同 Commit、同 Git blob，不增加唯一源文件数量。Batch 008 的 6 个 asset_id 使用 `vehicle-v52-negative-*` 前缀，避免与 Batch 007 重复。
+
+该目录用于保留 G9/G10 阻塞、AI 预审与人类签收之间的边界，以及候选材料如何被独立评审的记录。不得把这些副本描述为 V5.2 正式发布包或已完成的人类评审。

@@ -1,0 +1,1406 @@
+{
+  "report_version": "1.1",
+  "audited_snapshot": {
+    "repository": "yy3413230124-cell/fde-case-factory",
+    "branch": "audit/first-asset-migration-2026-12-15",
+    "commit": "138c248ca680b8183ad6d5c1b0b2048aa136c376"
+  },
+  "summary": {
+    "asset_records": 153,
+    "unique_source_file_versions": 141,
+    "mirrored_source_records": 12,
+    "duplicate_source_groups": 12,
+    "unique_content_blobs": 139,
+    "duplicate_blob_groups": 13,
+    "duplicate_blob_records": 27,
+    "unique_asset_ids": 153,
+    "unique_target_paths": 153,
+    "source_destination_git_blob_matches": 153,
+    "source_destination_byte_sizes_match": 153,
+    "sha256_values_matching_before_repair": 74,
+    "sha256_values_corrected": 79,
+    "sha256_values_matching_after_repair": 153
+  },
+  "method": {
+    "algorithm": "SHA-256",
+    "input": "raw base64-decoded source Git blob bytes",
+    "implementation": "standard SHA-256 with the complete 64 round constants",
+    "test_vectors": [
+      {
+        "input": "abc",
+        "expected": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "status": "PASS"
+      },
+      {
+        "input": "The quick brown fox jumps over the lazy dog",
+        "expected": "d7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592",
+        "status": "PASS"
+      }
+    ],
+    "blob_crosscheck": "For all 153 records, source and destination Git tree blob SHAs matched the manifest and each other; byte sizes also matched."
+  },
+  "batch_summary": [
+    {
+      "batch_id": "2026-12-15-001",
+      "asset_records": 6,
+      "original_sha256_matches": 6,
+      "sha256_corrected": 0,
+      "unique_source_assets": 6,
+      "mirrored_records": 0
+    },
+    {
+      "batch_id": "2026-12-15-002",
+      "asset_records": 11,
+      "original_sha256_matches": 0,
+      "sha256_corrected": 11,
+      "unique_source_assets": 11,
+      "mirrored_records": 0
+    },
+    {
+      "batch_id": "2026-12-15-003",
+      "asset_records": 41,
+      "original_sha256_matches": 41,
+      "sha256_corrected": 0,
+      "unique_source_assets": 41,
+      "mirrored_records": 0
+    },
+    {
+      "batch_id": "2026-12-15-004",
+      "asset_records": 5,
+      "original_sha256_matches": 5,
+      "sha256_corrected": 0,
+      "unique_source_assets": 5,
+      "mirrored_records": 0
+    },
+    {
+      "batch_id": "2026-12-15-005",
+      "asset_records": 25,
+      "original_sha256_matches": 5,
+      "sha256_corrected": 20,
+      "unique_source_assets": 25,
+      "mirrored_records": 0
+    },
+    {
+      "batch_id": "2026-12-15-006",
+      "asset_records": 7,
+      "original_sha256_matches": 0,
+      "sha256_corrected": 7,
+      "unique_source_assets": 7,
+      "mirrored_records": 0
+    },
+    {
+      "batch_id": "2026-12-15-007",
+      "asset_records": 52,
+      "original_sha256_matches": 11,
+      "sha256_corrected": 41,
+      "unique_source_assets": 46,
+      "mirrored_records": 6
+    },
+    {
+      "batch_id": "2026-12-15-008",
+      "asset_records": 6,
+      "original_sha256_matches": 6,
+      "sha256_corrected": 0,
+      "unique_source_assets": 0,
+      "mirrored_records": 6
+    }
+  ],
+  "corrected_assets": [
+    {
+      "asset_id": "cb-loading-source-readme",
+      "migration_batch": "2026-12-15-002",
+      "source_path": "external-assets/cross-border-loading/README.md",
+      "target_path": "references/case-benchmarks/cross-border-loading/source/README.md",
+      "previous_source_sha256": "3a86ac77545eef0dc750ec799afb750b427b3d6da2ac4251f8805801c4e44d2c",
+      "previous_target_sha256": "3a86ac77545eef0dc750ec799afb750b427b3d6da2ac4251f8805801c4e44d2c",
+      "recomputed_sha256": "c79c898c5df4c8678cf6e90e9ebd8b9c3c6690333d0a753dd21c0a6139ed498f",
+      "source_git_blob_sha": "df2572044c2c3233c18305f61a7596eee2a07115",
+      "target_git_blob_sha": "df2572044c2c3233c18305f61a7596eee2a07115",
+      "size_bytes": 1277
+    },
+    {
+      "asset_id": "cb-loading-article-rendered",
+      "migration_batch": "2026-12-15-002",
+      "source_path": "external-assets/cross-border-loading/article/case-study.md",
+      "target_path": "references/case-benchmarks/cross-border-loading/article/case-study.md",
+      "previous_source_sha256": "2f196ee91e1dbc6d9d8b1b9e7d5227b87d469118f7e8ccb3fc30383491be8244",
+      "previous_target_sha256": "2f196ee91e1dbc6d9d8b1b9e7d5227b87d469118f7e8ccb3fc30383491be8244",
+      "recomputed_sha256": "0caedefe87ff40a5518ee847666ebe2f8365ee2b1585126f50aebc8f3aa40b0d",
+      "source_git_blob_sha": "6b6a681602cefc9c4896f8db7d84af8ce898086d",
+      "target_git_blob_sha": "6b6a681602cefc9c4896f8db7d84af8ce898086d",
+      "size_bytes": 14266
+    },
+    {
+      "asset_id": "cb-loading-article-source",
+      "migration_batch": "2026-12-15-002",
+      "source_path": "external-assets/cross-border-loading/article/case-study-source.md",
+      "target_path": "references/case-benchmarks/cross-border-loading/article/case-study-source.md",
+      "previous_source_sha256": "fc30448b5d044a9b76e014671cd4388e4a96788ee44c4594c151ab48711f30ff",
+      "previous_target_sha256": "fc30448b5d044a9b76e014671cd4388e4a96788ee44c4594c151ab48711f30ff",
+      "recomputed_sha256": "20f2614134b322dbaab27199e447d4e10bb3ba7fa3199e51855e997016f0827a",
+      "source_git_blob_sha": "2281cd28191290fdc9c037370f28ce8a797d32e7",
+      "target_git_blob_sha": "2281cd28191290fdc9c037370f28ce8a797d32e7",
+      "size_bytes": 14329
+    },
+    {
+      "asset_id": "cb-loading-reproduction",
+      "migration_batch": "2026-12-15-002",
+      "source_path": "external-assets/cross-border-loading/article/reproduction.md",
+      "target_path": "references/case-benchmarks/cross-border-loading/article/reproduction.md",
+      "previous_source_sha256": "973a666d88d9b7cd30f6afa3e95b76fc4a539fe8da628b6a29e0e835287d1d13",
+      "previous_target_sha256": "973a666d88d9b7cd30f6afa3e95b76fc4a539fe8da628b6a29e0e835287d1d13",
+      "recomputed_sha256": "1cd4ac8488f78e44dfec4bbe9d21c96a2d04051cf69873d791c43aa40d5b3099",
+      "source_git_blob_sha": "ef192fc3e2938eeeda0ee7df6b8493440bdc1e94",
+      "target_git_blob_sha": "ef192fc3e2938eeeda0ee7df6b8493440bdc1e94",
+      "size_bytes": 70912
+    },
+    {
+      "asset_id": "cb-loading-source-pages",
+      "migration_batch": "2026-12-15-002",
+      "source_path": "external-assets/cross-border-loading/metadata/source-pages.json",
+      "target_path": "references/case-benchmarks/cross-border-loading/metadata/source-pages.json",
+      "previous_source_sha256": "fe15a9fc1f6f2d359af0c21281cdf7223a0ad4556295210161166430378d7c5b",
+      "previous_target_sha256": "fe15a9fc1f6f2d359af0c21281cdf7223a0ad4556295210161166430378d7c5b",
+      "recomputed_sha256": "2dfd247f31555a13fd825b219991e5b2a42cbef8b640c6d419da2b7f6d220854",
+      "source_git_blob_sha": "651d1c1185876689d1e3f669f50ac50947c9c6d4",
+      "target_git_blob_sha": "651d1c1185876689d1e3f669f50ac50947c9c6d4",
+      "size_bytes": 2398
+    },
+    {
+      "asset_id": "cb-loading-main-workbench",
+      "migration_batch": "2026-12-15-002",
+      "source_path": "external-assets/cross-border-loading/prototype/01-main-workbench.html",
+      "target_path": "references/case-benchmarks/cross-border-loading/prototype/01-main-workbench.html",
+      "previous_source_sha256": "e9f1b976360e34905e06005aa3765aedb7a5b143e423b904a54215fc06124ef8",
+      "previous_target_sha256": "e9f1b976360e34905e06005aa3765aedb7a5b143e423b904a54215fc06124ef8",
+      "recomputed_sha256": "f258f568b11b952f7056f2921ae1528119f940fa436a9ac71e7af98d5e4ba85d",
+      "source_git_blob_sha": "f24176f0888fad917e51952ff7f6dec423a626e1",
+      "target_git_blob_sha": "f24176f0888fad917e51952ff7f6dec423a626e1",
+      "size_bytes": 56831
+    },
+    {
+      "asset_id": "cb-loading-fleet-summary",
+      "migration_batch": "2026-12-15-002",
+      "source_path": "external-assets/cross-border-loading/prototype/assets/02-fleet-summary.html",
+      "target_path": "references/case-benchmarks/cross-border-loading/prototype/assets/02-fleet-summary.html",
+      "previous_source_sha256": "fc7515820f8b40ab1fb386b1585bd421506bb1a36d0e2e61450fa6a0868feed7",
+      "previous_target_sha256": "fc7515820f8b40ab1fb386b1585bd421506bb1a36d0e2e61450fa6a0868feed7",
+      "recomputed_sha256": "555a1f6a6db209bcc0bbdb1033d21788bf67283de8eb9bb463b372ee6016de06",
+      "source_git_blob_sha": "a62720ce3ec0f5ae6fb0276d210f768ca289f35c",
+      "target_git_blob_sha": "a62720ce3ec0f5ae6fb0276d210f768ca289f35c",
+      "size_bytes": 1846
+    },
+    {
+      "asset_id": "cb-loading-orientation",
+      "migration_batch": "2026-12-15-002",
+      "source_path": "external-assets/cross-border-loading/prototype/assets/03-orientation-impact.html",
+      "target_path": "references/case-benchmarks/cross-border-loading/prototype/assets/03-orientation-impact.html",
+      "previous_source_sha256": "0942bcfd3cae17f768bc31107b62372971ab0462fcf20b1f422f2685466b87fd",
+      "previous_target_sha256": "0942bcfd3cae17f768bc31107b62372971ab0462fcf20b1f422f2685466b87fd",
+      "recomputed_sha256": "f7bd0f08a09c2f5a6ff64ba7fd583797ab77de64d0a9da1cfcc806988f90e485",
+      "source_git_blob_sha": "88649da914ecf7dec2b62911d18ba3e8fe06a141",
+      "target_git_blob_sha": "88649da914ecf7dec2b62911d18ba3e8fe06a141",
+      "size_bytes": 2570
+    },
+    {
+      "asset_id": "cb-loading-sequence",
+      "migration_batch": "2026-12-15-002",
+      "source_path": "external-assets/cross-border-loading/prototype/assets/04-loading-sequence.html",
+      "target_path": "references/case-benchmarks/cross-border-loading/prototype/assets/04-loading-sequence.html",
+      "previous_source_sha256": "6fbd49dbf50fb16c8460cf4c50bc35deadedb388899fa264952be961f28536c4",
+      "previous_target_sha256": "6fbd49dbf50fb16c8460cf4c50bc35deadedb388899fa264952be961f28536c4",
+      "recomputed_sha256": "71df9965df855b222deb0abea1853e44650a7d41907a421970a6b09ca1ad84d8",
+      "source_git_blob_sha": "b8bbd457e6aade342180ac7353c5328d503d573d",
+      "target_git_blob_sha": "b8bbd457e6aade342180ac7353c5328d503d573d",
+      "size_bytes": 11787
+    },
+    {
+      "asset_id": "cb-loading-repricing",
+      "migration_batch": "2026-12-15-002",
+      "source_path": "external-assets/cross-border-loading/prototype/assets/05-repricing-panel.html",
+      "target_path": "references/case-benchmarks/cross-border-loading/prototype/assets/05-repricing-panel.html",
+      "previous_source_sha256": "9619808c297ba3c9a8cebcc57c83571b746c422b5aaef49fbe87c01d90c28ab8",
+      "previous_target_sha256": "9619808c297ba3c9a8cebcc57c83571b746c422b5aaef49fbe87c01d90c28ab8",
+      "recomputed_sha256": "0faedc4d1035daab5e19b5df0cc467951be116d76d55ef50040f860fa50d0499",
+      "source_git_blob_sha": "1f667cda7172fa28ab50109727aa3661f6f16ace",
+      "target_git_blob_sha": "1f667cda7172fa28ab50109727aa3661f6f16ace",
+      "size_bytes": 3351
+    },
+    {
+      "asset_id": "cb-loading-source",
+      "migration_batch": "2026-12-15-002",
+      "source_path": "external-assets/cross-border-loading/prototype/loading.cjs",
+      "target_path": "references/case-benchmarks/cross-border-loading/prototype/loading.cjs",
+      "previous_source_sha256": "a439be6a1a8db485d678ae1fe1e4444af899d0de816aab804259df27fb0d2296",
+      "previous_target_sha256": "a439be6a1a8db485d678ae1fe1e4444af899d0de816aab804259df27fb0d2296",
+      "recomputed_sha256": "e4133373ab6c50d9a7325fff54e911fac817e9d5c9e4e9b582d79f16675ccfba",
+      "source_git_blob_sha": "dbc0192020e2b5eb0e417f523cae1259b3c5a2e7",
+      "target_git_blob_sha": "dbc0192020e2b5eb0e417f523cae1259b3c5a2e7",
+      "size_bytes": 66722
+    },
+    {
+      "asset_id": "skill-ui-ux-design",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/ui-ux-design/SKILL.md",
+      "target_path": "references/legacy-skills/skills/ui-ux-design/SKILL.md",
+      "previous_source_sha256": "8f133cbe3ca20e669cc042d48213b536146a90d49d6b6b0cf3fb17a9cc5ee736",
+      "previous_target_sha256": "8f133cbe3ca20e669cc042d48213b536146a90d49d6b6b0cf3fb17a9cc5ee736",
+      "recomputed_sha256": "7e00b8abfbd502c17381e0b7192a7c08694d9ae17e31c81d818588c6e7a2b274",
+      "source_git_blob_sha": "eb833aab2bd6a3b0fe915614a2338a8542f9bc4a",
+      "target_git_blob_sha": "eb833aab2bd6a3b0fe915614a2338a8542f9bc4a",
+      "size_bytes": 2618
+    },
+    {
+      "asset_id": "skill-prototype-development",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/prototype-development/SKILL.md",
+      "target_path": "references/legacy-skills/skills/prototype-development/SKILL.md",
+      "previous_source_sha256": "1398806b0df3bc18850de1abba0fa4bd6a4d312ead7b8dacd27245b76213e735",
+      "previous_target_sha256": "1398806b0df3bc18850de1abba0fa4bd6a4d312ead7b8dacd27245b76213e735",
+      "recomputed_sha256": "ee6c743d20a2422b1750bfb0b6967ec878258152e887bf9605093855b31e8c1c",
+      "source_git_blob_sha": "ffc493cc224d60556b1b9a6cd11fdde2b77d24db",
+      "target_git_blob_sha": "ffc493cc224d60556b1b9a6cd11fdde2b77d24db",
+      "size_bytes": 2283
+    },
+    {
+      "asset_id": "skill-functional-testing",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/functional-testing/SKILL.md",
+      "target_path": "references/legacy-skills/skills/functional-testing/SKILL.md",
+      "previous_source_sha256": "7e05b4a6a33de6d4456deb78c080d2cd485a187bfe3811be8c39682701eef8c6",
+      "previous_target_sha256": "7e05b4a6a33de6d4456deb78c080d2cd485a187bfe3811be8c39682701eef8c6",
+      "recomputed_sha256": "cb8457e4e0696b6f66af318f9429b022b80b7d2a8f8bd7a0ca1fd58c9460206a",
+      "source_git_blob_sha": "a255ed4022ad83df2b9fc24c523ac730dc6c16ba",
+      "target_git_blob_sha": "a255ed4022ad83df2b9fc24c523ac730dc6c16ba",
+      "size_bytes": 1835
+    },
+    {
+      "asset_id": "skill-browser-validation",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/browser-validation/SKILL.md",
+      "target_path": "references/legacy-skills/skills/browser-validation/SKILL.md",
+      "previous_source_sha256": "849a3912817294d3207f8d8ee69eba60ecd936ba390021b55ab1e818a019dc46",
+      "previous_target_sha256": "849a3912817294d3207f8d8ee69eba60ecd936ba390021b55ab1e818a019dc46",
+      "recomputed_sha256": "4490c89ba6746f12f6a635648fb15fb090570486097cd4a6e87d2f749c7825e7",
+      "source_git_blob_sha": "5f9c3d3b39accb79496b40a0da1c4c019c8cee55",
+      "target_git_blob_sha": "5f9c3d3b39accb79496b40a0da1c4c019c8cee55",
+      "size_bytes": 2714
+    },
+    {
+      "asset_id": "skill-case-writing",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/case-writing/SKILL.md",
+      "target_path": "references/legacy-skills/skills/case-writing/SKILL.md",
+      "previous_source_sha256": "bcbe932998c9f800176f5ae2ab6ff987c916937c9cfc1128861715e64b17de42",
+      "previous_target_sha256": "bcbe932998c9f800176f5ae2ab6ff987c916937c9cfc1128861715e64b17de42",
+      "recomputed_sha256": "bf704cbe0aaca2fe63ca1d1ae645659d62e3a11696a0ced2c05eb3b6eec58687",
+      "source_git_blob_sha": "2f25585de3e4bfb49975b69c4655083dc2d7473f",
+      "target_git_blob_sha": "2f25585de3e4bfb49975b69c4655083dc2d7473f",
+      "size_bytes": 4692
+    },
+    {
+      "asset_id": "skill-quality-review",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/quality-review/SKILL.md",
+      "target_path": "references/legacy-skills/skills/quality-review/SKILL.md",
+      "previous_source_sha256": "4eb445d205ca3e6b33712800c4c4989bd5af3d5cf85f6db2749f534b43ed9f82",
+      "previous_target_sha256": "4eb445d205ca3e6b33712800c4c4989bd5af3d5cf85f6db2749f534b43ed9f82",
+      "recomputed_sha256": "5fe1da432b3277267ed883bd666ddd776ab748db4efea855df3984965ebbe31c",
+      "source_git_blob_sha": "f3be5f47bad4b9d983a5aeaf45bd4d29a6a05b7c",
+      "target_git_blob_sha": "f3be5f47bad4b9d983a5aeaf45bd4d29a6a05b7c",
+      "size_bytes": 3948
+    },
+    {
+      "asset_id": "skill-delivery-packaging",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/delivery-packaging/SKILL.md",
+      "target_path": "references/legacy-skills/skills/delivery-packaging/SKILL.md",
+      "previous_source_sha256": "2256ea4306e9da5add85b987f6789a71a27d5a8a724b01ae3b75113e5ab02eb8",
+      "previous_target_sha256": "2256ea4306e9da5add85b987f6789a71a27d5a8a724b01ae3b75113e5ab02eb8",
+      "recomputed_sha256": "92b8276dfe2738744b4689566f4ba02426c698f7572f8291725a640cb108fcfa",
+      "source_git_blob_sha": "5c2e0443f3c5aabf2af8001ff4482a83f0b43e46",
+      "target_git_blob_sha": "5c2e0443f3c5aabf2af8001ff4482a83f0b43e46",
+      "size_bytes": 3239
+    },
+    {
+      "asset_id": "skill-visual-art-direction",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/visual-art-direction/SKILL.md",
+      "target_path": "references/legacy-skills/skills/visual-art-direction/SKILL.md",
+      "previous_source_sha256": "de611adaf55d1605671b5e8b0343f37d51d3e5ae27e50ebcd0ee1e1628c3c32e",
+      "previous_target_sha256": "de611adaf55d1605671b5e8b0343f37d51d3e5ae27e50ebcd0ee1e1628c3c32e",
+      "recomputed_sha256": "ac03349bd1ce4c1092cbb630a4caf8d6c5281df26f2986fd80f30623f4192711",
+      "source_git_blob_sha": "1f71973939ed198713c18288b489360f77162965",
+      "target_git_blob_sha": "1f71973939ed198713c18288b489360f77162965",
+      "size_bytes": 1969
+    },
+    {
+      "asset_id": "skill-composition-layout",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/composition-layout/SKILL.md",
+      "target_path": "references/legacy-skills/skills/composition-layout/SKILL.md",
+      "previous_source_sha256": "874457eb03c39835dcf2791e1f63c830386f172024fda423ec16bc4fa098d45d",
+      "previous_target_sha256": "874457eb03c39835dcf2791e1f63c830386f172024fda423ec16bc4fa098d45d",
+      "recomputed_sha256": "a1770a5fbcdd9ac18d83c0b8e2c5621899ceb4575245b15295edf072301dd054",
+      "source_git_blob_sha": "2ea0a042f9ad1e4410e2827c85919c0270cf9518",
+      "target_git_blob_sha": "2ea0a042f9ad1e4410e2827c85919c0270cf9518",
+      "size_bytes": 1773
+    },
+    {
+      "asset_id": "skill-diagram-production",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/diagram-production/SKILL.md",
+      "target_path": "references/legacy-skills/skills/diagram-production/SKILL.md",
+      "previous_source_sha256": "384574672677de9f7713e2a0308f21a827a268c8e76238fd1b589095e27b6e83",
+      "previous_target_sha256": "384574672677de9f7713e2a0308f21a827a268c8e76238fd1b589095e27b6e83",
+      "recomputed_sha256": "3e20a755254a843684a2dde9e34838641431ceb5144b3740f42bd34d5346445b",
+      "source_git_blob_sha": "87cf468575bd2d9296d8af2a4e4e970c5564fe3d",
+      "target_git_blob_sha": "87cf468575bd2d9296d8af2a4e4e970c5564fe3d",
+      "size_bytes": 9579
+    },
+    {
+      "asset_id": "skill-icon-asset-curation",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/icon-asset-curation/SKILL.md",
+      "target_path": "references/legacy-skills/skills/icon-asset-curation/SKILL.md",
+      "previous_source_sha256": "b1736ba7624385abd7ace733f103494c1005784e85f7cbfff3ea931c39aa3ddc",
+      "previous_target_sha256": "b1736ba7624385abd7ace733f103494c1005784e85f7cbfff3ea931c39aa3ddc",
+      "recomputed_sha256": "507be99b5ee8e681756b67030040c2d2de5ddde39c02310a33702fea497cf2f5",
+      "source_git_blob_sha": "ac46ea601e4db58af5b42e014c360de4630dbfa1",
+      "target_git_blob_sha": "ac46ea601e4db58af5b42e014c360de4630dbfa1",
+      "size_bytes": 2453
+    },
+    {
+      "asset_id": "skill-domain-visualization",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/domain-visualization/SKILL.md",
+      "target_path": "references/legacy-skills/skills/domain-visualization/SKILL.md",
+      "previous_source_sha256": "abc3ae99c177d99ed811f07da1411dc7a70f20fd9cefd2322db75e4e49bd188a",
+      "previous_target_sha256": "abc3ae99c177d99ed811f07da1411dc7a70f20fd9cefd2322db75e4e49bd188a",
+      "recomputed_sha256": "6a3827503b98f8ff1114fc0771fbeaa6a33be1b7b108251ad4b803ec6fd06748",
+      "source_git_blob_sha": "3df04e1c80378b646654c5f78b614064e975fac6",
+      "target_git_blob_sha": "3df04e1c80378b646654c5f78b614064e975fac6",
+      "size_bytes": 2198
+    },
+    {
+      "asset_id": "skill-visual-iteration",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/visual-iteration/SKILL.md",
+      "target_path": "references/legacy-skills/skills/visual-iteration/SKILL.md",
+      "previous_source_sha256": "c52f143c79b8e281a1f10b4613c78226e70a0a96a66df6ec265c179c9503f134",
+      "previous_target_sha256": "c52f143c79b8e281a1f10b4613c78226e70a0a96a66df6ec265c179c9503f134",
+      "recomputed_sha256": "bb05c700bba54374e12cef9af58636135853ee0ae737a4f2e665477141ad30d4",
+      "source_git_blob_sha": "6116a6793f3c74e105c20ce3f189ff02c75cf86c",
+      "target_git_blob_sha": "6116a6793f3c74e105c20ce3f189ff02c75cf86c",
+      "size_bytes": 2827
+    },
+    {
+      "asset_id": "skill-high-resolution-render",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/high-resolution-render/SKILL.md",
+      "target_path": "references/legacy-skills/skills/high-resolution-render/SKILL.md",
+      "previous_source_sha256": "d2b1eec2cd00d923e694ee003f96b384f621a665900bd65b938be4a78da224c8",
+      "previous_target_sha256": "d2b1eec2cd00d923e694ee003f96b384f621a665900bd65b938be4a78da224c8",
+      "recomputed_sha256": "639592fb2e274228bb0f1ffc5a39f1395f41d9b2e7857be0eab63acc950b151a",
+      "source_git_blob_sha": "6530ca20b014a29e0824b45959c00b2edb604c78",
+      "target_git_blob_sha": "6530ca20b014a29e0824b45959c00b2edb604c78",
+      "size_bytes": 2368
+    },
+    {
+      "asset_id": "skill-visual-qa",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/visual-qa/SKILL.md",
+      "target_path": "references/legacy-skills/skills/visual-qa/SKILL.md",
+      "previous_source_sha256": "d3919116f6200b873dbf6afdab94127e6f9289cc0a73ac0dfb1024b9929dd2b9",
+      "previous_target_sha256": "d3919116f6200b873dbf6afdab94127e6f9289cc0a73ac0dfb1024b9929dd2b9",
+      "recomputed_sha256": "9a37acf48a680fdebcadda508f43331d3a053537570b36ddf483045320108c2c",
+      "source_git_blob_sha": "11cd9c1bde9cd2bc77900894dedb759157dd22c5",
+      "target_git_blob_sha": "11cd9c1bde9cd2bc77900894dedb759157dd22c5",
+      "size_bytes": 2639
+    },
+    {
+      "asset_id": "skill-asset-provenance",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/asset-provenance/SKILL.md",
+      "target_path": "references/legacy-skills/skills/asset-provenance/SKILL.md",
+      "previous_source_sha256": "767528fb3b835951f6f13b87a39d30af0c9400d329c5a52403d75e949fdb6615",
+      "previous_target_sha256": "767528fb3b835951f6f13b87a39d30af0c9400d329c5a52403d75e949fdb6615",
+      "recomputed_sha256": "88907c2939a7293dc4b8aeccd27ec2c497ec8f4f60c2acd99aab8e09ad171bfb",
+      "source_git_blob_sha": "698f2befe696a9752680cc4b766e4060e5c689c9",
+      "target_git_blob_sha": "698f2befe696a9752680cc4b766e4060e5c689c9",
+      "size_bytes": 1976
+    },
+    {
+      "asset_id": "legacy-skill-registry",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/registry.yaml",
+      "target_path": "references/legacy-skills/registry.yaml",
+      "previous_source_sha256": "f71bd23221cdfdf312d48927d231a43945cab5ed9a4112491c65e76444d1f474",
+      "previous_target_sha256": "f71bd23221cdfdf312d48927d231a43945cab5ed9a4112491c65e76444d1f474",
+      "recomputed_sha256": "bedf57415a291d370f3557dbc89b59b95c1372d0a0e9ed3ea5d4d499869e29e3",
+      "source_git_blob_sha": "b9d4d163f363b77a7bdc55331c80976b0cbd6820",
+      "target_git_blob_sha": "b9d4d163f363b77a7bdc55331c80976b0cbd6820",
+      "size_bytes": 6264
+    },
+    {
+      "asset_id": "legacy-skill-readme",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/README.md",
+      "target_path": "references/legacy-skills/README-source.md",
+      "previous_source_sha256": "03995b1e55cba5141b57f78d0ed6be2de5ab8de8a61bb481188009a8665ac717",
+      "previous_target_sha256": "03995b1e55cba5141b57f78d0ed6be2de5ab8de8a61bb481188009a8665ac717",
+      "recomputed_sha256": "4eb6fbb4a9de4be89930aa0cd96cd1f5407ff9d8470c500baa99d0b93807bb78",
+      "source_git_blob_sha": "b13890ea658bab4da0914740afcae73d3a77ef71",
+      "target_git_blob_sha": "b13890ea658bab4da0914740afcae73d3a77ef71",
+      "size_bytes": 3406
+    },
+    {
+      "asset_id": "legacy-external-skill-discovery",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/EXTERNAL-SKILL-DISCOVERY.md",
+      "target_path": "references/legacy-skills/EXTERNAL-SKILL-DISCOVERY.md",
+      "previous_source_sha256": "5f004950208b8a93db06505f406a1734533360fced9e14733fa2510c41a405ee",
+      "previous_target_sha256": "5f004950208b8a93db06505f406a1734533360fced9e14733fa2510c41a405ee",
+      "recomputed_sha256": "76f31d18b9eeec3e358b21291759b0bd5c0949c6563e59df785d57214593f03b",
+      "source_git_blob_sha": "c5ca1995b8c9698798f19a2e42204b734c4a3c52",
+      "target_git_blob_sha": "c5ca1995b8c9698798f19a2e42204b734c4a3c52",
+      "size_bytes": 7402
+    },
+    {
+      "asset_id": "legacy-external-sources",
+      "migration_batch": "2026-12-15-005",
+      "source_path": "skills/external-sources.yaml",
+      "target_path": "references/legacy-skills/external-sources.yaml",
+      "previous_source_sha256": "6d4f29ff68151c7c0f658e1b84144138d4df0d419466266419359bab00da6d02",
+      "previous_target_sha256": "6d4f29ff68151c7c0f658e1b84144138d4df0d419466266419359bab00da6d02",
+      "recomputed_sha256": "07a36a0682f814d7a0d0689c4109776f77b36038bb3035c438dc9a41375904df",
+      "source_git_blob_sha": "3c4e3a00ed5ecd315815efce503f3db392e1a1f3",
+      "target_git_blob_sha": "3c4e3a00ed5ecd315815efce503f3db392e1a1f3",
+      "size_bytes": 8084
+    },
+    {
+      "asset_id": "legacy-policy-authenticity",
+      "migration_batch": "2026-12-15-006",
+      "source_path": "core/policies/authenticity.md",
+      "target_path": "references/legacy-standards/core/policies/authenticity.md",
+      "previous_source_sha256": "ed8d742d5e143ef2e9a581992d94beeab7efe943d3ed72ee64d52859c2e5edd9",
+      "previous_target_sha256": "ed8d742d5e143ef2e9a581992d94beeab7efe943d3ed72ee64d52859c2e5edd9",
+      "recomputed_sha256": "6e6ed218428fd314fd126ffeecc7a340356cfee1cb3aefc689f6e7be60156f48",
+      "source_git_blob_sha": "2bf549ce8ee7f34c1b15bb80ebeea1a0d94b38d7",
+      "target_git_blob_sha": "2bf549ce8ee7f34c1b15bb80ebeea1a0d94b38d7",
+      "size_bytes": 6095
+    },
+    {
+      "asset_id": "legacy-policy-execution",
+      "migration_batch": "2026-12-15-006",
+      "source_path": "core/policies/execution.md",
+      "target_path": "references/legacy-standards/core/policies/execution.md",
+      "previous_source_sha256": "4bc168595a2236337d1d7e4cb66ba6c14a96cf4e88026a2828eaa0f7bef5455a",
+      "previous_target_sha256": "4bc168595a2236337d1d7e4cb66ba6c14a96cf4e88026a2828eaa0f7bef5455a",
+      "recomputed_sha256": "a5a539b89c84934841065f66b94c6d547568ac41fa596a492323ff903485fa22",
+      "source_git_blob_sha": "41b650bd1baa5b505e83c9751fa8a7ba8eaa3b0c",
+      "target_git_blob_sha": "41b650bd1baa5b505e83c9751fa8a7ba8eaa3b0c",
+      "size_bytes": 5177
+    },
+    {
+      "asset_id": "legacy-policy-security",
+      "migration_batch": "2026-12-15-006",
+      "source_path": "core/policies/security.md",
+      "target_path": "references/legacy-standards/core/policies/security.md",
+      "previous_source_sha256": "107b191bc6c9375eff2a96252d834f3d169f94efe47715d5e4b6c9efc842f741",
+      "previous_target_sha256": "107b191bc6c9375eff2a96252d834f3d169f94efe47715d5e4b6c9efc842f741",
+      "recomputed_sha256": "22de7bff77acdc2ef7583562d7dd840e26bba893e67169a913c945ad84736797",
+      "source_git_blob_sha": "8851deb70283541b56a9e14c021c5253944e6192",
+      "target_git_blob_sha": "8851deb70283541b56a9e14c021c5253944e6192",
+      "size_bytes": 3595
+    },
+    {
+      "asset_id": "legacy-historical-standards",
+      "migration_batch": "2026-12-15-006",
+      "source_path": "knowledge/global/fde-historical-standards.md",
+      "target_path": "references/legacy-standards/knowledge/global/fde-historical-standards.md",
+      "previous_source_sha256": "e8fcb2b608d9b13d2bb4c88859c122293b0d70553cfa607220479b36303fe917",
+      "previous_target_sha256": "e8fcb2b608d9b13d2bb4c88859c122293b0d70553cfa607220479b36303fe917",
+      "recomputed_sha256": "6f669c0979f4bee4d932aa1d084acafebd1bac6ad9b6aa777a6011b882894620",
+      "source_git_blob_sha": "3b63705c0dfd8bc5e90dd0db6f35830e14422604",
+      "target_git_blob_sha": "3b63705c0dfd8bc5e90dd0db6f35830e14422604",
+      "size_bytes": 7612
+    },
+    {
+      "asset_id": "legacy-adr-008",
+      "migration_batch": "2026-12-15-006",
+      "source_path": "docs/decisions/ADR-008-history-standards-greenfield.md",
+      "target_path": "references/legacy-standards/decisions/ADR-008-history-standards-greenfield.md",
+      "previous_source_sha256": "118813201ffd4dccfa3737f0360dc2c4c4ae652423f037ec338bbd2887080a5a",
+      "previous_target_sha256": "118813201ffd4dccfa3737f0360dc2c4c4ae652423f037ec338bbd2887080a5a",
+      "recomputed_sha256": "f93c5b431627707d3092aed200aaaef9b6cb44d76a8cdbbbef559af892e39b97",
+      "source_git_blob_sha": "ea13411a770834a8b3a9c0bbde004bb152748b08",
+      "target_git_blob_sha": "ea13411a770834a8b3a9c0bbde004bb152748b08",
+      "size_bytes": 3121
+    },
+    {
+      "asset_id": "legacy-visual-runbook",
+      "migration_batch": "2026-12-15-006",
+      "source_path": "docs/operations/codex-visual-skills-runbook.md",
+      "target_path": "references/legacy-standards/operations/codex-visual-skills-runbook.md",
+      "previous_source_sha256": "9d863829f671081a394f588be58df8b5f98a0e2af6fa6f0770bf51a5b1f87ca1",
+      "previous_target_sha256": "9d863829f671081a394f588be58df8b5f98a0e2af6fa6f0770bf51a5b1f87ca1",
+      "recomputed_sha256": "52a948f7d1af08b71426508aeda907832c93c831b2c1afd00cf0c063b529c2cd",
+      "source_git_blob_sha": "f1176d02a38ecacdc8ae66eabcbf083819c2a6f1",
+      "target_git_blob_sha": "f1176d02a38ecacdc8ae66eabcbf083819c2a6f1",
+      "size_bytes": 5426
+    },
+    {
+      "asset_id": "legacy-runner-quickstart",
+      "migration_batch": "2026-12-15-006",
+      "source_path": "docs/operations/greenfield-runner-quickstart.md",
+      "target_path": "references/legacy-standards/operations/greenfield-runner-quickstart.md",
+      "previous_source_sha256": "a82a17a43f433a765d4f05464bc502e2f788b2e9032794c28181aca655e8ea8c",
+      "previous_target_sha256": "a82a17a43f433a765d4f05464bc502e2f788b2e9032794c28181aca655e8ea8c",
+      "recomputed_sha256": "fbeb06d32703ce106f2475016a0f432303a89732054bdfe3474e1acead041763",
+      "source_git_blob_sha": "d55aa0dc513a580dfbf0dfeb326bb14cf6ed5079",
+      "target_git_blob_sha": "d55aa0dc513a580dfbf0dfeb326bb14cf6ed5079",
+      "size_bytes": 5057
+    },
+    {
+      "asset_id": "vehicle-v51-g9-final",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "docs/acceptance/V5.1_R2_G9_FINAL.md",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/acceptance/V5.1_R2_G9_FINAL.md",
+      "previous_source_sha256": "1608a2de5d0d17142d7b9e9e8f9dca6ab086815503e1bbf735b522b5e9089817",
+      "previous_target_sha256": "1608a2de5d0d17142d7b9e9e8f9dca6ab086815503e1bbf735b522b5e9089817",
+      "recomputed_sha256": "6bb576852f40561f9dbc2dc5e2b90e3fd9e209f0acc35eec920d0ca61a76129f",
+      "source_git_blob_sha": "b01a73b37416b4f369d668e756d5954fa631c3d7",
+      "target_git_blob_sha": "b01a73b37416b4f369d668e756d5954fa631c3d7",
+      "size_bytes": 3746
+    },
+    {
+      "asset_id": "vehicle-v51-g9-report",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "docs/acceptance/V5.1_R2_G9.md",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/acceptance/V5.1_R2_G9.md",
+      "previous_source_sha256": "1458ef2d71205d57267f47c15236a01688d9b648a52a9c996c7e48feddf51a21",
+      "previous_target_sha256": "1458ef2d71205d57267f47c15236a01688d9b648a52a9c996c7e48feddf51a21",
+      "recomputed_sha256": "b614c77506cf86375858ba0a9c896798ad5cc63087e468608f857bdae35302a7",
+      "source_git_blob_sha": "f17ffc3193dc2d198609ada2003768f9cd5e821a",
+      "target_git_blob_sha": "f17ffc3193dc2d198609ada2003768f9cd5e821a",
+      "size_bytes": 4945
+    },
+    {
+      "asset_id": "vehicle-v51-g9-signoff",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "versions/v5.1-r2-g9/case/review/g9-signoff.json",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/signoff/g9-signoff.json",
+      "previous_source_sha256": "5d0b862b7b73c86f4c3a49c04c566acb9f12f811954aaa6f80d5f74f7c419bd6",
+      "previous_target_sha256": "5d0b862b7b73c86f4c3a49c04c566acb9f12f811954aaa6f80d5f74f7c419bd6",
+      "recomputed_sha256": "83aaad95514c71206f0d519858ad81c033c5f5ab6291341cc70e7fe8afa5f1d6",
+      "source_git_blob_sha": "970b53216adb8dbb84c155a7647f2f70446a6f64",
+      "target_git_blob_sha": "970b53216adb8dbb84c155a7647f2f70446a6f64",
+      "size_bytes": 717
+    },
+    {
+      "asset_id": "vehicle-v51-g9-visual-qa",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "versions/v5.1-r2-g9/case/review/visual-qa-v5-1.json",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/signoff/visual-qa-v5-1.json",
+      "previous_source_sha256": "bf0d111d6893bdb30a5ef2191521de1f764ef003094a518e80c3e53e47d339ba",
+      "previous_target_sha256": "bf0d111d6893bdb30a5ef2191521de1f764ef003094a518e80c3e53e47d339ba",
+      "recomputed_sha256": "63dd75e9f986239749fec9454a4ed964cf5faf5e47d28770aa598a70b1fd1018",
+      "source_git_blob_sha": "c6a6a19803d2565cd098e1161c982cd84b3f25e2",
+      "target_git_blob_sha": "c6a6a19803d2565cd098e1161c982cd84b3f25e2",
+      "size_bytes": 3396
+    },
+    {
+      "asset_id": "vehicle-v51-g9-evidence-manifest",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "evidence/v5.1-r2-g9/direct-chromium/manifest.json",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/manifest.json",
+      "previous_source_sha256": "6e59294f5b7e38b77127112d60399512b2eef0b8c061a0313048ec388e458734",
+      "previous_target_sha256": "6e59294f5b7e38b77127112d60399512b2eef0b8c061a0313048ec388e458734",
+      "recomputed_sha256": "9ef3a12965f19d9b64415a105f4658f9308b2592ea2fdc0d87b8b41235768621",
+      "source_git_blob_sha": "6fd10dac0c84be921cf4f64707b049526b3e389c",
+      "target_git_blob_sha": "6fd10dac0c84be921cf4f64707b049526b3e389c",
+      "size_bytes": 9597
+    },
+    {
+      "asset_id": "vehicle-v51-g9-sha256sums",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "evidence/v5.1-r2-g9/direct-chromium/SHA256SUMS",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/SHA256SUMS",
+      "previous_source_sha256": "6b5730139be788f58c13f8aeaf866573a8b3ce2d6b16220f0d4dbc8703ed5e71",
+      "previous_target_sha256": "6b5730139be788f58c13f8aeaf866573a8b3ce2d6b16220f0d4dbc8703ed5e71",
+      "recomputed_sha256": "4036a2eea79c609f65c721f4009eb5ee6533f141cdee4467a39fb3c00cb11a7b",
+      "source_git_blob_sha": "14bf287bc9903919abf003305fbe3fc6d225f133",
+      "target_git_blob_sha": "14bf287bc9903919abf003305fbe3fc6d225f133",
+      "size_bytes": 2112
+    },
+    {
+      "asset_id": "vehicle-v51-g9-desktop",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "evidence/v5.1-r2-g9/direct-chromium/01-desktop-1600-case.png",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/selected/01-desktop-1600-case.png",
+      "previous_source_sha256": "e5c8b9b3b5c7de019dc8441b09d6839cf0b917901e5e61096fceea040520b312",
+      "previous_target_sha256": "e5c8b9b3b5c7de019dc8441b09d6839cf0b917901e5e61096fceea040520b312",
+      "recomputed_sha256": "496d0f805ba1d6bd693cdd86340d09c8e7da3d499254f95ad53c47b5fbaf671a",
+      "source_git_blob_sha": "8a73ec9a79ba770a50c2572f51345a8f630b54ae",
+      "target_git_blob_sha": "8a73ec9a79ba770a50c2572f51345a8f630b54ae",
+      "size_bytes": 2428955
+    },
+    {
+      "asset_id": "vehicle-v51-g9-mobile",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "evidence/v5.1-r2-g9/direct-chromium/03-mobile-390-case.png",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/selected/03-mobile-390-case.png",
+      "previous_source_sha256": "13e06b1da3d29988893d45f26b358d2b84e4781a033997929fdbd1db94ad5fe3",
+      "previous_target_sha256": "13e06b1da3d29988893d45f26b358d2b84e4781a033997929fdbd1db94ad5fe3",
+      "recomputed_sha256": "a36d3c27f15f4b20562d659ecfee3c2b97e9d8f7668c208ecd93648ceb5946a3",
+      "source_git_blob_sha": "ff6637bfaf62df78c83bd91fe9690f5a05d66b11",
+      "target_git_blob_sha": "ff6637bfaf62df78c83bd91fe9690f5a05d66b11",
+      "size_bytes": 1326544
+    },
+    {
+      "asset_id": "vehicle-v51-g9-vin",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "evidence/v5.1-r2-g9/direct-chromium/07-vin-located.png",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/selected/07-vin-located.png",
+      "previous_source_sha256": "d0456a6f68bbe235192077ae6580b06f69822162d69399b34c449011caae3893",
+      "previous_target_sha256": "d0456a6f68bbe235192077ae6580b06f69822162d69399b34c449011caae3893",
+      "recomputed_sha256": "6f0491a2f006ff83f1bd264f148d8215b325f81879ba5253de9fe257d8bf16c7",
+      "source_git_blob_sha": "ce22b3bbf9b571e5569fb9e9c4a532e9bddda952",
+      "target_git_blob_sha": "ce22b3bbf9b571e5569fb9e9c4a532e9bddda952",
+      "size_bytes": 989776
+    },
+    {
+      "asset_id": "vehicle-v51-g9-approved",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "evidence/v5.1-r2-g9/direct-chromium/13-approved.png",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/selected/13-approved.png",
+      "previous_source_sha256": "caff51d84329f2eed3ed45e07bd6aeef1d0abc54ee52fe7bb6af1644f7c12193",
+      "previous_target_sha256": "caff51d84329f2eed3ed45e07bd6aeef1d0abc54ee52fe7bb6af1644f7c12193",
+      "recomputed_sha256": "ea143e0b9f228089c699e1d8ad7fff1cf04ffb73cb10bb7ca39d8d928734b8bb",
+      "source_git_blob_sha": "0c038e06af8c16d99c0b68e15bf6b90011d10425",
+      "target_git_blob_sha": "0c038e06af8c16d99c0b68e15bf6b90011d10425",
+      "size_bytes": 985738
+    },
+    {
+      "asset_id": "vehicle-v51-g9-audit",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "evidence/v5.1-r2-g9/direct-chromium/14-audit-log-newest.png",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/selected/14-audit-log-newest.png",
+      "previous_source_sha256": "20d7736cde9f1c784c453554d4922e94fb437cce504852e094060a5070851ede",
+      "previous_target_sha256": "20d7736cde9f1c784c453554d4922e94fb437cce504852e094060a5070851ede",
+      "recomputed_sha256": "b957446c9932d7b7b78a51a515fe3c932b28ebca8aa6db251c600928938d0470",
+      "source_git_blob_sha": "7e3a740a5783cfe888d40479499034c3099da7de",
+      "target_git_blob_sha": "7e3a740a5783cfe888d40479499034c3099da7de",
+      "size_bytes": 932348
+    },
+    {
+      "asset_id": "vehicle-v52-article",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/case-study.md",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/article/case-study.md",
+      "previous_source_sha256": "3c75f70c4d98e6c829e47f4fea7f627d32de4398394eb930ee645821e2f34ae7",
+      "previous_target_sha256": "3c75f70c4d98e6c829e47f4fea7f627d32de4398394eb930ee645821e2f34ae7",
+      "recomputed_sha256": "7884db6390eb17c675485fa5f2077a2aa93754707ca79e2862b5581ad517f36d",
+      "source_git_blob_sha": "86ed5345df322f7f9b1828f087f74925fef5e516",
+      "target_git_blob_sha": "86ed5345df322f7f9b1828f087f74925fef5e516",
+      "size_bytes": 16246
+    },
+    {
+      "asset_id": "vehicle-v52-article-plan",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/planning/article-production-plan.md",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/planning/article-production-plan.md",
+      "previous_source_sha256": "0c7f573761d7a84ef03ad1e772d9c3c09fb7d05db3baf0699c175b07040c06f9",
+      "previous_target_sha256": "0c7f573761d7a84ef03ad1e772d9c3c09fb7d05db3baf0699c175b07040c06f9",
+      "recomputed_sha256": "931f8f74dadf568e60aacfb509ecd38e4215326f3648b8ebe7c4597db2252c32",
+      "source_git_blob_sha": "7d31b87ff9126efd9fb2645a4c8b8b69ddeab02f",
+      "target_git_blob_sha": "7d31b87ff9126efd9fb2645a4c8b8b69ddeab02f",
+      "size_bytes": 12604
+    },
+    {
+      "asset_id": "vehicle-v52-capability-matrix",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/planning/fde-capability-evidence-matrix.md",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/planning/fde-capability-evidence-matrix.md",
+      "previous_source_sha256": "2bc86079a613e18cd0960970040c103aa6c4ac75fc69faa3d0d131266ecca829",
+      "previous_target_sha256": "2bc86079a613e18cd0960970040c103aa6c4ac75fc69faa3d0d131266ecca829",
+      "recomputed_sha256": "87ef690916d50a80e51b1d364d6442fb012f76d00c03b829d3509e56366eb2a2",
+      "source_git_blob_sha": "dcf38b012d47335e00865c90e933fe0fe0099734",
+      "target_git_blob_sha": "dcf38b012d47335e00865c90e933fe0fe0099734",
+      "size_bytes": 21573
+    },
+    {
+      "asset_id": "vehicle-v52-requirements-matrix",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/planning/requirements-traceability-matrix.md",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/planning/requirements-traceability-matrix.md",
+      "previous_source_sha256": "05a53eb23fa6a072ad651011652f09e4c19a72a4c6090e3b43ca5f5d3845ebfe",
+      "previous_target_sha256": "05a53eb23fa6a072ad651011652f09e4c19a72a4c6090e3b43ca5f5d3845ebfe",
+      "recomputed_sha256": "dc5cfe63ccd480577aa7d8b3d2a25021bf5d91c52fb729471b053fbc80d9b3e8",
+      "source_git_blob_sha": "41d76bd9b4cebbc2ab719ed4cada27f57e9bf034",
+      "target_git_blob_sha": "41d76bd9b4cebbc2ab719ed4cada27f57e9bf034",
+      "size_bytes": 4579
+    },
+    {
+      "asset_id": "vehicle-v52-human-review-template",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/review/INDEPENDENT_HUMAN_ARTICLE_REVIEW_TEMPLATE.md",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/review/INDEPENDENT_HUMAN_ARTICLE_REVIEW_TEMPLATE.md",
+      "previous_source_sha256": "a7023cab83e4e89fbc428f6c8004a75320967e53f3c2457894981be86a69c38e",
+      "previous_target_sha256": "a7023cab83e4e89fbc428f6c8004a75320967e53f3c2457894981be86a69c38e",
+      "recomputed_sha256": "5ac792f0edc8479282e804b3ade1b97778651e84ae6e1f864d9bad72ce1ef72e",
+      "source_git_blob_sha": "3acf897ff9c081dafef87ee31ad1daa238f469c6",
+      "target_git_blob_sha": "3acf897ff9c081dafef87ee31ad1daa238f469c6",
+      "size_bytes": 4376
+    },
+    {
+      "asset_id": "vehicle-v52-consistency",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/review/article-consistency-report.md",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/review/article-consistency-report.md",
+      "previous_source_sha256": "f0bb04f671b80da28a1d6da43462c15919c7b48cd1121ff05b02408f4cf815f7",
+      "previous_target_sha256": "f0bb04f671b80da28a1d6da43462c15919c7b48cd1121ff05b02408f4cf815f7",
+      "recomputed_sha256": "41fb1fe3c0237ac4f4830565b5a8c698631f3455e5af0b9062a8828c0f140ff9",
+      "source_git_blob_sha": "c518501a646985ab4b4036cb3c28b6f1f6d05e03",
+      "target_git_blob_sha": "c518501a646985ab4b4036cb3c28b6f1f6d05e03",
+      "size_bytes": 6246
+    },
+    {
+      "asset_id": "vehicle-v52-editorial-review",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/review/article-editorial-review.md",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/review/article-editorial-review.md",
+      "previous_source_sha256": "9147ef640754dae1c9c9c716dae721bd9af4354eded655e5c1e35282dbad349e",
+      "previous_target_sha256": "9147ef640754dae1c9c9c716dae721bd9af4354eded655e5c1e35282dbad349e",
+      "recomputed_sha256": "2e64ad45093ba20c7b23ba9b1eeab65cb113ed44270454123d05c2a32f01704a",
+      "source_git_blob_sha": "5b24384642c6c3bcd072f4e2e5b5c66a3fe54d06",
+      "target_git_blob_sha": "5b24384642c6c3bcd072f4e2e5b5c66a3fe54d06",
+      "size_bytes": 4483
+    },
+    {
+      "asset_id": "vehicle-v52-final-gate",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/review/v5.2-final-gate-matrix.md",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/review/v5.2-final-gate-matrix.md",
+      "previous_source_sha256": "dd76d00a17cc3364153939d551dee1db48793786ad5f81d374b208102b5e9554",
+      "previous_target_sha256": "dd76d00a17cc3364153939d551dee1db48793786ad5f81d374b208102b5e9554",
+      "recomputed_sha256": "77ea378844ab2c70304a8ac1227b7a688ac046b81b23b375d162deb80db64476",
+      "source_git_blob_sha": "2346611d182484caa7a4303d2e4aca8d68c54f93",
+      "target_git_blob_sha": "2346611d182484caa7a4303d2e4aca8d68c54f93",
+      "size_bytes": 6949
+    },
+    {
+      "asset_id": "vehicle-v52-visual-review",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/review/v5.2-independent-visual-review.md",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/review/v5.2-independent-visual-review.md",
+      "previous_source_sha256": "ebf3da32c51a301fcc5ebe48222389a7c61685e638698600517bca950f9d84bd",
+      "previous_target_sha256": "ebf3da32c51a301fcc5ebe48222389a7c61685e638698600517bca950f9d84bd",
+      "recomputed_sha256": "d7afe6772a4b5183f035b91d470215d2dd8c876343dc30791e5512d4f464c4cd",
+      "source_git_blob_sha": "81521118c96dffc3f44ef404b71f277605e38f74",
+      "target_git_blob_sha": "81521118c96dffc3f44ef404b71f277605e38f74",
+      "size_bytes": 6637
+    },
+    {
+      "asset_id": "vehicle-v52-reproduction",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/review/v5.2-package-reproduction-report.md",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/review/v5.2-package-reproduction-report.md",
+      "previous_source_sha256": "c2fdd32eb5c11f1ddfda70ac10e155bb4ff7e614994361ffa7b28d17b754c4db",
+      "previous_target_sha256": "c2fdd32eb5c11f1ddfda70ac10e155bb4ff7e614994361ffa7b28d17b754c4db",
+      "recomputed_sha256": "a13de7d70e7f4eb64ac33d077b40401f0da94e817f8bfcd8825944fd3334bd08",
+      "source_git_blob_sha": "ee6d7b46bb33f5677f0db29c4d408327cc64cdc2",
+      "target_git_blob_sha": "ee6d7b46bb33f5677f0db29c4d408327cc64cdc2",
+      "size_bytes": 8392
+    },
+    {
+      "asset_id": "vehicle-v52-visual-qa",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/review/v5.2-visual-qa.json",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/review/v5.2-visual-qa.json",
+      "previous_source_sha256": "e4f40e9329e0d1c0f758648216ba37359f71f26910ecd61e50b6206cea0c9000",
+      "previous_target_sha256": "e4f40e9329e0d1c0f758648216ba37359f71f26910ecd61e50b6206cea0c9000",
+      "recomputed_sha256": "b308ebb543c9556e47b4b95bea6a21d1f60e2c0c174137fa3f7760a63bb98f86",
+      "source_git_blob_sha": "7fc616a606d8f5bc8f4d5e3911091b4354d7a6cd",
+      "target_git_blob_sha": "7fc616a606d8f5bc8f4d5e3911091b4354d7a6cd",
+      "size_bytes": 3711
+    },
+    {
+      "asset_id": "vehicle-v52-release-gate",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/review/v5.2-visual-release-gate.json",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/review/v5.2-visual-release-gate.json",
+      "previous_source_sha256": "8c44c4fbcd5b491405864500592eff362c07686b5edd55cd57d8c34529c1fe9b",
+      "previous_target_sha256": "8c44c4fbcd5b491405864500592eff362c07686b5edd55cd57d8c34529c1fe9b",
+      "recomputed_sha256": "571a79e7a3b79d7b7b44ec2222f799c8bdee54c02eadd233d5085c25410ede12",
+      "source_git_blob_sha": "af2963d3e952b91996e3266d95aed09cccfbaf92",
+      "target_git_blob_sha": "af2963d3e952b91996e3266d95aed09cccfbaf92",
+      "size_bytes": 3765
+    },
+    {
+      "asset_id": "vehicle-v52-delivery-manifest",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "delivery/manifest.json",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/delivery/manifest.json",
+      "previous_source_sha256": "68e07aa8c53c3191d5125c283116860e8f5fae4281d356a9419bd3deb6588351",
+      "previous_target_sha256": "68e07aa8c53c3191d5125c283116860e8f5fae4281d356a9419bd3deb6588351",
+      "recomputed_sha256": "80e827ab2333a260e1b55fc9f007ea4db364867f1f3932927f0de2a1c6171b51",
+      "source_git_blob_sha": "7a179ff3bd0628beaef3e40b036c96ddd5f57862",
+      "target_git_blob_sha": "7a179ff3bd0628beaef3e40b036c96ddd5f57862",
+      "size_bytes": 25372
+    },
+    {
+      "asset_id": "vehicle-v52-article-evidence",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "delivery/article-evidence.json",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/delivery/article-evidence.json",
+      "previous_source_sha256": "eb2db316b6d95e2d8d339036d54d46b849d98eb426209324f571882c4305e55d",
+      "previous_target_sha256": "eb2db316b6d95e2d8d339036d54d46b849d98eb426209324f571882c4305e55d",
+      "recomputed_sha256": "7fc35059f89bfea938cad3642e5eb34e64cdbfcc770044a43b5dcb4267c62b21",
+      "source_git_blob_sha": "9051bfcddf0d2e12ab214e5a45951b8562d92157",
+      "target_git_blob_sha": "9051bfcddf0d2e12ab214e5a45951b8562d92157",
+      "size_bytes": 2955
+    },
+    {
+      "asset_id": "vehicle-v52-delivery-readme",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "delivery/README.md",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/delivery/README.md",
+      "previous_source_sha256": "e537843fc6e80c65f0039049ce55ec6d619d7f7f5b4fa8af50802db69869cc62",
+      "previous_target_sha256": "e537843fc6e80c65f0039049ce55ec6d619d7f7f5b4fa8af50802db69869cc62",
+      "recomputed_sha256": "2c76f7bc3b151a7140a1c85e3d69810962a32649b8520f7db62347d9e2a06d54",
+      "source_git_blob_sha": "634fb4eb0c3f00b5d30f5668d30d1a1871d929a2",
+      "target_git_blob_sha": "634fb4eb0c3f00b5d30f5668d30d1a1871d929a2",
+      "size_bytes": 4339
+    },
+    {
+      "asset_id": "vehicle-v52-third-party-notices",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "THIRD_PARTY_NOTICES.md",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/THIRD_PARTY_NOTICES.md",
+      "previous_source_sha256": "4664db342979bb3f7b6623cb26899768f591c3049d83e051e5e91fff528b07ae",
+      "previous_target_sha256": "4664db342979bb3f7b6623cb26899768f591c3049d83e051e5e91fff528b07ae",
+      "recomputed_sha256": "4f9df19e0c100c9eb1f314a6aeab95602d1d7b7b4cdacfcb1fcb15c12bda0246",
+      "source_git_blob_sha": "637158b407d0e960d5b41cba94f57c349205331b",
+      "target_git_blob_sha": "637158b407d0e960d5b41cba94f57c349205331b",
+      "size_bytes": 596
+    },
+    {
+      "asset_id": "vehicle-v52-assets-readme",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/assets/README.md",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/assets/README.md",
+      "previous_source_sha256": "4acf79a0ee697ff46b25e137ddae0f527e593f522edb267432d1d773e4594007",
+      "previous_target_sha256": "4acf79a0ee697ff46b25e137ddae0f527e593f522edb267432d1d773e4594007",
+      "recomputed_sha256": "4aa4aa16ff96f37c80c95faedbb791f0cc7f9debe140fc18edbea57a854c4492",
+      "source_git_blob_sha": "0be0d18f2ed0d692ba8118c6776acc1166dd5c4f",
+      "target_git_blob_sha": "0be0d18f2ed0d692ba8118c6776acc1166dd5c4f",
+      "size_bytes": 5538
+    },
+    {
+      "asset_id": "vehicle-v52-product-run-manifest",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "evidence/v5.2-photo-candidate/run-48837118890/manifest.json",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/evidence/product-run-48837118890/manifest.json",
+      "previous_source_sha256": "70ffb96db8e5024dadf20502e3771af1b6c699c7adc09727b8deaa368b25876a",
+      "previous_target_sha256": "70ffb96db8e5024dadf20502e3771af1b6c699c7adc09727b8deaa368b25876a",
+      "recomputed_sha256": "0e9ec462c514f231533754e3256fa65c723d394c84732b36a80a141e1e4337b5",
+      "source_git_blob_sha": "c3afd700f4c5dabae370ba1d26808c6ee63903c5",
+      "target_git_blob_sha": "c3afd700f4c5dabae370ba1d26808c6ee63903c5",
+      "size_bytes": 10354
+    },
+    {
+      "asset_id": "vehicle-v52-product-run-sums",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "evidence/v5.2-photo-candidate/run-48837118890/SHA256SUMS",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/evidence/product-run-48837118890/SHA256SUMS",
+      "previous_source_sha256": "7195e4a082ca7d518c8e458131accd3480ef846b0f76b0ba93b34dd1f084232c",
+      "previous_target_sha256": "7195e4a082ca7d518c8e458131accd3480ef846b0f76b0ba93b34dd1f084232c",
+      "recomputed_sha256": "9b7554acdaf55a09fe2745d47d22ffd16389a314a2d8f4bbb916329ac074ad14",
+      "source_git_blob_sha": "0d601c6fab66e690ada92166bf0ca0a944a0f9f5",
+      "target_git_blob_sha": "0d601c6fab66e690ada92166bf0ca0a944a0f9f5",
+      "size_bytes": 2204
+    },
+    {
+      "asset_id": "vehicle-v52-article-render-report",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "evidence/article-render/run-48963756240/render-report.json",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/evidence/article-render-run-48963756240/render-report.json",
+      "previous_source_sha256": "e72fdcf3e47e5f549756cf6cef7c52587420d536bf80e2661e74280f265276a4",
+      "previous_target_sha256": "e72fdcf3e47e5f549756cf6cef7c52587420d536bf80e2661e74280f265276a4",
+      "recomputed_sha256": "2d9bfa9ded1b530fb22165410e822b13e1fd6f9a4094a112b8bc60e5135320c9",
+      "source_git_blob_sha": "a31ec0daa3812e88e2857825ad75e35697536c41",
+      "target_git_blob_sha": "a31ec0daa3812e88e2857825ad75e35697536c41",
+      "size_bytes": 3863
+    },
+    {
+      "asset_id": "vehicle-v52-package-verification",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "evidence/article-delivery/run-48963756240/package-verification.json",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/evidence/article-delivery-run-48963756240/package-verification.json",
+      "previous_source_sha256": "f087bd3009cdd5a979b8585185ad7f747193c724e0ef0b655db6017c2a334c5a",
+      "previous_target_sha256": "f087bd3009cdd5a979b8585185ad7f747193c724e0ef0b655db6017c2a334c5a",
+      "recomputed_sha256": "b0587712bb4f555e03f55faefc000d90dc5adcfe1ded66aa85c30db6de1c35c9",
+      "source_git_blob_sha": "2f85b7d00ea8b740901d348f447c92d5257485e5",
+      "target_git_blob_sha": "2f85b7d00ea8b740901d348f447c92d5257485e5",
+      "size_bytes": 5411
+    },
+    {
+      "asset_id": "vehicle-v52-mobile",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "evidence/v5.2-photo-candidate/run-48837118890/03-mobile-390-case.png",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/evidence/selected/03-mobile-390-case.png",
+      "previous_source_sha256": "dff9d3d53aa12fe42749c726271ea3590eb4a9527d8a7a64a752bc74b3c16414",
+      "previous_target_sha256": "dff9d3d53aa12fe42749c726271ea3590eb4a9527d8a7a64a752bc74b3c16414",
+      "recomputed_sha256": "74e91e644d7e595e768ea14b99778139ccf021b0bcf4da286470be8d40a8486b",
+      "source_git_blob_sha": "7265da66012e934e12428ca57f6d6ab5db07d16b",
+      "target_git_blob_sha": "7265da66012e934e12428ca57f6d6ab5db07d16b",
+      "size_bytes": 1681328
+    },
+    {
+      "asset_id": "vehicle-v52-vin",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "evidence/v5.2-photo-candidate/run-48837118890/07-vin-located.png",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/evidence/selected/07-vin-located.png",
+      "previous_source_sha256": "27047a269b8147d6a64d2ae9151ca0af94e002e17bd2619cf5a7e0cdf18afccf",
+      "previous_target_sha256": "27047a269b8147d6a64d2ae9151ca0af94e002e17bd2619cf5a7e0cdf18afccf",
+      "recomputed_sha256": "6f0491a2f006ff83f1bd264f148d8215b325f81879ba5253de9fe257d8bf16c7",
+      "source_git_blob_sha": "ce22b3bbf9b571e5569fb9e9c4a532e9bddda952",
+      "target_git_blob_sha": "ce22b3bbf9b571e5569fb9e9c4a532e9bddda952",
+      "size_bytes": 989776
+    },
+    {
+      "asset_id": "vehicle-v52-approved",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "evidence/v5.2-photo-candidate/run-48837118890/13-approved.png",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/evidence/selected/13-approved.png",
+      "previous_source_sha256": "bf623727943e0622b288aeec9198dac9fb94e860c4c692871506db5b539bf5c2",
+      "previous_target_sha256": "bf623727943e0622b288aeec9198dac9fb94e860c4c692871506db5b539bf5c2",
+      "recomputed_sha256": "dbc75dd455dd93e138bc8507f244f47f2bd19d071cc66c5032be21bd7a3ea320",
+      "source_git_blob_sha": "6aea63319bd59c182f4a623cc9c1fa414062296d",
+      "target_git_blob_sha": "6aea63319bd59c182f4a623cc9c1fa414062296d",
+      "size_bytes": 985573
+    },
+    {
+      "asset_id": "vehicle-v52-audit",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "evidence/v5.2-photo-candidate/run-48837118890/14-audit-log-newest.png",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/evidence/selected/14-audit-log-newest.png",
+      "previous_source_sha256": "078d4f10f77289db6b4a4bea5c951a91d3c311199e4a11633c792797982b82a3",
+      "previous_target_sha256": "078d4f10f77289db6b4a4bea5c951a91d3c311199e4a11633c792797982b82a3",
+      "recomputed_sha256": "93765efab3a210b784e2241520a7d337efc22f97a1524dda680f0b9d5ce388a9",
+      "source_git_blob_sha": "b7eb27071c18c5f4075982a1feb3acecf28bb71c",
+      "target_git_blob_sha": "b7eb27071c18c5f4075982a1feb3acecf28bb71c",
+      "size_bytes": 932042
+    },
+    {
+      "asset_id": "vehicle-v52-detail-registration",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/assets/screenshots/detail-registration-vin.png",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/assets/detail-registration-vin.png",
+      "previous_source_sha256": "e209105e7e314c866e1caa4b3b64ddf45c11592a62b8b9bcfb13b77df697dd6a",
+      "previous_target_sha256": "e209105e7e314c866e1caa4b3b64ddf45c11592a62b8b9bcfb13b77df697dd6a",
+      "recomputed_sha256": "53e68c2b53b3e8f4baa6472b9f57d7dcbfdd132c53bd0265ce4f15e655c325d0",
+      "source_git_blob_sha": "58863bcc2234580ec5913c163043a84731add515",
+      "target_git_blob_sha": "58863bcc2234580ec5913c163043a84731add515",
+      "size_bytes": 113693
+    },
+    {
+      "asset_id": "vehicle-v52-detail-compare",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/assets/screenshots/detail-vin-compare.png",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/assets/detail-vin-compare.png",
+      "previous_source_sha256": "f19020d7978786b4062a51edc1ad0df491758c72b8f2abfe912000af14d2dd2f",
+      "previous_target_sha256": "f19020d7978786b4062a51edc1ad0df491758c72b8f2abfe912000af14d2dd2f",
+      "recomputed_sha256": "9a1c63c768b2a271b1872c9138250fe044afc6b2931d2112b2edbd06ee9bb853",
+      "source_git_blob_sha": "e1e416bef1ee075fbf03d92e7a0ab4aed5add04a",
+      "target_git_blob_sha": "e1e416bef1ee075fbf03d92e7a0ab4aed5add04a",
+      "size_bytes": 77863
+    },
+    {
+      "asset_id": "vehicle-v52-workflow-svg",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/assets/01-review-workflow.svg",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/assets/01-review-workflow.svg",
+      "previous_source_sha256": "21a37cd62ba419040004e51954dc8eb8031216ee5a094f826d6a7a7a6a9fe002",
+      "previous_target_sha256": "21a37cd62ba419040004e51954dc8eb8031216ee5a094f826d6a7a7a6a9fe002",
+      "recomputed_sha256": "8a3740233e4ffdfeb63b9d4e06fe13f392254e994f4b3e5056fc100ab82146b9",
+      "source_git_blob_sha": "a3c0ba73b50e22d0a5950a9ffc61a8032c70978a",
+      "target_git_blob_sha": "a3c0ba73b50e22d0a5950a9ffc61a8032c70978a",
+      "size_bytes": 3476
+    },
+    {
+      "asset_id": "vehicle-v52-vin-svg",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/assets/02-vin-source-location.svg",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/assets/02-vin-source-location.svg",
+      "previous_source_sha256": "1e4ea36c94dde1cd6269bddb9978340acc1eaf340b4a3b79af39babe47ab4442",
+      "previous_target_sha256": "1e4ea36c94dde1cd6269bddb9978340acc1eaf340b4a3b79af39babe47ab4442",
+      "recomputed_sha256": "e792531d9ccb30fde54e548accddb2afa207389eeadbd7f6da573b63fb95a9e3",
+      "source_git_blob_sha": "6f0ad3b5f4026c543807b46cccfa1eb34d037948",
+      "target_git_blob_sha": "6f0ad3b5f4026c543807b46cccfa1eb34d037948",
+      "size_bytes": 3579
+    },
+    {
+      "asset_id": "vehicle-v52-architecture-svg",
+      "migration_batch": "2026-12-15-007",
+      "source_path": "case/assets/03-system-architecture.svg",
+      "target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/assets/03-system-architecture.svg",
+      "previous_source_sha256": "1cbb1ea049ca8f6594821610efe61c33fb5caf4dc9433365b2fa8916b79ac759",
+      "previous_target_sha256": "1cbb1ea049ca8f6594821610efe61c33fb5caf4dc9433365b2fa8916b79ac759",
+      "recomputed_sha256": "3904a4b6588e989fc86d04a28a6dcc97ab137eeb678ad64aef174fcb68ae81f6",
+      "source_git_blob_sha": "76d74f95441b7e5182f5fa3b097649952a6bafcb",
+      "target_git_blob_sha": "76d74f95441b7e5182f5fa3b097649952a6bafcb",
+      "size_bytes": 3143
+    }
+  ],
+  "duplicate_source_groups": [
+    {
+      "source_repository": "yy3413230124-cell/fde-vehicle-review",
+      "source_commit": "a29726a8a17dd3bf337d2a5c7cd4afd6224e501c",
+      "source_path": "docs/acceptance/V5.1_R2_G9_FINAL.md",
+      "source_git_blob_sha": "b01a73b37416b4f369d668e756d5954fa631c3d7",
+      "canonical_asset_id": "vehicle-v51r2-g9-final",
+      "mirror_asset_id": "vehicle-v51-g9-final",
+      "canonical_target_path": "references/ui-benchmarks/vehicle-review-v5.1-r2/reports/G9_FINAL.md",
+      "mirror_target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/acceptance/V5.1_R2_G9_FINAL.md",
+      "reason": "V5.1 R2: UI benchmark mirror of the case-benchmark report.",
+      "identical_source_and_target_blob": true
+    },
+    {
+      "source_repository": "yy3413230124-cell/fde-vehicle-review",
+      "source_commit": "a29726a8a17dd3bf337d2a5c7cd4afd6224e501c",
+      "source_path": "evidence/v5.1-r2-g9/direct-chromium/manifest.json",
+      "source_git_blob_sha": "6fd10dac0c84be921cf4f64707b049526b3e389c",
+      "canonical_asset_id": "vehicle-v51r2-g9-manifest",
+      "mirror_asset_id": "vehicle-v51-g9-evidence-manifest",
+      "canonical_target_path": "references/ui-benchmarks/vehicle-review-v5.1-r2/g9/direct-chromium/manifest.json",
+      "mirror_target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/manifest.json",
+      "reason": "V5.1 R2: UI benchmark mirror of the case-benchmark evidence manifest.",
+      "identical_source_and_target_blob": true
+    },
+    {
+      "source_repository": "yy3413230124-cell/fde-vehicle-review",
+      "source_commit": "a29726a8a17dd3bf337d2a5c7cd4afd6224e501c",
+      "source_path": "evidence/v5.1-r2-g9/direct-chromium/SHA256SUMS",
+      "source_git_blob_sha": "14bf287bc9903919abf003305fbe3fc6d225f133",
+      "canonical_asset_id": "vehicle-v51r2-g9-checksums",
+      "mirror_asset_id": "vehicle-v51-g9-sha256sums",
+      "canonical_target_path": "references/ui-benchmarks/vehicle-review-v5.1-r2/g9/direct-chromium/SHA256SUMS",
+      "mirror_target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/SHA256SUMS",
+      "reason": "V5.1 R2: UI benchmark mirror of the case-benchmark checksum index.",
+      "identical_source_and_target_blob": true
+    },
+    {
+      "source_repository": "yy3413230124-cell/fde-vehicle-review",
+      "source_commit": "a29726a8a17dd3bf337d2a5c7cd4afd6224e501c",
+      "source_path": "evidence/v5.1-r2-g9/direct-chromium/01-desktop-1600-case.png",
+      "source_git_blob_sha": "8a73ec9a79ba770a50c2572f51345a8f630b54ae",
+      "canonical_asset_id": "vehicle-v51r2-g9-desktop",
+      "mirror_asset_id": "vehicle-v51-g9-desktop",
+      "canonical_target_path": "references/ui-benchmarks/vehicle-review-v5.1-r2/g9/direct-chromium/01-desktop-1600-case.png",
+      "mirror_target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/selected/01-desktop-1600-case.png",
+      "reason": "V5.1 R2: same original Chromium desktop screenshot indexed in UI and case benchmarks.",
+      "identical_source_and_target_blob": true
+    },
+    {
+      "source_repository": "yy3413230124-cell/fde-vehicle-review",
+      "source_commit": "a29726a8a17dd3bf337d2a5c7cd4afd6224e501c",
+      "source_path": "evidence/v5.1-r2-g9/direct-chromium/03-mobile-390-case.png",
+      "source_git_blob_sha": "ff6637bfaf62df78c83bd91fe9690f5a05d66b11",
+      "canonical_asset_id": "vehicle-v51r2-g9-mobile",
+      "mirror_asset_id": "vehicle-v51-g9-mobile",
+      "canonical_target_path": "references/ui-benchmarks/vehicle-review-v5.1-r2/g9/direct-chromium/03-mobile-390-case.png",
+      "mirror_target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/selected/03-mobile-390-case.png",
+      "reason": "V5.1 R2: same original Chromium mobile screenshot indexed in UI and case benchmarks.",
+      "identical_source_and_target_blob": true
+    },
+    {
+      "source_repository": "yy3413230124-cell/fde-vehicle-review",
+      "source_commit": "a29726a8a17dd3bf337d2a5c7cd4afd6224e501c",
+      "source_path": "evidence/v5.1-r2-g9/direct-chromium/07-vin-located.png",
+      "source_git_blob_sha": "ce22b3bbf9b571e5569fb9e9c4a532e9bddda952",
+      "canonical_asset_id": "vehicle-v51r2-g9-vin-located",
+      "mirror_asset_id": "vehicle-v51-g9-vin",
+      "canonical_target_path": "references/ui-benchmarks/vehicle-review-v5.1-r2/g9/direct-chromium/07-vin-located.png",
+      "mirror_target_path": "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/selected/07-vin-located.png",
+      "reason": "V5.1 R2: same original VIN-location screenshot indexed in UI and case benchmarks.",
+      "identical_source_and_target_blob": true
+    },
+    {
+      "source_repository": "yy3413230124-cell/fde-vehicle-review",
+      "source_commit": "d55b0faa96ae16e5c3e13cf35d55db7fdbfbca80",
+      "source_path": "case/planning/article-production-plan.md",
+      "source_git_blob_sha": "7d31b87ff9126efd9fb2645a4c8b8b69ddeab02f",
+      "canonical_asset_id": "vehicle-v52-article-plan",
+      "mirror_asset_id": "vehicle-v52-negative-article-plan",
+      "canonical_target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/planning/article-production-plan.md",
+      "mirror_target_path": "references/negative-cases/vehicle-review-v5.2/article-production-plan.md",
+      "reason": "V5.2: selected candidate planning document mirrored into the negative-case index.",
+      "identical_source_and_target_blob": true
+    },
+    {
+      "source_repository": "yy3413230124-cell/fde-vehicle-review",
+      "source_commit": "d55b0faa96ae16e5c3e13cf35d55db7fdbfbca80",
+      "source_path": "case/planning/fde-capability-evidence-matrix.md",
+      "source_git_blob_sha": "dcf38b012d47335e00865c90e933fe0fe0099734",
+      "canonical_asset_id": "vehicle-v52-capability-matrix",
+      "mirror_asset_id": "vehicle-v52-negative-capability-matrix",
+      "canonical_target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/planning/fde-capability-evidence-matrix.md",
+      "mirror_target_path": "references/negative-cases/vehicle-review-v5.2/fde-capability-evidence-matrix.md",
+      "reason": "V5.2: selected capability-evidence matrix mirrored into the negative-case index.",
+      "identical_source_and_target_blob": true
+    },
+    {
+      "source_repository": "yy3413230124-cell/fde-vehicle-review",
+      "source_commit": "d55b0faa96ae16e5c3e13cf35d55db7fdbfbca80",
+      "source_path": "case/review/v5.2-final-gate-matrix.md",
+      "source_git_blob_sha": "2346611d182484caa7a4303d2e4aca8d68c54f93",
+      "canonical_asset_id": "vehicle-v52-final-gate",
+      "mirror_asset_id": "vehicle-v52-negative-final-gate-matrix",
+      "canonical_target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/review/v5.2-final-gate-matrix.md",
+      "mirror_target_path": "references/negative-cases/vehicle-review-v5.2/v5.2-final-gate-matrix.md",
+      "reason": "V5.2: blocked final-gate matrix mirrored into the negative-case index.",
+      "identical_source_and_target_blob": true
+    },
+    {
+      "source_repository": "yy3413230124-cell/fde-vehicle-review",
+      "source_commit": "d55b0faa96ae16e5c3e13cf35d55db7fdbfbca80",
+      "source_path": "case/review/article-consistency-report.md",
+      "source_git_blob_sha": "c518501a646985ab4b4036cb3c28b6f1f6d05e03",
+      "canonical_asset_id": "vehicle-v52-consistency",
+      "mirror_asset_id": "vehicle-v52-negative-article-consistency",
+      "canonical_target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/review/article-consistency-report.md",
+      "mirror_target_path": "references/negative-cases/vehicle-review-v5.2/article-consistency-report.md",
+      "reason": "V5.2: candidate consistency review mirrored into the negative-case index.",
+      "identical_source_and_target_blob": true
+    },
+    {
+      "source_repository": "yy3413230124-cell/fde-vehicle-review",
+      "source_commit": "d55b0faa96ae16e5c3e13cf35d55db7fdbfbca80",
+      "source_path": "case/review/INDEPENDENT_HUMAN_ARTICLE_REVIEW_TEMPLATE.md",
+      "source_git_blob_sha": "3acf897ff9c081dafef87ee31ad1daa238f469c6",
+      "canonical_asset_id": "vehicle-v52-human-review-template",
+      "mirror_asset_id": "vehicle-v52-negative-human-review-template",
+      "canonical_target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/review/INDEPENDENT_HUMAN_ARTICLE_REVIEW_TEMPLATE.md",
+      "mirror_target_path": "references/negative-cases/vehicle-review-v5.2/INDEPENDENT_HUMAN_ARTICLE_REVIEW_TEMPLATE.md",
+      "reason": "V5.2: unfilled human-review template mirrored into the negative-case index.",
+      "identical_source_and_target_blob": true
+    },
+    {
+      "source_repository": "yy3413230124-cell/fde-vehicle-review",
+      "source_commit": "d55b0faa96ae16e5c3e13cf35d55db7fdbfbca80",
+      "source_path": "case/review/article-editorial-review.md",
+      "source_git_blob_sha": "5b24384642c6c3bcd072f4e2e5b5c66a3fe54d06",
+      "canonical_asset_id": "vehicle-v52-editorial-review",
+      "mirror_asset_id": "vehicle-v52-negative-ai-editorial-review",
+      "canonical_target_path": "references/case-benchmarks/vehicle-review/v5.2-candidate/review/article-editorial-review.md",
+      "mirror_target_path": "references/negative-cases/vehicle-review-v5.2/article-editorial-review.md",
+      "reason": "V5.2: AI editorial pre-review mirrored into the negative-case index; not human signoff.",
+      "identical_source_and_target_blob": true
+    }
+  ],
+  "duplicate_blob_groups": [
+    {
+      "source_git_blob_sha": "b01a73b37416b4f369d668e756d5954fa631c3d7",
+      "record_count": 2,
+      "asset_ids": [
+        "vehicle-v51r2-g9-final",
+        "vehicle-v51-g9-final"
+      ],
+      "source_identities": [
+        "yy3413230124-cell/fde-vehicle-review|a29726a8a17dd3bf337d2a5c7cd4afd6224e501c|docs/acceptance/V5.1_R2_G9_FINAL.md"
+      ],
+      "target_paths": [
+        "references/ui-benchmarks/vehicle-review-v5.1-r2/reports/G9_FINAL.md",
+        "references/case-benchmarks/vehicle-review/v5.1-r2-g9/acceptance/V5.1_R2_G9_FINAL.md"
+      ]
+    },
+    {
+      "source_git_blob_sha": "970b53216adb8dbb84c155a7647f2f70446a6f64",
+      "record_count": 2,
+      "asset_ids": [
+        "vehicle-v51r2-g9-review-decision",
+        "vehicle-v51-g9-signoff"
+      ],
+      "source_identities": [
+        "yy3413230124-cell/fde-vehicle-review|a29726a8a17dd3bf337d2a5c7cd4afd6224e501c|evidence/v5.1-r2-g9/g9/review-decision.json",
+        "yy3413230124-cell/fde-vehicle-review|a29726a8a17dd3bf337d2a5c7cd4afd6224e501c|versions/v5.1-r2-g9/case/review/g9-signoff.json"
+      ],
+      "target_paths": [
+        "references/ui-benchmarks/vehicle-review-v5.1-r2/g9/review-decision.json",
+        "references/case-benchmarks/vehicle-review/v5.1-r2-g9/signoff/g9-signoff.json"
+      ]
+    },
+    {
+      "source_git_blob_sha": "6fd10dac0c84be921cf4f64707b049526b3e389c",
+      "record_count": 2,
+      "asset_ids": [
+        "vehicle-v51r2-g9-manifest",
+        "vehicle-v51-g9-evidence-manifest"
+      ],
+      "source_identities": [
+        "yy3413230124-cell/fde-vehicle-review|a29726a8a17dd3bf337d2a5c7cd4afd6224e501c|evidence/v5.1-r2-g9/direct-chromium/manifest.json"
+      ],
+      "target_paths": [
+        "references/ui-benchmarks/vehicle-review-v5.1-r2/g9/direct-chromium/manifest.json",
+        "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/manifest.json"
+      ]
+    },
+    {
+      "source_git_blob_sha": "14bf287bc9903919abf003305fbe3fc6d225f133",
+      "record_count": 2,
+      "asset_ids": [
+        "vehicle-v51r2-g9-checksums",
+        "vehicle-v51-g9-sha256sums"
+      ],
+      "source_identities": [
+        "yy3413230124-cell/fde-vehicle-review|a29726a8a17dd3bf337d2a5c7cd4afd6224e501c|evidence/v5.1-r2-g9/direct-chromium/SHA256SUMS"
+      ],
+      "target_paths": [
+        "references/ui-benchmarks/vehicle-review-v5.1-r2/g9/direct-chromium/SHA256SUMS",
+        "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/SHA256SUMS"
+      ]
+    },
+    {
+      "source_git_blob_sha": "8a73ec9a79ba770a50c2572f51345a8f630b54ae",
+      "record_count": 2,
+      "asset_ids": [
+        "vehicle-v51r2-g9-desktop",
+        "vehicle-v51-g9-desktop"
+      ],
+      "source_identities": [
+        "yy3413230124-cell/fde-vehicle-review|a29726a8a17dd3bf337d2a5c7cd4afd6224e501c|evidence/v5.1-r2-g9/direct-chromium/01-desktop-1600-case.png"
+      ],
+      "target_paths": [
+        "references/ui-benchmarks/vehicle-review-v5.1-r2/g9/direct-chromium/01-desktop-1600-case.png",
+        "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/selected/01-desktop-1600-case.png"
+      ]
+    },
+    {
+      "source_git_blob_sha": "ff6637bfaf62df78c83bd91fe9690f5a05d66b11",
+      "record_count": 2,
+      "asset_ids": [
+        "vehicle-v51r2-g9-mobile",
+        "vehicle-v51-g9-mobile"
+      ],
+      "source_identities": [
+        "yy3413230124-cell/fde-vehicle-review|a29726a8a17dd3bf337d2a5c7cd4afd6224e501c|evidence/v5.1-r2-g9/direct-chromium/03-mobile-390-case.png"
+      ],
+      "target_paths": [
+        "references/ui-benchmarks/vehicle-review-v5.1-r2/g9/direct-chromium/03-mobile-390-case.png",
+        "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/selected/03-mobile-390-case.png"
+      ]
+    },
+    {
+      "source_git_blob_sha": "ce22b3bbf9b571e5569fb9e9c4a532e9bddda952",
+      "record_count": 3,
+      "asset_ids": [
+        "vehicle-v51r2-g9-vin-located",
+        "vehicle-v51-g9-vin",
+        "vehicle-v52-vin"
+      ],
+      "source_identities": [
+        "yy3413230124-cell/fde-vehicle-review|a29726a8a17dd3bf337d2a5c7cd4afd6224e501c|evidence/v5.1-r2-g9/direct-chromium/07-vin-located.png",
+        "yy3413230124-cell/fde-vehicle-review|d55b0faa96ae16e5c3e13cf35d55db7fdbfbca80|evidence/v5.2-photo-candidate/run-48837118890/07-vin-located.png"
+      ],
+      "target_paths": [
+        "references/ui-benchmarks/vehicle-review-v5.1-r2/g9/direct-chromium/07-vin-located.png",
+        "references/case-benchmarks/vehicle-review/v5.1-r2-g9/evidence/selected/07-vin-located.png",
+        "references/case-benchmarks/vehicle-review/v5.2-candidate/evidence/selected/07-vin-located.png"
+      ]
+    },
+    {
+      "source_git_blob_sha": "7d31b87ff9126efd9fb2645a4c8b8b69ddeab02f",
+      "record_count": 2,
+      "asset_ids": [
+        "vehicle-v52-negative-article-plan",
+        "vehicle-v52-article-plan"
+      ],
+      "source_identities": [
+        "yy3413230124-cell/fde-vehicle-review|d55b0faa96ae16e5c3e13cf35d55db7fdbfbca80|case/planning/article-production-plan.md"
+      ],
+      "target_paths": [
+        "references/negative-cases/vehicle-review-v5.2/article-production-plan.md",
+        "references/case-benchmarks/vehicle-review/v5.2-candidate/planning/article-production-plan.md"
+      ]
+    },
+    {
+      "source_git_blob_sha": "dcf38b012d47335e00865c90e933fe0fe0099734",
+      "record_count": 2,
+      "asset_ids": [
+        "vehicle-v52-negative-capability-matrix",
+        "vehicle-v52-capability-matrix"
+      ],
+      "source_identities": [
+        "yy3413230124-cell/fde-vehicle-review|d55b0faa96ae16e5c3e13cf35d55db7fdbfbca80|case/planning/fde-capability-evidence-matrix.md"
+      ],
+      "target_paths": [
+        "references/negative-cases/vehicle-review-v5.2/fde-capability-evidence-matrix.md",
+        "references/case-benchmarks/vehicle-review/v5.2-candidate/planning/fde-capability-evidence-matrix.md"
+      ]
+    },
+    {
+      "source_git_blob_sha": "2346611d182484caa7a4303d2e4aca8d68c54f93",
+      "record_count": 2,
+      "asset_ids": [
+        "vehicle-v52-negative-final-gate-matrix",
+        "vehicle-v52-final-gate"
+      ],
+      "source_identities": [
+        "yy3413230124-cell/fde-vehicle-review|d55b0faa96ae16e5c3e13cf35d55db7fdbfbca80|case/review/v5.2-final-gate-matrix.md"
+      ],
+      "target_paths": [
+        "references/negative-cases/vehicle-review-v5.2/v5.2-final-gate-matrix.md",
+        "references/case-benchmarks/vehicle-review/v5.2-candidate/review/v5.2-final-gate-matrix.md"
+      ]
+    },
+    {
+      "source_git_blob_sha": "c518501a646985ab4b4036cb3c28b6f1f6d05e03",
+      "record_count": 2,
+      "asset_ids": [
+        "vehicle-v52-negative-article-consistency",
+        "vehicle-v52-consistency"
+      ],
+      "source_identities": [
+        "yy3413230124-cell/fde-vehicle-review|d55b0faa96ae16e5c3e13cf35d55db7fdbfbca80|case/review/article-consistency-report.md"
+      ],
+      "target_paths": [
+        "references/negative-cases/vehicle-review-v5.2/article-consistency-report.md",
+        "references/case-benchmarks/vehicle-review/v5.2-candidate/review/article-consistency-report.md"
+      ]
+    },
+    {
+      "source_git_blob_sha": "3acf897ff9c081dafef87ee31ad1daa238f469c6",
+      "record_count": 2,
+      "asset_ids": [
+        "vehicle-v52-negative-human-review-template",
+        "vehicle-v52-human-review-template"
+      ],
+      "source_identities": [
+        "yy3413230124-cell/fde-vehicle-review|d55b0faa96ae16e5c3e13cf35d55db7fdbfbca80|case/review/INDEPENDENT_HUMAN_ARTICLE_REVIEW_TEMPLATE.md"
+      ],
+      "target_paths": [
+        "references/negative-cases/vehicle-review-v5.2/INDEPENDENT_HUMAN_ARTICLE_REVIEW_TEMPLATE.md",
+        "references/case-benchmarks/vehicle-review/v5.2-candidate/review/INDEPENDENT_HUMAN_ARTICLE_REVIEW_TEMPLATE.md"
+      ]
+    },
+    {
+      "source_git_blob_sha": "5b24384642c6c3bcd072f4e2e5b5c66a3fe54d06",
+      "record_count": 2,
+      "asset_ids": [
+        "vehicle-v52-negative-ai-editorial-review",
+        "vehicle-v52-editorial-review"
+      ],
+      "source_identities": [
+        "yy3413230124-cell/fde-vehicle-review|d55b0faa96ae16e5c3e13cf35d55db7fdbfbca80|case/review/article-editorial-review.md"
+      ],
+      "target_paths": [
+        "references/negative-cases/vehicle-review-v5.2/article-editorial-review.md",
+        "references/case-benchmarks/vehicle-review/v5.2-candidate/review/article-editorial-review.md"
+      ]
+    }
+  ],
+  "interpretation": "The 79 incorrect SHA-256 values were manifest metadata errors, not payload corruption. Source and destination Git blob SHAs and byte lengths matched for all 153 records. The 12 exact-source mirror groups account for 12 mirrored records and leave 141 unique source file versions. Across source blob identities, 13 groups contain 27 records, leaving 139 unique byte-content blobs. The VIN screenshot binary is reused unchanged from V5.1 in V5.2; the G9 review-decision and signoff JSON are also byte-identical despite different source paths. Two duplicate asset IDs were renamed in Batch 008; Batch 007 metadata was consolidated into one record."
+}

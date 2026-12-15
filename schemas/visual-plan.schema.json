@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FDE Case Factory Visual Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "visuals"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "visuals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "section",
+          "type",
+          "purpose",
+          "source_claims",
+          "skill_route",
+          "tool",
+          "outputs",
+          "acceptance"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "product-ui",
+              "business-flow",
+              "architecture",
+              "technical",
+              "data-chart",
+              "editorial"
+            ]
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "source_claims": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "skill_route": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tool": {
+            "type": "string"
+          },
+          "outputs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "acceptance": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

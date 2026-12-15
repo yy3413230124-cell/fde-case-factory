@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-import re
 from pathlib import Path
 from typing import Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 CaseType = Literal["product", "technical", "business", "system", "agent", "comprehensive"]
 FactStatus = Literal["verified", "partially_verified", "inferred", "unverified", "contradicted"]
@@ -71,14 +70,7 @@ class EvidenceSource(ContractModel):
     id: str = Field(min_length=1)
     path: str = Field(min_length=1)
     type: str = Field(min_length=1)
-    hash: str | None = None
-
-    @field_validator('hash')
-    @classmethod
-    def validate_sha256(cls, value: str | None) -> str | None:
-        if value is not None and not re.fullmatch(r'[a-f0-9]{64}', value):
-            raise ValueError('hash must be a lowercase SHA-256 hex digest')
-        return value
+    hash: str | None = Field(default=None, pattern="^[a-f0-9]{64}$")
 
 
 class EvidenceClaim(ContractModel):

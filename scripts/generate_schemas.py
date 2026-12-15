@@ -23,7 +23,7 @@ def main() -> None:
         schema = model.model_json_schema()
         schema = {"$schema": "https://json-schema.org/draft/2020-12/schema", **schema}
         (schema_dir / f"{name}.schema.json").write_text(
-            json.dumps(schema, ensure_ascii=False, indent=2) + "\\n",
+            json.dumps(schema, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
 

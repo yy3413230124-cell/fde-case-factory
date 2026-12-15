@@ -26,13 +26,21 @@ def test_init_creates_v1_core_files_and_six_stages(tmp_path: Path) -> None:
     assert state["stages"]["intake"] == "not_started"
 
 
-def test_init_rejects_nonempty_destination(tmp_path: Path) -> None:
+def test_init_rejects_existing_destination_without_overwriting(tmp_path: Path) -> None:
     root = tmp_path / "workspaces" / "sample-case"
     root.mkdir(parents=True)
     (root / "keep.txt").write_text("do not overwrite", encoding="utf-8")
     result = runner.invoke(app, ["init", "sample-case", "--root", str(tmp_path / "workspaces")])
     assert result.exit_code != 0
     assert (root / "keep.txt").read_text(encoding="utf-8") == "do not overwrite"
+
+
+def test_init_rejects_existing_empty_destination(tmp_path: Path) -> None:
+    root = tmp_path / "workspaces" / "sample-case"
+    root.mkdir(parents=True)
+    result = runner.invoke(app, ["init", "sample-case", "--root", str(tmp_path / "workspaces")])
+    assert result.exit_code != 0
+    assert list(root.iterdir()) == []
 
 
 def test_audit_hashes_sources_and_does_not_modify_them(tmp_path: Path) -> None:

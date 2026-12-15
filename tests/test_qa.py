@@ -171,3 +171,30 @@ def test_quality_engine_fails_on_blank_pdf_pages(tmp_path: Path) -> None:
         issue.code == "PDF_BLANK_PAGE" and issue.severity == "ERROR"
         for issue in result.issues
     )
+
+
+
+def test_quality_engine_rejects_non_svg_root_element(tmp_path: Path) -> None:
+    root = _published_workspace(tmp_path)
+    invalid = root / "assets" / "not-svg.svg"
+    invalid.write_text(
+        '<not-svg xmlns="http://www.w3.org/2000/svg"><text>Not an SVG root</text></not-svg>',
+        encoding="utf-8",
+    )
+    result = run_quality_checks(root)
+    assert any(issue.code == "SVG_INVALID" for issue in result.issues)
+
+
+def test_quality_engine_fails_when_image_viewer_is_broken(tmp_path: Path) -> None:
+    root = _published_workspace(tmp_path)
+    html_path = root / "publication" / "html" / "index.html"
+    html = html_path.read_text(encoding="utf-8")
+    listener = 'image.addEventListener("click", open);'
+    assert listener in html
+    html_path.write_text(
+        html.replace(listener, 'image.addEventListener("click", () => {});'),
+        encoding="utf-8",
+    )
+    result = run_quality_checks(root)
+    assert not result.passed
+    assert any(issue.code == "HTML_IMAGE_VIEWER" for issue in result.issues)

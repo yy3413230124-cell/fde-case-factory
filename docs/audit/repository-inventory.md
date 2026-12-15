@@ -7,7 +7,8 @@
 
 | 仓库 | 分支 / Commit | 已核验内容 | 处理结论 |
 |---|---|---|---|
-| [fde-case-harness](https://github.com/yy3413230124-cell/fde-case-harness) | main @ 107f47ece694fbdfbf925c4898046b2bbb89bd43 | 189 个 tree entries、130 个 blob、12 个 Schema、21 个 Skills、20 个默认任务、S0–S11 共 12 个阶段；版本文件为 0.1.0 | 核心历史 Harness。只读审计，不整体复制 |
+| [fde-case-factory](https://github.com/yy3413230124-cell/fde-case-factory) | main @ 597d322a0c36c2111027e578558a1f8e7bbbac9f | Private；279 个 tree entries；PR #1 已 squash 合并；153 条 GitHub 资产、11 个 Library ZIP 内容审计、3 个负面案例摘要、7 个 INACTIVE 动效 Skill 候选索引 | 唯一正式开发入口；设计基线、核心 Schema 和 M1 仍 BLOCKED |
+| [fde-case-harness](https://github.com/yy3413230124-cell/fde-case-harness) | main @ 107f47ece694fbdfbf925c4898046b2bbb89bd43 | 189 个 tree entries、130 个 blob、11 个 JSON Schema（schemas/ 下另有 README）、21 个 Skills、20 个默认任务、S0–S11 共 12 个阶段；版本文件为 0.1.0 | 核心历史 Harness。只读审计，不整体复制 |
 | [fde-case-portfolio](https://github.com/yy3413230124-cell/fde-case-portfolio) | main @ a62c5ea7dbd2dd5f... | 组合项目索引与车辆审核项目记录 | 历史 Portfolio。保留为来源，不作为新 Factory 的必需运行组件 |
 | [fde-case-portfolio](https://github.com/yy3413230124-cell/fde-case-portfolio) | backup/export-20261215 @ c6b34d98e9794c17460aeb7cc82db11dbcee8666 | 另含跨境物流智能装车外部资产，12 个文件 | 可追溯的案例来源分支 |
 | [fde-case-portfolio PR #4](https://github.com/yy3413230124-cell/fde-case-portfolio/pull/4) | work-teaching-benchmarks @ b53310434ca0d75461b51c1b79a12b9ff3ce1e66 | 41 个变更文件、8,150 行新增；城市规划与工厂三维产线教学基准包 | Draft/Open；内容可作候选参考，不能标为正式发布 |
@@ -38,3 +39,12 @@ PR #21 的 Actions Run：49236866012。PR #22 的 Actions Run：49239834433。�
 ## 5. 版本命名核验
 
 在当前可访问 GitHub 仓库、分支和 Project/Library 检索范围内，未找到明确命名为 FDE_Case_Factory_V2.1 或 FDE Case Factory V3 的独立仓库/完整升级包。当前最接近的历史系统是名为 fde-case-harness 的 0.1.0 Harness，不应擅自把它重命名为 V2.1 或 V3。
+
+
+## 6. 新仓库 M0 合并后的状态（2026-12-15）
+
+- 新仓库 main 当前 Commit：597d322a0c36c2111027e578558a1f8e7bbbac9f。
+- PR #1（audit/first-asset-migration-2026-12-15）已通过 GitHub squash merge 合入 main；迁移分支保留为审计来源。
+- main 已包含 153 条 GitHub 历史资产记录、Library 11 ZIP 内容审计、3 个 Library 负面案例摘要、7 个动效 Skill INACTIVE 候选索引，以及资产清单 Validator/CI。
+- 新仓库的 GitHub Actions Run 49551779683 成功；Validator 报告 153 条迁移记录与 34/34 provenance 声明匹配，8 项单元测试通过。
+- Factory V1.0 原始设计文档仍未找到；M0 的设计基线、核心 Schema、活动 Skill Registry 和 M1 继续 BLOCKED。

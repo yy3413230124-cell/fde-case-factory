@@ -12,6 +12,7 @@ on:
       - "schemas/**"
       - "skills/**"
       - "scripts/**"
+      - "docs/qa/**"
       - "templates/**"
       - "tests/**"
       - ".github/workflows/python-tests.yml"

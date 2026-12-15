@@ -23,6 +23,7 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 - [V1.0 设计基线来源缺口](docs/audit/baseline-source-gap.md)
 - [迁移资产来源与完整性清单](docs/audit/asset-manifest.json)
 - [历史参考资产使用边界](references/README.md)
+- [旧 Harness PRD 与架构历史参考](references/legacy-design/fde-case-harness/README.md)
 - [跨境物流智能装车候选案例](references/case-benchmarks/cross-border-loading/README.md)
 - [Work 教学样板与视觉基准](references/teaching-benchmarks/README.md)
 - [教学样板来源哈希复核报告](docs/audit/provenance-integrity-report.json)

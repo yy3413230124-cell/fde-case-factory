@@ -8,11 +8,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from markdown_it import MarkdownIt
+
 from fdecase.workspace import atomic_write, resolve_workspace
-
-IMAGE_RE = re.compile(r"!\[[^\]]*\]\((<[^>]+>|[^)\s]+)(?:\s+[^)]*)?\)")
-LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\((<[^>]+>|[^)\s]+)(?:\s+[^)]*)?\)")
-
 
 @dataclass(frozen=True)
 class QAIssue:
@@ -38,33 +36,9 @@ def _slug(value: str) -> str:
     return re.sub(r"-{2,}", "-", slug).strip("-") or "section"
 
 
-def _without_code_fences(source: str) -> str:
-    """Remove fenced code blocks before checking Markdown prose and references."""
-    lines = source.splitlines()
-    output: list[str] = []
-    fence_char: str | None = None
-    fence_length = 0
-    for line in lines:
-        if fence_char is None:
-            opening = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
-            if opening:
-                marker = opening.group(1)
-                fence_char = marker[0]
-                fence_length = len(marker)
-                output.append("")
-                continue
-            output.append(line)
-            continue
-
-        closing = re.match(
-            rf"^ {{0,3}}{re.escape(fence_char)}{{{fence_length},}}[ \t]*$",
-            line,
-        )
-        output.append("")
-        if closing:
-            fence_char = None
-            fence_length = 0
-    return "\n".join(output)
+def _parse_markdown(source: str):
+    """Use the publication parser so QA sees the same Markdown constructs as the renderer."""
+    return MarkdownIt("default", {"html": False}).parse(source)
 
 
 def _check_content(root: Path, issues: list[QAIssue], checks: list[str]) -> set[str]:
@@ -83,15 +57,19 @@ def _check_content(root: Path, issues: list[QAIssue], checks: list[str]) -> set[
         issues.append(QAIssue("ERROR", "CONTENT_EMPTY", "article.md is missing or empty."))
         checks.append("Content structure: FAIL")
         return set()
-    content_without_fences = _without_code_fences(source)
-    headings = re.findall(r"^(#{1,6})\s+(.+?)\s*$", content_without_fences, re.MULTILINE)
-    if not headings or len(headings) == 0 or len([item for item in headings if len(item[0]) == 1]) != 1:
+
+    tokens = _parse_markdown(source)
+    headings: list[tuple[int, str]] = []
+    for index, token in enumerate(tokens[:-1]):
+        if token.type == "heading_open" and tokens[index + 1].type == "inline":
+            headings.append((int(token.tag[1]), tokens[index + 1].content))
+    if not headings or sum(level == 1 for level, _ in headings) != 1:
         issues.append(QAIssue("ERROR", "CONTENT_H1", "Article must contain exactly one H1 title."))
+
     previous = 0
     anchors: set[str] = set()
     seen_anchors: dict[str, int] = {}
-    for marks, label in headings:
-        level = len(marks)
+    for level, label in headings:
         if previous and level > previous + 1:
             issues.append(
                 QAIssue("WARNING", "HEADING_SKIP", f"Heading level jumps from H{previous} to H{level}: {label}")
@@ -101,45 +79,62 @@ def _check_content(root: Path, issues: list[QAIssue], checks: list[str]) -> set[
         seen_anchors[base_anchor] = seen_anchors.get(base_anchor, 0) + 1
         occurrence = seen_anchors[base_anchor]
         anchors.add(base_anchor if occurrence == 1 else f"{base_anchor}-{occurrence}")
-    if re.search(r"章节标题|待补充|TODO|Lorem ipsum", content_without_fences, re.IGNORECASE):
+
+    prose = "\n".join(token.content for token in tokens if token.type == "inline")
+    if re.search(r"章节标题|待补充|TODO|Lorem ipsum", prose, re.IGNORECASE):
         issues.append(QAIssue("WARNING", "CONTENT_PLACEHOLDER", "Article contains an editorial placeholder."))
     checks.append(f"Content structure: {len(headings)} headings checked")
     return anchors
 
 
-def _check_links_and_images(root: Path, source: str, anchors: set[str], issues: list[QAIssue], checks: list[str]) -> None:
-    source = _without_code_fences(source)
+def _check_links_and_images(
+    root: Path,
+    source: str,
+    anchors: set[str],
+    issues: list[QAIssue],
+    checks: list[str],
+) -> None:
+    tokens = _parse_markdown(source)
     image_count = 0
-    for match in IMAGE_RE.finditer(source):
-        raw = match.group(1).strip("<>")
-        image_count += 1
-        parts = urlsplit(raw)
-        if parts.scheme in {"http", "https"}:
-            continue
-        if parts.scheme or parts.netloc:
-            issues.append(QAIssue("ERROR", "IMAGE_SCHEME", f"Unsupported image URL: {raw}"))
-            continue
-        target = (root / unquote(parts.path)).resolve()
-        if root not in target.parents or not target.is_file():
-            issues.append(QAIssue("ERROR", "IMAGE_MISSING", f"Local image is missing or outside workspace: {raw}"))
-
     link_count = 0
-    for match in LINK_RE.finditer(source):
-        raw = match.group(1).strip("<>")
-        link_count += 1
-        parts = urlsplit(raw)
-        if parts.scheme in {"http", "https", "mailto", "tel"}:
+    for block in tokens:
+        if block.type != "inline":
             continue
-        if parts.scheme or parts.netloc:
-            issues.append(QAIssue("ERROR", "LINK_SCHEME", f"Unsupported link URL: {raw}"))
-            continue
-        if not parts.path:
-            if parts.fragment and _slug(unquote(parts.fragment)) not in anchors:
-                issues.append(QAIssue("ERROR", "ANCHOR_MISSING", f"Internal heading anchor not found: {raw}"))
-            continue
-        target = (root / unquote(parts.path)).resolve()
-        if root not in target.parents or not target.exists():
-            issues.append(QAIssue("ERROR", "LINK_MISSING", f"Local link target is missing or outside workspace: {raw}"))
+        for token in block.children or []:
+            if token.type == "image":
+                raw = token.attrGet("src") or ""
+                image_count += 1
+                parts = urlsplit(raw)
+                if parts.scheme in {"http", "https"}:
+                    continue
+                if parts.scheme or parts.netloc:
+                    issues.append(QAIssue("ERROR", "IMAGE_SCHEME", f"Unsupported image URL: {raw}"))
+                    continue
+                target = (root / unquote(parts.path)).resolve()
+                if root not in target.parents or not target.is_file():
+                    issues.append(
+                        QAIssue("ERROR", "IMAGE_MISSING", f"Local image is missing or outside workspace: {raw}")
+                    )
+            elif token.type == "link_open":
+                raw = token.attrGet("href") or ""
+                link_count += 1
+                parts = urlsplit(raw)
+                if parts.scheme in {"http", "https", "mailto", "tel"}:
+                    continue
+                if parts.scheme or parts.netloc:
+                    issues.append(QAIssue("ERROR", "LINK_SCHEME", f"Unsupported link URL: {raw}"))
+                    continue
+                if not parts.path:
+                    if parts.fragment and _slug(unquote(parts.fragment)) not in anchors:
+                        issues.append(
+                            QAIssue("ERROR", "ANCHOR_MISSING", f"Internal heading anchor not found: {raw}")
+                        )
+                    continue
+                target = (root / unquote(parts.path)).resolve()
+                if root not in target.parents or not target.exists():
+                    issues.append(
+                        QAIssue("ERROR", "LINK_MISSING", f"Local link target is missing or outside workspace: {raw}")
+                    )
     checks.append(f"Markdown links and images: {link_count} links, {image_count} images checked")
 
 

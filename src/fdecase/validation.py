@@ -30,6 +30,20 @@ def validate_workspace(workspace: Path, registry_path: Path) -> list[str]:
         errors.append("run-state.yaml case_id must match case.yaml case.id")
 
     claim_ids = {claim.id for claim in evidence.claims}
+    try:
+        source_index = json.loads((workspace / "source-index.json").read_text(encoding="utf-8"))
+        indexed_sources = {
+            (record.get("path"), record.get("sha256"))
+            for record in source_index.get("files", [])
+        }
+        for source in evidence.sources:
+            if not any(path == source.path for path, _ in indexed_sources):
+                errors.append(f"evidence source {source.id} is not present in source-index.json: {source.path}")
+            elif source.hash and (source.path, source.hash) not in indexed_sources:
+                errors.append(f"evidence source {source.id} hash does not match source-index.json")
+    except (OSError, json.JSONDecodeError, AttributeError):
+        pass
+
     for item in visual.visuals:
         missing_claims = set(item.source_claims) - claim_ids
         if missing_claims:

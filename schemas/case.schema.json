@@ -70,16 +70,122 @@
       }
     },
     "writing": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "type": "string",
+          "default": "project-driven-structured-technical"
+        },
+        "technical_density": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": "high"
+        },
+        "scan_friendly": {
+          "type": "boolean",
+          "default": true
+        }
+      }
     },
     "visual": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "art_direction": {
+          "type": "string",
+          "default": ""
+        },
+        "image_generation": {
+          "type": "string",
+          "const": "disabled",
+          "default": "disabled"
+        }
+      }
     },
     "implementation": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scopes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ImplementationScope"
+          }
+        }
+      }
     },
     "publishing": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "markdown": {
+          "type": "string",
+          "enum": [
+            "required",
+            "optional"
+          ],
+          "default": "required"
+        },
+        "html": {
+          "type": "string",
+          "enum": [
+            "required",
+            "optional"
+          ],
+          "default": "required"
+        },
+        "pdf": {
+          "type": "string",
+          "enum": [
+            "required",
+            "optional"
+          ],
+          "default": "required"
+        },
+        "social_assets": {
+          "type": "string",
+          "enum": [
+            "required",
+            "optional"
+          ],
+          "default": "optional"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "ImplementationScope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Name"
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "none"
+          ],
+          "title": "Level"
+        }
+      },
+      "required": [
+        "name",
+        "level"
+      ],
+      "title": "ImplementationScope"
     }
   }
 }

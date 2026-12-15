@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0.0",
+  "rubric_id": "fde-visual-quality-v1",
+  "review_id": "V52-G9-VISUAL-REVIEW-2026-12-12",
+  "reviewer": "ChatGPT GPT-6.2 (OpenAI)",
+  "reviewer_role": "Independent AI visual reviewer",
+  "reviewer_type": "AI_MODEL",
+  "reviewer_identity_note": "This is an explicitly identified AI review record, not a human reviewer identity or owner sign-off.",
+  "reviewed_at": "2026-12-12",
+  "source_commit": "d8263164d82a19a9fe48beab7ca566731dc615f1",
+  "source_fingerprint": "fe708788630d9b3bb2da33764f880a6dea8f6ab24f278580dd6a8fec8c410fd0",
+  "evidence_run": 48837118890,
+  "evidence_artifact_id": 16551748182,
+  "evidence_manifest": "evidence/v5.2-photo-candidate/run-48837118890/manifest.json",
+  "evidence_manifest_git_blob": "c3afd700f4c5dabae370ba1d26808c6ee63903c5",
+  "evidence_sha256_manifest": "evidence/v5.2-photo-candidate/run-48837118890/SHA256SUMS",
+  "evidence_sha256_manifest_git_blob": "0d601c6fab66e690ada92166bf0ca0a944a0f9f5",
+  "screenshot_count": 18,
+  "screenshot_sha256_verified": true,
+  "browser": "Chromium 160.0.8195.19",
+  "dpr": 3,
+  "viewports_css_px": [
+    1600,
+    1280,
+    900,
+    390
+  ],
+  "score": 93,
+  "dimension_scores": {
+    "theme-and-focal-point": {
+      "score": 19,
+      "weight": 20,
+      "note": "车型外观参考照片、办件身份和 VIN 冲突形成明确主题；照片用途边界清楚。"
+    },
+    "composition-hierarchy": {
+      "score": 18,
+      "weight": 20,
+      "note": "桌面双列、900px 收敛布局和 390px 移动布局连贯；窄屏纵向内容较长。"
+    },
+    "domain-visual-quality": {
+      "score": 18,
+      "weight": 18,
+      "note": "VIN 对照、PDF 原文、定位和审核状态直接服务于材料审核任务。"
+    },
+    "icon-system": {
+      "score": 11,
+      "weight": 12,
+      "note": "线性图标系统统一，操作语义清楚。"
+    },
+    "typography-legibility": {
+      "score": 10,
+      "weight": 12,
+      "note": "主字段和关键操作可读；移动端次级信息较密，PDF 200% 需要平移。"
+    },
+    "palette-and-details": {
+      "score": 9,
+      "weight": 10,
+      "note": "深蓝、浅灰、暖色异常和成功状态形成稳定语义。"
+    },
+    "export-fidelity": {
+      "score": 8,
+      "weight": 8,
+      "note": "18 张原始截图、DPR 3、四档视口和完整哈希清单。"
+    }
+  },
+  "hard_failures": {
+    "no_added_annotations": false,
+    "unreadable_main_view": false,
+    "incorrect_core_subject": false,
+    "fake_runtime_proof": false,
+    "unreviewed_final_output": false
+  },
+  "findings": [
+    {
+      "id": "V52-VIS-01",
+      "severity": "P2",
+      "status": "ACCEPTED_WITH_NOTE",
+      "finding": "车辆主视觉是车型外观参考照片，不是合成办件申请人的真实车辆。",
+      "disposition": "产品内署名可见；文章不得描述为办件实车照片。"
+    },
+    {
+      "id": "V52-VIS-02",
+      "severity": "P2",
+      "status": "ACCEPTED_WITH_NOTE",
+      "finding": "手机 PDF 200% 阅读需要双轴平移。",
+      "disposition": "浏览器证据记录横纵触控位移，VIN 原文可被定位并进入可视区域。"
+    },
+    {
+      "id": "V52-VIS-03",
+      "severity": "P2",
+      "status": "ACCEPTED_WITH_NOTE",
+      "finding": "390px 页面较长，次级说明偏紧凑。",
+      "disposition": "核心 VIN 对照、材料入口和审核操作仍清楚，不阻断主要工作流。"
+    }
+  ],
+  "decision": "PASS",
+  "open_p0": 0,
+  "open_p1": 0,
+  "decision_scope": "Product visual quality review only; does not replace article review, Harness Manifest validation or formal product release approval.",
+  "release_status": "CANDIDATE — NOT RELEASED"
+}

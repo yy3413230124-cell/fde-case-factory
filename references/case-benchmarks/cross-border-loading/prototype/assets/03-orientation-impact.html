@@ -1,0 +1,19 @@
+<div id="f1-pose" lang="zh-CN"><div class="viz-row"><span class="text-small">可保留 · 20 箱</span><span class="text-small">△ 需重排 · 34 箱</span></div><div class="tiles" data-list></div><div class="viz-row tabular-nums" data-which aria-live="polite"></div></div>
+<style>#f1-pose .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:4px;margin-block:var(--font-size-base)}
+#f1-pose .tiles button{min-width:0}
+#f1-pose .tiles button[data-move=true]:not([aria-pressed=true]){background:color-mix(in srgb,var(--viz-series-3) 17%,transparent);color:var(--foreground)}
+#f1-pose .tiles button[data-move=false]:not([aria-pressed=true]){background:color-mix(in srgb,var(--viz-series-1) 11%,transparent);color:var(--foreground)}</style>
+<script>
+(()=>{const root=document.getElementById("f1-pose"),rows=[[1,127,60,80,50],[1,128,60,80,50],[2,129,60,50,80],[2,130,60,50,80],[2,131,60,50,80],[2,132,60,50,80],[2,133,60,50,80],[2,134,60,50,80],[2,135,60,50,80],[2,136,60,50,80],[2,137,60,50,80],[2,138,60,50,80],[2,139,60,50,80],[2,140,60,50,80],[2,141,80,60,50],[2,142,80,60,50],[2,143,80,60,50],[2,144,80,60,50],[2,145,80,60,50],[2,146,80,60,50],[2,147,80,60,50],[2,148,80,60,50],[2,149,80,60,50],[2,150,80,60,50],[2,151,80,60,50],[2,152,80,60,50],[2,153,80,60,50],[2,154,80,60,50],[2,155,80,60,50],[2,156,80,60,50],[2,157,80,60,50],[2,158,80,60,50],[2,159,50,60,80],[2,160,50,60,80],[2,161,50,60,80],[2,162,50,60,80],[2,163,50,60,80],[2,164,50,60,80],[2,165,50,60,80],[2,166,50,60,80],[2,167,50,60,80],[2,168,50,60,80],[2,169,60,50,80],[2,170,60,50,80],[2,171,60,50,80],[2,172,60,50,80],[2,173,60,50,80],[2,174,60,50,80],[2,175,60,50,80],[2,176,60,50,80],[2,177,60,50,80],[2,178,60,50,80],[2,179,60,50,80],[2,180,60,50,80]];
+
+ const el=root.querySelector('[data-list]'),info=root.querySelector('[data-which]');
+ el.innerHTML=rows.map(([t,i,l,w,h])=>`<button class="btn viz-tile text-small tabular-nums" aria-label="箱号 ${i} ${h===50?'可保留':'需重排'}" aria-pressed="false" data-move="${h!==50}" data-id="${i}">${h!==50?'△ ':''}${i}</button>`).join('');
+ function select(id){
+  let [n,i,l,w,h]=rows.find(t=>t[1]===id);
+  el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.id===id)));
+  info.innerHTML=`<strong>第 ${n} 车 · #${i}</strong><span>${l} × ${w} × ${h} cm</span><span>${h===50?'高度 50 cm，可保留':'高度 '+h+' cm，需改为 50 cm'}</span>`
+ }
+ el.addEventListener('click',e=>{let b=e.target.closest('[data-id]');if(b)select(+b.dataset.id)});select(180)
+
+})();
+</script>

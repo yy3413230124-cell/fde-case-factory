@@ -18,3 +18,4 @@
 - `legacy-design/`：旧 FDE Case Harness PRD、总体架构和历史治理提案；不作为 Factory V1.0 活动规范。
 - `legacy-skills/`：21 个旧 Harness Skills 与注册表/外部来源；仅作能力参考，不自动激活。
 - `legacy-standards/`：旧真实性、执行、安全、历史制作规范与操作手册；需与新 V1.0 基线映射。
+- `case-benchmarks/vehicle-review/`：V5.1 R2 G9 历史签收和 V5.2 教学文章候选，必须严格区分。

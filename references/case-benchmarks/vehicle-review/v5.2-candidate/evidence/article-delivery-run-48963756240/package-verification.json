@@ -1,0 +1,147 @@
+{
+  "run_id": "48963756240",
+  "artifact_id": 16612336908,
+  "source_commit": "48e579b58add1c4dd68b9f6d1ce5b3e6efe48564",
+  "evidence_commit": "28704fea537069ea49eebe73aa7359c01996442f",
+  "verified_at": "2026-12-12T18:35:52+08:00",
+  "scope": "Downloaded V5.2 candidate. Automated checks and AI review only. No independent human approval or product release.",
+  "outer": {
+    "sha256": "eaf0d72ab528e1e3ded77e1ac7717e74ac62fd4aad8e0e2e5859ebf0a51fa2da",
+    "bytes": 162446635,
+    "crc": "PASS",
+    "entries": 1,
+    "regular_files": 1,
+    "directories": 0,
+    "symlinks": 0
+  },
+  "inner": {
+    "sha256": "1bc40ff16dc6aadae2027a3cf9ff3e16ea328e26e089d7f0074da3ecf138fba5",
+    "bytes": 162438549,
+    "crc": "PASS",
+    "entries": 277,
+    "regular_files": 238,
+    "directories": 39,
+    "symlinks": 0
+  },
+  "manifest": {
+    "sha256": "80e827ab2333a260e1b55fc9f007ea4db364867f1f3932927f0de2a1c6171b51",
+    "gate_summary": {
+      "overall_status": "BLOCKED",
+      "required_gates_total": 11,
+      "required_gates_passed": 9,
+      "p0_open_count": 0,
+      "p1_open_count": 0
+    },
+    "artifacts": 47,
+    "evidence_refs": 27,
+    "nested_refs": 91,
+    "unresolved_paths": 0
+  },
+  "article": {
+    "reference": {
+      "run_id": "48955174929",
+      "source_commit": "4e523654c7e669a01aa65e40001df70b15209e80",
+      "report_sha256": "2cd78d7b9a80e0cb2be173c04d16007ee0ebd0c3dcbdd398c21bfc7bebdfb7a6"
+    },
+    "replay": {
+      "run_id": "48963756240",
+      "source_commit": "48e579b58add1c4dd68b9f6d1ce5b3e6efe48564",
+      "report_sha256": "2d9bfa9ded1b530fb22165410e822b13e1fd6f9a4094a112b8bc60e5135320c9"
+    },
+    "input_files": 13,
+    "input_match": true,
+    "screenshot_comparison": {
+      "desktop-1440.png": "c3f64f11a5f206170f8841958e07af814771830cd4917a55e8834f6a1c8774a1",
+      "mobile-390.png": "62c082c64d0798aeff487d2f8a49f941f78f8fae0eaec8991aad3ae010f6460c"
+    }
+  },
+  "product_evidence": {
+    "packaged_checksum_entries_verified": 130,
+    "external_sqlite_verified": {
+      "48837118890": "7cbf95e590e83d3928f5d76bdd46f30d03f6966a0cd57a4fbab108ccac9b82b5",
+      "48836076325": "870e48d2bf2f110a109e097853798c865926fea6e06519cda1319243806563d7"
+    }
+  },
+  "linux_rerun": {
+    "python": "3.12.16",
+    "node": "24.24.0",
+    "playwright": "1.62.0",
+    "chromium": "158.0.8127.0",
+    "source_fingerprint": "fe708788630d9b3bb2da33764f880a6dea8f6ab24f278580dd6a8fec8c410fd0",
+    "product_tests": 24,
+    "pytest_warnings": 2,
+    "node_syntax": "PASS",
+    "python_compileall": "PASS",
+    "candidate_regression_tests": 9,
+    "browser_status": "PASS",
+    "browser_capture_count": 18,
+    "browser_errors": [],
+    "approval": {
+      "ready_controls": 1,
+      "browser_requests": 1,
+      "sqlite_approval_events": 1
+    },
+    "sqlite_restart_checks": {
+      "source_fingerprint_matches_g9": true,
+      "process_a_started_and_stopped": true,
+      "sqlite_and_api_match_before_restart": true,
+      "process_b_restarted_and_stopped": true,
+      "same_sqlite_path_reused": true,
+      "distinct_process_ids": true,
+      "approved_case_persisted": true,
+      "both_vin_values_persisted": true,
+      "exactly_five_audit_events_persisted": true,
+      "no_duplicate_intake_event": true,
+      "sqlite_integrity_ok_before_and_after": true,
+      "api_matches_sqlite_after_restart": true,
+      "logical_state_unchanged_across_restart": true
+    },
+    "sqlite_sha256_before_and_after": "129f88e7ba1583744769f39524b8c7618b94c275caaa4885255f9dc71c35452e",
+    "article_checks": {
+      "exactly_one_h1": true,
+      "article_has_figures": true,
+      "article_has_images": true,
+      "all_images_have_alt": true,
+      "no_figure_captions": true,
+      "ten_fde_capabilities_mapped": true,
+      "article_fde_role_is_primary": true,
+      "no_reader_facing_image_credits": true,
+      "markdown_has_no_placeholder_code_delimiters": true,
+      "markdown_inline_code_is_balanced": true,
+      "markdown_image_count_matches_html": true,
+      "local_html_references_exist": true,
+      "manifest_primary_article_matches": true,
+      "manifest_artifacts_exist": true,
+      "svg_xml_parses": true,
+      "detail_crop_provenance_matches": true,
+      "desktop-1440_http_200": true,
+      "desktop-1440_all_images_loaded": true,
+      "desktop-1440_no_document_horizontal_overflow": true,
+      "desktop_h1_visible": true,
+      "mobile-390_http_200": true,
+      "mobile-390_all_images_loaded": true,
+      "mobile-390_no_document_horizontal_overflow": true,
+      "mobile_h1_visible": true,
+      "no_browser_console_errors": true
+    },
+    "local_browser_finished_at": "2026-12-12T10:35:51.835143+00:00"
+  },
+  "harness": {
+    "pin": "107f47ece694fbdfbf925c4898046b2bbb89bd43",
+    "official_private_ci_job": "SKIPPED",
+    "push_self_check_run": 48963756274,
+    "pr_self_check_run": 48963763478,
+    "local_visual_exit": 0,
+    "local_delivery_exit": 1,
+    "local_output": [
+      "PASS: visual 93/100; reviewer=ChatGPT GPT-6.2 (OpenAI; AI visual reviewer, not a human reviewer); direct browser and hashes checked",
+      "NOTE: human visual judgment still required; the checker verifies the submitted review, not aesthetics.",
+      "FAIL 交付门禁 overall_status 必须为 PASS",
+      "FAIL 并非所有强制门禁均已通过",
+      "",
+      "结果：FAIL（2 项）"
+    ]
+  },
+  "g9_human_review": "BLOCKED",
+  "g10_delivery": "BLOCKED"
+}

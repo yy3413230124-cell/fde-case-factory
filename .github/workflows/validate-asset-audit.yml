@@ -29,7 +29,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install package and test dependencies
-        run: python -m pip install -e ".[dev]"
+        run: python -m pip install -e ".[dev,qa]"
       - name: Install Playwright Chromium
         if: runner.os == 'Linux'
         run: python -m playwright install --with-deps chromium

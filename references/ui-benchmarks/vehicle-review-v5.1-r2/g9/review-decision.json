@@ -1,0 +1,20 @@
+{
+  "status": "SIGNED",
+  "reviewer": "Independent reviewer",
+  "reviewer_role": "FDE product visual QA",
+  "signed_at": "2026-12-11T18:59:19+08:00",
+  "source_fingerprint": "2c655b98209055d5d2c026f326ef4068c98f4ae279e9d47f92a4d49f06ca3ce9",
+  "visual_qa_sha256": "63dd75e9f986239749fec9454a4ed964cf5faf5e47d28770aa598a70b1fd1018",
+  "score": 92,
+  "hard_failures": {
+    "no_added_annotations": false,
+    "unreadable_main_view": false,
+    "incorrect_core_subject": false,
+    "fake_runtime_proof": false,
+    "unreviewed_final_output": false
+  },
+  "open_p0": 0,
+  "open_p1": 0,
+  "evidence_manifest": "evidence/v5.1-r2-g9/direct-chromium/manifest.json",
+  "review_report": "docs/acceptance/V5.1_R2_G9_FINAL.md"
+}

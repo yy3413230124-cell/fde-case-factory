@@ -1,0 +1,57 @@
+{
+  "status": "REPRODUCED",
+  "product_version": "V5.1",
+  "package_revision": "R2",
+  "internal_manifest_revision": "evidence-integrity-recheck-2026-12-11-R1",
+  "archive_copies": [
+    {
+      "name": "FDE_车辆审核_V5.1_证据修订R2.zip",
+      "bytes": 53139482,
+      "sha256": "1afe95a4d77d8f108fec8ec09ae586086b9f2cd85f62bf81a6f10ac6a3aaa4c4"
+    },
+    {
+      "name": "FDE_车辆审核_V5.1_证据修订R2.zip",
+      "bytes": 53139482,
+      "sha256": "1afe95a4d77d8f108fec8ec09ae586086b9f2cd85f62bf81a6f10ac6a3aaa4c4"
+    },
+    {
+      "name": "vehicle_v51_r2.zip",
+      "bytes": 53139482,
+      "sha256": "1afe95a4d77d8f108fec8ec09ae586086b9f2cd85f62bf81a6f10ac6a3aaa4c4"
+    }
+  ],
+  "zip_comment": "",
+  "zip_member_timestamp_first": [
+    2026,
+    12,
+    10,
+    15,
+    12,
+    22
+  ],
+  "zip_member_timestamp_last": [
+    2026,
+    12,
+    11,
+    2,
+    53,
+    12
+  ],
+  "internal_manifests": {
+    "FILE_MANIFEST_V5_1.json": {
+      "manifest_revision": "evidence-integrity-recheck-2026-12-11-R1",
+      "package_version_reported": "V5.1",
+      "source_fingerprint": "f37670ff7e3c6ee4af5449979daae9f382acd1b655aa8746dd90635811d5aca3",
+      "verified_references": 49,
+      "manifest_sha256": "c9e069bb712cd1dc04e1a39c1aeabdba6a60507994082732565050b6c0104d6a"
+    },
+    "V5_1_DELIVERY_CANDIDATE_MANIFEST.json": {
+      "manifest_revision": "evidence-integrity-recheck-2026-12-11-R1",
+      "package_version_reported": "V5.1",
+      "source_fingerprint": "f37670ff7e3c6ee4af5449979daae9f382acd1b655aa8746dd90635811d5aca3",
+      "verified_references": 50,
+      "manifest_sha256": "ba6576716b1aa6a3ab0bfa49e28aedf209db1e4705a4d75ee4afee5599c90fef"
+    }
+  },
+  "provenance_limit": "No separately verifiable R1 archive or packaging log was available for comparison. The contents establish identity and verified references. They cannot establish the packager’s intent or a complete R1-to-R2 change list."
+}

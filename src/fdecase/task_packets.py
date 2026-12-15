@@ -7,7 +7,8 @@ from pathlib import Path
 from fdecase.context import build_context
 from fdecase.models import VisualPlanFile, load_yaml_model
 from fdecase.skill_router import SkillRouter
-from fdecase.validation import validate_workspace\nfrom fdecase.workspace import WorkspaceError
+from fdecase.validation import validate_workspace
+from fdecase.workspace import WorkspaceError
 
 TASKS = {
     "intake": {

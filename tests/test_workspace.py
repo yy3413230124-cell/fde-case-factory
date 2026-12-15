@@ -219,6 +219,7 @@ def test_cli_end_to_end_across_process_boundaries(tmp_path: Path) -> None:
         ],
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=False,
     )
     assert init.returncode == 0, init.stdout + init.stderr
@@ -231,6 +232,7 @@ def test_cli_end_to_end_across_process_boundaries(tmp_path: Path) -> None:
         [sys.executable, "-m", "fdecase.cli", "audit", str(root)],
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=False,
     )
     assert audit.returncode == 0, audit.stdout + audit.stderr
@@ -239,12 +241,14 @@ def test_cli_end_to_end_across_process_boundaries(tmp_path: Path) -> None:
         [sys.executable, "-m", "fdecase.cli", "status", str(root), "--json"],
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=False,
     )
     resume = subprocess.run(
         [sys.executable, "-m", "fdecase.cli", "resume", str(root), "--json"],
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=False,
     )
     assert status.returncode == resume.returncode == 0

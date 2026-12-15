@@ -64,3 +64,19 @@ Library 中的 Infographic Design Harness / Style Harness 属于独立科研绘�
 - P1-1B-R2 仅有隔离评审，不代表正式生产通过。
 - V2.5 多张图被拒；V2.4 feedforward-network 图被记录为该工程的 Gold，但该 Gold 只适用于科研网络结构图，不是通用案例配图模板。
 - 不迁移整个大型 Harness ZIP，不把被拒图作为正向视觉参考。
+
+
+## 6. 首批实际迁移（2026-12-15）
+
+从 `fde-case-harness` 固定来源 Commit `107f47ece694fbdfbf925c4898046b2bbb89bd43` 选择性复制 6 项纯文本资产。迁移目标位于新仓库 `references/`，没有复制旧 Harness 的活动规则或执行代码。
+
+| 资产 | 类别 | 迁移位置 | 使用边界 |
+|---|---|---|---|
+| ADR-009 视觉优先与零附加标注 | positive-reference | `references/legacy-decisions/` | 历史决策参考；待 V1.0 基线正式吸收，不直接成为活动规范 |
+| ADR-010 视觉迭代闭环 | positive-reference | `references/legacy-decisions/` | 先 V0 实际查看，再迭代重渲染；历史记录原文保留 |
+| ADR-011 响应式布局 | positive-reference | `references/legacy-decisions/` | 产品界面不强制 3:4；宣传图比例另行处理 |
+| ADR-013 文章为主要读者交付物 | positive-reference | `references/legacy-decisions/` | 文章中心原则参考；不替代新系统完整 PRD |
+| 视觉验收绕过 RCA | negative-case | `references/negative-cases/` | 工程 PASS 不等于产品/视觉 PASS |
+| 车辆审核 V0 严格视觉失败记录 | negative-case | `references/negative-cases/` | 保留 55/100 失败、P0 问题与 G7 阻塞的原始记录 |
+
+每个文件的来源 Commit、原路径、Git blob SHA、SHA-256、字节数、目标路径、许可状态与迁移 Commit 见 `docs/audit/asset-manifest.json`。6/6 文件的源/目标 Git blob SHA、SHA-256、字节数和解码内容均已复验一致。

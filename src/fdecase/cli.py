@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from typing import Optional
 
 import typer
 
@@ -45,7 +44,7 @@ def _handle_error(error: Exception) -> None:
 @app.command()
 def init(
     case_id: str = typer.Argument(..., help="Stable case identifier, e.g. smart-logistics-loading"),
-    title: Optional[str] = typer.Option(None, "--title", help="Human-readable case title"),
+    title: str | None = typer.Option(None, "--title", help="Human-readable case title"),
     case_type: str = typer.Option(
         "technical", "--type",
         help="One of product, technical, business, system, agent, comprehensive.",

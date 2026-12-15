@@ -12,6 +12,7 @@ import typer
 
 from fdecase.context import build_context
 from fdecase.intake import audit_sources
+from fdecase.publishing.renderer import render_html, render_pdf
 from fdecase.task_packets import build_task_packet
 from fdecase.validation import validate_workspace
 from fdecase.workspace import (
@@ -247,6 +248,39 @@ def task(
         )
         atomic_write(destination, packet)
         typer.secho(f"Task packet written: {destination}", fg=typer.colors.GREEN)
+    except (WorkspaceError, OSError, ValueError) as error:
+        _handle_error(error)
+
+
+
+render_app = typer.Typer(
+    name="render",
+    help="Render the Markdown article into HTML or PDF.",
+    no_args_is_help=True,
+)
+app.add_typer(render_app, name="render")
+
+
+@render_app.command("html")
+def render_html_command(
+    workspace: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True),
+) -> None:
+    """Render article.md into the standalone HTML publication."""
+    try:
+        output = render_html(workspace)
+        typer.secho(f"HTML publication: {output}", fg=typer.colors.GREEN)
+    except (WorkspaceError, OSError, ValueError) as error:
+        _handle_error(error)
+
+
+@render_app.command("pdf")
+def render_pdf_command(
+    workspace: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True),
+) -> None:
+    """Render article.md into the independently paginated PDF publication."""
+    try:
+        output = render_pdf(workspace)
+        typer.secho(f"PDF publication: {output}", fg=typer.colors.GREEN)
     except (WorkspaceError, OSError, ValueError) as error:
         _handle_error(error)
 

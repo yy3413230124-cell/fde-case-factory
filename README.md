@@ -73,3 +73,25 @@ fdecase task ./workspaces/smart-logistics-loading editorial --host manual
 ```
 
 M2 的 `validate`、`context` 和 `task` 正在实现与验收；以 GitHub main 的合并状态为准。
+
+
+## 数字出版（M3）
+
+安装开发依赖并准备 Chromium：
+
+```bash
+python -m pip install -e ".[dev]"
+python -m playwright install chromium
+```
+
+从唯一正文源生成两种出版物：
+
+```bash
+fdecase render html ./workspaces/my-case
+fdecase render pdf ./workspaces/my-case
+```
+
+- HTML：`publication/html/index.html`
+- PDF：`publication/pdf/article.pdf`
+
+HTML 和 PDF 均由 `article.md` 生成；本地图片会复制到出版目录，缺失或越界引用会被拒绝。

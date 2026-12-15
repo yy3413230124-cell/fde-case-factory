@@ -1,0 +1,359 @@
+{
+  "started_at": "2026-12-11T10:00:07.647845+00:00",
+  "revision": "V5.1 R2 G9 revision",
+  "source_commit": "2d869ced99608ef3374272002c822e2708d47b80",
+  "source_fingerprint": "2c655b98209055d5d2c026f326ef4068c98f4ae279e9d47f92a4d49f06ca3ce9",
+  "navigation_mode": "DIRECT_URL",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "playwright": "1.66.0",
+  "screenshots": [
+    {
+      "path": "01-desktop-1600-case.png",
+      "step": "open_case_and_detect_conflict",
+      "captured_at": "2026-12-11T10:00:14.967202+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        5034
+      ],
+      "full_page": true,
+      "sha256": "496d0f805ba1d6bd693cdd86340d09c8e7da3d499254f95ad53c47b5fbaf671a"
+    },
+    {
+      "path": "02-responsive-1280.png",
+      "step": "responsive_initial",
+      "captured_at": "2026-12-11T10:00:18.747699+00:00",
+      "width_css": 1280,
+      "height_css": 900,
+      "dpr": 3,
+      "pixels": [
+        3840,
+        5565
+      ],
+      "full_page": true,
+      "sha256": "1607822c4a962ae9cc9642693adb37c3dff314ef83c69c5595425335a2cfb7ba"
+    },
+    {
+      "path": "02-responsive-900.png",
+      "step": "responsive_initial",
+      "captured_at": "2026-12-11T10:00:27.635881+00:00",
+      "width_css": 900,
+      "height_css": 900,
+      "dpr": 3,
+      "pixels": [
+        2700,
+        7908
+      ],
+      "full_page": true,
+      "sha256": "e042d1ac185a4741abeca927fc22ef1fff0b569fa174267fa76ffcc4f7961168"
+    },
+    {
+      "path": "03-mobile-390-case.png",
+      "step": "responsive_initial",
+      "captured_at": "2026-12-11T10:00:31.644561+00:00",
+      "width_css": 390,
+      "height_css": 844,
+      "dpr": 3,
+      "pixels": [
+        1170,
+        7608
+      ],
+      "full_page": true,
+      "sha256": "a36d3c27f15f4b20562d659ecfee3c2b97e9d8f7668c208ecd93648ceb5946a3"
+    },
+    {
+      "path": "04-mobile-pdf-200-panned.png",
+      "step": "mobile_pdf_independent_pan",
+      "captured_at": "2026-12-11T10:00:33.319317+00:00",
+      "width_css": 390,
+      "height_css": 844,
+      "dpr": 3,
+      "pixels": [
+        1170,
+        2532
+      ],
+      "full_page": false,
+      "sha256": "0fb3711216ac4f55042a34143071851f609a508b13321d1592b612891a209eb3"
+    },
+    {
+      "path": "05-mobile-pdf-expanded.png",
+      "step": "mobile_pdf_expanded",
+      "captured_at": "2026-12-11T10:00:33.544204+00:00",
+      "width_css": 390,
+      "height_css": 844,
+      "dpr": 3,
+      "pixels": [
+        1170,
+        2532
+      ],
+      "full_page": false,
+      "sha256": "e00ca079c875ad5fae6c3638d7814733cfbb7203d412d709fda89e0989c75518"
+    },
+    {
+      "path": "05b-mobile-vin-located.png",
+      "step": "mobile_locate_source",
+      "captured_at": "2026-12-11T10:00:33.953440+00:00",
+      "width_css": 390,
+      "height_css": 844,
+      "dpr": 3,
+      "pixels": [
+        1170,
+        2532
+      ],
+      "full_page": false,
+      "sha256": "69758ef146b8a12f3dac0f17ad330d6bd998c3c6cf7cd37aefee6c9f5725b4a9"
+    },
+    {
+      "path": "06-desktop-pdf-page-2.png",
+      "step": "registration_pdf_next_page",
+      "captured_at": "2026-12-11T10:00:34.709627+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "274fb84eaf5d0cffde7a2a68ca24bf763da21a004afa2147db6755d0de6da2d7"
+    },
+    {
+      "path": "07-vin-located.png",
+      "step": "locate_source",
+      "captured_at": "2026-12-11T10:00:35.913590+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "6f0491a2f006ff83f1bd264f148d8215b325f81879ba5253de9fe257d8bf16c7"
+    },
+    {
+      "path": "08-return-dialog.png",
+      "step": "enter_correction_reason",
+      "captured_at": "2026-12-11T10:00:37.607754+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "7ac3a19daa4e10019bfbd3d32ea72092305aaed5382e9fb6400dccca731d679a"
+    },
+    {
+      "path": "09-returned.png",
+      "step": "return_for_correction",
+      "captured_at": "2026-12-11T10:00:38.313300+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "e1f97cdf034bf41d61324f8acdd3069e70ed33319ca232eed4c811747f07aaa6"
+    },
+    {
+      "path": "10-correction-dialog.png",
+      "step": "fill_corrected_vin",
+      "captured_at": "2026-12-11T10:00:39.866061+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "f708e13bdcb23b68255ebd514b5693e66dc032c4d1833010dd949967b8e589fb"
+    },
+    {
+      "path": "11-resubmitted.png",
+      "step": "resubmit_correction",
+      "captured_at": "2026-12-11T10:00:40.704141+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "7d1ca9eb25884bb986d51cf408579cccdb0d5489d780f07df54a05957a62d22f"
+    },
+    {
+      "path": "12-rechecked.png",
+      "step": "recheck",
+      "captured_at": "2026-12-11T10:00:41.253445+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "f37816c7c9a528a9c6ce231957e66b7a243fd427c621501b0f2d60051fa95938"
+    },
+    {
+      "path": "13-approved.png",
+      "step": "approve",
+      "captured_at": "2026-12-11T10:00:41.879304+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "ea143e0b9f228089c699e1d8ad7fff1cf04ffb73cb10bb7ca39d8d928734b8bb"
+    },
+    {
+      "path": "14-audit-log-newest.png",
+      "step": "review_latest_audit_events",
+      "captured_at": "2026-12-11T10:00:45.305431+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "b957446c9932d7b7b78a51a515fe3c932b28ebca8aa6db251c600928938d0470"
+    },
+    {
+      "path": "15-audit-log-earliest.png",
+      "step": "review_earliest_audit_events",
+      "captured_at": "2026-12-11T10:00:45.684280+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "f037b06852ba2aa06dbef6ff4754a52cabcacf4fcc26b31b20199df32442d941"
+    }
+  ],
+  "url": "http://127.0.0.1:55589/",
+  "health": {
+    "status": "ok",
+    "service": "vehicle-review",
+    "storage": "sqlite"
+  },
+  "cjk_font": "Noto Sans CJK SC",
+  "browser": "Chromium",
+  "browser_version": "160.0.8195.19",
+  "mobile_200_percent": {
+    "before": {
+      "x": 75,
+      "y": 0,
+      "scrollWidth": 704,
+      "scrollHeight": 989,
+      "clientWidth": 364,
+      "clientHeight": 591,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    "after_horizontal_input": {
+      "x": 250,
+      "y": 0,
+      "scrollWidth": 704,
+      "scrollHeight": 989,
+      "clientWidth": 364,
+      "clientHeight": 591,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    "after_vertical_input": {
+      "x": 250,
+      "y": 160,
+      "scrollWidth": 704,
+      "scrollHeight": 989,
+      "clientWidth": 364,
+      "clientHeight": 591,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    "after_horizontal_touch_swipe": {
+      "x": 155,
+      "y": 160,
+      "scrollWidth": 704,
+      "scrollHeight": 989,
+      "clientWidth": 364,
+      "clientHeight": 591,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    "after_vertical_touch_swipe": {
+      "x": 155,
+      "y": 65,
+      "scrollWidth": 704,
+      "scrollHeight": 989,
+      "clientWidth": 364,
+      "clientHeight": 591,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    }
+  },
+  "mobile_located_vin": {
+    "zoom": "200%",
+    "visible_css_bounds": {
+      "left": 80.03697478991597,
+      "top": 472.9971422209026,
+      "right": 312.49411764705883,
+      "bottom": 489.40583479092976
+    },
+    "source_page": 1
+  },
+  "downloads": [
+    {
+      "path": "registration-before.pdf",
+      "download_name": "registration-REG-2026-1209-0842.pdf",
+      "pages": 2,
+      "expected_vin_in_pdf": "LVRH6P9Y6R0008427",
+      "vin_box_on_page_one": [
+        0.41008403361344536,
+        0.38004750593824227,
+        0.7529411764705882,
+        0.39714963645663226
+      ],
+      "sha256": "c6c1a494b5b7d38216745524e6689cbf47c1e7ef1a7f02f8bf7cafec6f435bb4"
+    },
+    {
+      "path": "registration-after.pdf",
+      "download_name": "registration-REG-2026-1209-0842.pdf",
+      "pages": 2,
+      "expected_vin_in_pdf": "LVRH6P9Y6R0008421",
+      "vin_box_on_page_one": [
+        0.41008403361344536,
+        0.38004750593824227,
+        0.7529411764705882,
+        0.39714963645663226
+      ],
+      "sha256": "f062f46416fbcfa616dba3e2482c9251a10ca67d1f29a9054774582d77dc9f61"
+    }
+  ],
+  "approval": {
+    "ready_controls": 1,
+    "browser_requests": 1,
+    "sqlite_approval_events": 1
+  },
+  "browser_errors": [],
+  "failed_requests": [],
+  "bad_http_responses": [],
+  "status": "PASS",
+  "finished_at": "2026-12-11T10:00:46.060867+00:00"
+}

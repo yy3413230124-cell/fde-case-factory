@@ -27,7 +27,7 @@
 | 资产类别 | 数量 / 内容 | 审计判断 |
 |---|---|---|
 | 产品需求与架构 | docs/product/prd-v1.0.md、docs/architecture/overall-architecture.md | 旧 Harness 设计，不是当前声明的 Case Factory V1.0 基线 |
-| 数据 Schema | 12 个 | 可作历史数据模型参考；不可直接继承 |
+| 数据 Schema | 11 个 JSON Schema（另有 schemas/README.md） | 可作历史数据模型参考；不可直接继承 |
 | Skills | 21 个 | 具备统一格式；需逐项映射到新六阶段后才能成为活动 Skill |
 | 默认 Workflow | 20 个任务、S0–S11 共 12 个阶段 | 与新系统六阶段要求冲突，不迁移为默认生产流程 |
 | 质量门禁 | G0–G10 | 有价值的历史门禁经验；不可直接照搬编号与全套流程 |

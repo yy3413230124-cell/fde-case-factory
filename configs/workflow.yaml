@@ -1,0 +1,20 @@
+schema_version: 1
+stages:
+  - id: intake
+    purpose: Project material audit and evidence understanding.
+    required_outputs: [case.yaml, evidence.yaml, source-index.json]
+  - id: editorial
+    purpose: Article positioning and content architecture.
+    required_outputs: [editorial-plan.md]
+  - id: visual_planning
+    purpose: Visual art direction and task planning.
+    required_outputs: [visual-plan.yaml]
+  - id: production
+    purpose: Parallel article and visual production.
+    required_outputs: [article.md, assets/]
+  - id: publishing
+    purpose: Independent HTML and PDF publication.
+    required_outputs: [publication/html/index.html, publication/pdf/article.pdf]
+  - id: quality
+    purpose: Independent acceptance and delivery.
+    required_outputs: [qa-report.md, manifest.json]

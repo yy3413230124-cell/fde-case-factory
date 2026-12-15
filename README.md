@@ -18,6 +18,7 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 
 - [GitHub 历史仓库清单](docs/audit/repository-inventory.md)
 - [历史资产分类清单](docs/audit/asset-inventory.md)
+- [Library ZIP 包级完整性审计](docs/audit/library-package-audit.json)
 - [新旧规范冲突裁决](docs/audit/conflict-resolution.md)
 - [迁移决策与状态](docs/audit/migration-decisions.md)
 - [V1.0 设计基线来源缺口](docs/audit/baseline-source-gap.md)

@@ -33,6 +33,34 @@ app = typer.Typer(
 )
 
 
+render_app = typer.Typer(name="render", help="Publish article.md to HTML or PDF.", no_args_is_help=True)
+app.add_typer(render_app, name="render")
+
+
+@render_app.command("html")
+def render_html_command(
+    workspace: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True),
+) -> None:
+    """Render article.md to a responsive standalone HTML publication."""
+    try:
+        output = render_html(resolve_workspace(workspace))
+        typer.secho(f"HTML published: {output}", fg=typer.colors.GREEN)
+    except (PublicationError, OSError, ValueError) as error:
+        _handle_error(error)
+
+
+@render_app.command("pdf")
+def render_pdf_command(
+    workspace: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True),
+) -> None:
+    """Render article.md to a paginated A4 PDF using Chromium."""
+    try:
+        output = render_pdf(resolve_workspace(workspace))
+        typer.secho(f"PDF published: {output}", fg=typer.colors.GREEN)
+    except (PublicationError, OSError, ValueError) as error:
+        _handle_error(error)
+
+
 @app.callback()
 def configure_output_encoding() -> None:
     """Use UTF-8 for CLI output, including Windows redirected stdout/stderr."""

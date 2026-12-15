@@ -15,3 +15,4 @@
 
 - `legacy-decisions/`：ADR-009、ADR-010、ADR-011、ADR-013。
 - `negative-cases/`：视觉验收绕过问题 RCA、车辆审核 V0 严格视觉失败记录。
+- `legacy-design/`：旧 FDE Case Harness PRD、总体架构和历史治理提案；不作为 Factory V1.0 活动规范。

@@ -43,22 +43,22 @@ def _markdown_parser() -> MarkdownIt:
 
     parser.core.ruler.after("inline", "fde_heading_ids", add_heading_ids)
 
-    def render_image(tokens, index, _options, _env) -> str:
+    def render_image(_renderer, tokens, index, _options, _env) -> str:
         token = tokens[index]
         src = token.attrGet("src") or ""
         alt = token.content or ""
         title = token.attrGet("title")
         title_attr = f' title="{html.escape(title, quote=True)}"' if title else ""
         caption = (
-            f"<figcaption>{html.escape(alt)}</figcaption>"
+            f'<span class="article-figure-caption">{html.escape(alt)}</span>'
             if alt.strip()
             else ""
         )
         return (
-            '<figure class="article-figure">'
+            '<span class="article-figure">'
             f'<img src="{html.escape(src, quote=True)}" '
             f'alt="{html.escape(alt, quote=True)}"{title_attr} loading="lazy">'
-            f"{caption}</figure>"
+            f"{caption}</span>"
         )
 
     parser.add_render_rule("image", render_image)

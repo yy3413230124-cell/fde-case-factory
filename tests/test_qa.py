@@ -95,3 +95,74 @@ def test_cli_qa_command_returns_pass_and_fail_exit_codes(tmp_path: Path) -> None
     failed = runner.invoke(app, ["qa", str(root)])
     assert failed.exit_code == 1
     assert "IMAGE_MISSING" in failed.output
+
+
+
+def test_quality_engine_ignores_links_and_images_inside_fenced_code(tmp_path: Path) -> None:
+    root = _published_workspace(tmp_path)
+    article = (root / "article.md").read_text(encoding="utf-8")
+    article += (
+        "\n\n\`\`\`markdown\n"
+        "![Example](assets/not-a-real-image.png)\n"
+        "[Example](not-a-real-file.md)\n"
+        "\`\`\`\n"
+    )
+    (root / "article.md").write_text(article, encoding="utf-8")
+    result = run_quality_checks(root)
+    assert not any(issue.code in {"IMAGE_MISSING", "LINK_MISSING"} for issue in result.issues)
+
+
+def test_quality_engine_matches_duplicate_heading_anchor_suffixes(tmp_path: Path) -> None:
+    root = _published_workspace(tmp_path)
+    (root / "article.md").write_text(
+        "# Repeated headings\n\n## Details\n\n## Details\n\n[Second](#details-2)\n",
+        encoding="utf-8",
+    )
+    result = run_quality_checks(root)
+    assert not any(issue.code == "ANCHOR_MISSING" for issue in result.issues)
+
+
+def test_quality_engine_rejects_data_url_images_consistently_with_renderer(tmp_path: Path) -> None:
+    root = _published_workspace(tmp_path)
+    (root / "article.md").write_text(
+        "# Embedded image\n\n![Embedded](data:image/png;base64,AAAA)\n",
+        encoding="utf-8",
+    )
+    result = run_quality_checks(root)
+    assert any(issue.code == "IMAGE_SCHEME" for issue in result.issues)
+
+
+def test_quality_engine_fails_on_browser_console_errors(tmp_path: Path) -> None:
+    root = _published_workspace(tmp_path)
+    html_path = root / "publication" / "html" / "index.html"
+    html = html_path.read_text(encoding="utf-8")
+    assert "</body>" in html
+    html_path.write_text(
+        html.replace("</body>", '<script>console.error("qa-console-error")</script></body>'),
+        encoding="utf-8",
+    )
+    result = run_quality_checks(root)
+    assert not result.passed
+    assert any(
+        issue.code == "HTML_CONSOLE_ERROR" and "qa-console-error" in issue.message
+        for issue in result.issues
+    )
+
+
+def test_quality_engine_fails_on_blank_pdf_pages(tmp_path: Path) -> None:
+    import pymupdf
+
+    root = _published_workspace(tmp_path)
+    pdf_path = root / "publication" / "pdf" / "article.pdf"
+    blank_pdf = tmp_path / "with-blank-page.pdf"
+    with pymupdf.open(pdf_path) as document:
+        document.new_page()
+        document.save(blank_pdf)
+    blank_pdf.replace(pdf_path)
+
+    result = run_quality_checks(root)
+    assert not result.passed
+    assert any(
+        issue.code == "PDF_BLANK_PAGE" and issue.severity == "ERROR"
+        for issue in result.issues
+    )

@@ -109,3 +109,14 @@ Library 中的 02_交付方法论.pdf 是 FDE 岗位交付方法论资料，包�
 - ChatGPT Space 列表返回 0 个可访问 Space；按 Factory V1.0、设计文档、六阶段/CLI 等关键词搜索 Pages，只命中两份跨境物流智能装车页面，没有 Factory 产品设计页。
 
 **最终结论不变：** 不能把旧 Harness PRD、历史审计文本或跨境物流案例 Page 改名为 Factory V1.0 设计基线。原件找回前，M1 核心契约与实现保持 BLOCKED。
+
+
+## 旧 Harness 文档计数与实际仓库树的差异
+
+对旧仓库 main@107f47ece694fbdfbf925c4898046b2bbb89bd43 的 Git tree 与默认 Workflow 再次直接计数：
+
+- workflows/definitions/default-fde-case.yaml 中有 20 个 task_id。
+- schemas/ 目录有 11 个 JSON Schema 文件，另有 schemas/README.md，因此目录共有 12 个条目。
+- Skills 目录有 21 个 SKILL.md。
+
+部分历史审计文本/语义检索片段曾出现“19 个任务、9 个 Schema”或将目录条目数写成 Schema 数的情况；这些不是当前 main 文件树的实际数量。后续引用旧 Harness 能力时，以固定 Commit 的实际文件树为准，并区分“JSON Schema 文件数”与“目录条目数”。旧 Harness PRD/架构中的规格描述仍保留为历史文档，不等同于当前实现数量。

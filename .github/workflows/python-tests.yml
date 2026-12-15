@@ -30,6 +30,10 @@ jobs:
           cache: pip
       - name: Install package and test dependencies
         run: python -m pip install -e ".[dev]"
+      - name: Build wheel and verify runtime resources
+        run: |
+          python -m pip wheel --no-deps . --wheel-dir dist
+          python -c "import glob,zipfile; z=zipfile.ZipFile(glob.glob('dist/*.whl')[0]); n=set(z.namelist()); required={'fdecase/templates/html/article.html.j2','fdecase/templates/html/style.css','fdecase/templates/html/print.css','fdecase/templates/article/editorial-plan.md','fdecase/resources/configs/skill-registry.yaml','fdecase/resources/skills/fde-case-editor/SKILL.md','fdecase/resources/skills/fde-visual-director/SKILL.md','fdecase/resources/schemas/case.schema.json'}; missing=required-n; assert not missing, missing; print('Wheel resources: PASS')"
       - name: Install Playwright Chromium
         if: runner.os == 'Linux'
         run: python -m playwright install --with-deps chromium

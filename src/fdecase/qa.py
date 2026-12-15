@@ -194,7 +194,8 @@ def _check_browser(root: Path, issues: list[QAIssue], checks: list[str], screens
         checks.append("Browser QA: SKIPPED")
         return
     try:
-        from playwright.sync_api import Error as PlaywrightError, sync_playwright
+        from playwright.sync_api import Error as PlaywrightError
+        from playwright.sync_api import sync_playwright
     except ImportError:
         issues.append(QAIssue("ERROR", "PLAYWRIGHT_MISSING", "Playwright is required for browser QA."))
         return

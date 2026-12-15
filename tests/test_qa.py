@@ -110,6 +110,7 @@ def test_quality_engine_ignores_links_and_images_inside_fenced_code(tmp_path: Pa
         "![Example](assets/not-a-real-image.png)\n"
         "[Example](not-a-real-file.md)\n"
         "```\n"
+        "\nInline code: `![Inline](assets/inline-not-real.png) [Inline](missing-inline.md)`\n"
     )
     (root / "article.md").write_text(article, encoding="utf-8")
     result = run_quality_checks(root)
@@ -134,6 +135,38 @@ def test_quality_engine_normalizes_punctuation_in_heading_anchors(tmp_path: Path
     )
     result = run_quality_checks(root)
     assert not any(issue.code == "ANCHOR_MISSING" for issue in result.issues)
+
+
+def test_quality_engine_checks_reference_style_links_and_images(tmp_path: Path) -> None:
+    root = _published_workspace(tmp_path)
+    (root / "article.md").write_text(
+        "# Reference assets\n\n"
+        "![Missing image][hero]\n\n"
+        "[Missing document][notes]\n\n"
+        "[hero]: assets/missing.png\n"
+        "[notes]: missing.md\n",
+        encoding="utf-8",
+    )
+    result = run_quality_checks(root)
+    codes = {issue.code for issue in result.issues}
+    assert "IMAGE_MISSING" in codes
+    assert "LINK_MISSING" in codes
+
+
+def test_quality_engine_supports_setext_headings_and_renderer_anchors(tmp_path: Path) -> None:
+    root = _published_workspace(tmp_path)
+    (root / "article.md").write_text(
+        "Anchor normalization\n"
+        "====================\n\n"
+        "Foo - Bar\n"
+        "---------\n\n"
+        "[Section](#foo-bar)\n",
+        encoding="utf-8",
+    )
+    result = run_quality_checks(root)
+    codes = {issue.code for issue in result.issues}
+    assert "CONTENT_H1" not in codes
+    assert "ANCHOR_MISSING" not in codes
 
 
 def test_quality_engine_rejects_data_url_images_consistently_with_renderer(tmp_path: Path) -> None:

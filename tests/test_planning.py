@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 import yaml
-from jsonschema import Draft202012Validator, validate as validate_json_schema
+from jsonschema import Draft202012Validator, ValidationError, validate as validate_json_schema
 from typer.testing import CliRunner
 
 from fdecase.cli import app
@@ -221,7 +221,7 @@ def test_json_schema_rejects_invalid_case_type() -> None:
     }
     try:
         validate_json_schema(instance=invalid_case, schema=schema)
-    except Exception as error:
+    except ValidationError as error:
         assert "not-a-case-type" in str(error)
     else:
         raise AssertionError("JSON Schema accepted an invalid case type")

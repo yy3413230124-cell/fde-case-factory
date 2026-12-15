@@ -134,3 +134,26 @@ Library 中的 Infographic Design Harness / Style Harness 属于独立科研绘�
 - 多项目治理文档和 ADR-012 明确为 PROPOSED，不作为已批准决策。
 - 这些文件不构成新《FDE Case Factory 产品需求与系统总体设计 V1.0》的原件。
 - 迁移 SHA-256 与源/目标 Git blob SHA 记录在资产清单中；源仓库保持不变。
+
+
+## 10. 旧 Harness Skills（2026-12-15）
+
+从旧 Harness 固定 Commit `107f47ece694fbdfbf925c4898046b2bbb89bd43` 迁移 25 项资产：21 个本地 `SKILL.md`、注册表、Skill 使用说明、外部 Skill 来源说明和来源清单。
+
+审计结论见 `docs/audit/skills-inventory.md`：
+
+- 21 个本地 Skills：19 个旧注册表 P0、2 个 P1。
+- 15 个外部 Skill 来源：已记录来源，不代表已安装；Figma 类来源依赖 Host 和工具连接。
+- `codex-visual-skills-runbook.md` 记录 20 个本地 Skills，与同一来源 Commit 的 registry 21 个不一致。
+- 高价值能力包括文章双阶段生产、真实浏览器证据、V0→视觉诊断→源文件修改→重渲染、专业图示半自动化、素材许可管理和独立质量审查。
+- 所有旧 Skill 路径、Schema、G0–G10、旧 Rubric、优先级和依赖图均不自动成为新 Factory 合同。
+
+**状态：** 21/21 已物理迁移并哈希复验；新 Factory 活动 Skills 注册表仍未建立。不得直接把旧 Skills 全部激活或默认加载。
+
+## 11. 旧 Harness 规范与操作手册（2026-12-15）
+
+从旧 Harness 固定 Commit 迁移 7 项资产：真实性政策、执行政策、安全政策、全局历史制作规范、ADR-008、视觉 Skills 操作手册和 Greenfield Runner quickstart。
+
+可复用原则包括：最小权限、不可信输入、真实执行记录、失败可恢复、真实性/合成数据区分、Claim→Evidence、文章叙事和视觉零附加标注。旧 Task/Run 状态、20-task DAG、旧 CLI 路径、G0–G10 和旧 Rubric 仅保留为历史参考。
+
+迁移后发现并登记的历史漂移：旧视觉 runbook 声称 20 个本地 Skills，而 registry 实际为 21 个。相关文件未被静默修订。

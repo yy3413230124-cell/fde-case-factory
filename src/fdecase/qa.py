@@ -278,7 +278,21 @@ def _check_pdf(root: Path, issues: list[QAIssue], checks: list[str], screenshots
             for index, page in enumerate(document, start=1):
                 if page.rect.width <= 0 or page.rect.height <= 0:
                     issues.append(QAIssue("ERROR", "PDF_PAGE_SIZE", f"PDF page {index} has invalid dimensions."))
-                if not page.get_text().strip() and not page.get_images():
+                body_bottom = page.rect.height - 45
+                has_body_text = any(
+                    len(block) > 4 and str(block[4]).strip() and block[1] < body_bottom
+                    for block in page.get_text("blocks")
+                )
+                has_body_image = any(
+                    rect.y0 < body_bottom
+                    for image in page.get_images(full=True)
+                    for rect in page.get_image_rects(image[0])
+                )
+                has_body_drawing = any(
+                    drawing.get("rect") is not None and drawing["rect"].y0 < body_bottom
+                    for drawing in page.get_drawings()
+                )
+                if not (has_body_text or has_body_image or has_body_drawing):
                     issues.append(QAIssue("ERROR", "PDF_BLANK_PAGE", f"PDF page {index} appears blank."))
                 pixmap = page.get_pixmap(matrix=fitz.Matrix(1.1, 1.1), alpha=False)
                 screenshot = page_dir / f"page-{index:03d}.png"

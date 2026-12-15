@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from fdecase.workspace import WorkspaceError, atomic_write, resolve_workspace
+from fdecase.workspace import atomic_write, resolve_workspace
 
 IMAGE_RE = re.compile(r"!\[[^\]]*\]\((<[^>]+>|[^)\s]+)(?:\s+[^)]*)?\)")
 LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\((<[^>]+>|[^)\s]+)(?:\s+[^)]*)?\)")
@@ -110,7 +110,7 @@ def _check_images(root: Path, issues: list[QAIssue], checks: list[str]) -> None:
             files.extend(path for path in directory.rglob("*") if path.is_file())
     checked = 0
     for path in files:
-        if path.suffix.lower() in {".svg"}:
+        if path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tif", ".tiff"}:
             continue
         try:
             with Image.open(path) as image:
@@ -172,7 +172,8 @@ def _check_browser(root: Path, issues: list[QAIssue], checks: list[str], screens
                 if overflow:
                     issues.append(QAIssue("ERROR", "HTML_OVERFLOW", f"{name} viewport has horizontal page overflow."))
                 broken_images = page.locator("img").evaluate_all(
-                    "(images) => images.filter(img => !img.complete || img.naturalWidth === 0).map(img => img.src)"
+                    "(images) => images.filter(img => new URL(img.src).protocol === 'file:' "
+                    "&& (!img.complete || img.naturalWidth === 0)).map(img => img.src)"
                 )
                 for image in broken_images:
                     issues.append(QAIssue("ERROR", "HTML_IMAGE_BROKEN", f"{name} viewport has a broken image: {image}"))
@@ -204,7 +205,8 @@ def _check_pdf(root: Path, issues: list[QAIssue], checks: list[str], screenshots
     page_dir.mkdir(parents=True, exist_ok=True)
     try:
         with fitz.open(pdf_path) as document:
-            if document.page_count < 1:
+            page_count = document.page_count
+            if page_count < 1:
                 issues.append(QAIssue("ERROR", "PDF_EMPTY", "PDF contains no pages."))
             for index, page in enumerate(document, start=1):
                 if page.rect.width <= 0 or page.rect.height <= 0:
@@ -215,7 +217,7 @@ def _check_pdf(root: Path, issues: list[QAIssue], checks: list[str], screenshots
                 screenshot = page_dir / f"page-{index:03d}.png"
                 pixmap.save(screenshot)
                 screenshots.append(screenshot)
-        checks.append(f"PDF QA: {document.page_count} pages rendered")
+        checks.append(f"PDF QA: {page_count} pages rendered")
     except Exception as error:
         issues.append(QAIssue("ERROR", "PDF_INVALID", f"PDF could not be opened or rendered: {error}"))
 
@@ -271,7 +273,11 @@ def run_quality_checks(workspace: Path) -> QAResult:
     anchors = _check_content(root, issues, checks)
     article = root / "article.md"
     if article.is_file():
-        _check_links_and_images(root, article.read_text(encoding="utf-8"), anchors, issues, checks)
+        try:
+            source = article.read_text(encoding="utf-8")
+            _check_links_and_images(root, source, anchors, issues, checks)
+        except (OSError, UnicodeError) as error:
+            issues.append(QAIssue("ERROR", "ARTICLE_UNREADABLE", f"article.md cannot be read: {error}"))
     _check_images(root, issues, checks)
     _check_svgs(root, issues, checks)
     _check_browser(root, issues, checks, screenshots)

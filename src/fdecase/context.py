@@ -9,19 +9,19 @@ from pathlib import Path
 from fdecase.workspace import WorkspaceError
 
 STAGE_FILES = {
-    "intake": ["case.yaml", "source-index.json"],
-    "editorial": ["case.yaml", "evidence.yaml", "editorial-plan.md", "source-index.json"],
+    "intake": ["case.yaml", "run-state.yaml", "source-index.json"],
+    "editorial": ["case.yaml", "run-state.yaml", "evidence.yaml", "editorial-plan.md", "source-index.json"],
     "visual_planning": [
-        "case.yaml", "evidence.yaml", "editorial-plan.md", "visual-plan.yaml", "source-index.json",
+        "case.yaml", "run-state.yaml", "evidence.yaml", "editorial-plan.md", "visual-plan.yaml", "source-index.json",
     ],
     "production": [
-        "case.yaml", "evidence.yaml", "editorial-plan.md", "visual-plan.yaml", "article.md",
+        "case.yaml", "run-state.yaml", "evidence.yaml", "editorial-plan.md", "visual-plan.yaml", "article.md",
         "source-index.json",
     ],
-    "publishing": ["article.md", "visual-plan.yaml", "source-index.json"],
+    "publishing": ["run-state.yaml", "article.md", "visual-plan.yaml", "source-index.json"],
     "quality": [
         "case.yaml", "evidence.yaml", "editorial-plan.md", "visual-plan.yaml", "article.md",
-        "qa-report.md", "source-index.json",
+        "qa-report.md", "run-state.yaml", "source-index.json",
     ],
 }
 MAX_CONTEXT_BYTES = 512 * 1024

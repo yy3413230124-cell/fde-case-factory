@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 
 import yaml
-from jsonschema import Draft202012Validator, ValidationError, validate as validate_json_schema
+from jsonschema import Draft202012Validator, ValidationError
+from jsonschema import validate as validate_json_schema
 from typer.testing import CliRunner
 
 from fdecase.cli import app

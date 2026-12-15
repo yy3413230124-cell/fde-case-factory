@@ -1,0 +1,154 @@
+{
+  "html": "6e9a8ee412d4e2752f9f00e1d1e46ad00fd46c864b1529a51f17de1bfa892006",
+  "app": "19b35c919416eb66f27ebc2188cccd068eb81a91fc04f943a58ef8c51da7309b",
+  "images": [
+    [
+      "shots/hero.png",
+      "dd1f0ab80f1059cd9eae29eb2a02a449436e4639f1200b5c22373adb7bede881"
+    ],
+    [
+      "shots/road.png",
+      "9c70f64065166955b80b05699851ce63c03990584879c07ae43bd8749c4e3f6c"
+    ],
+    [
+      "plates/01-street.svg",
+      "1f0375b83f0a37155d348148ce3569e22cec063fae56aa4909fda3034028f031"
+    ],
+    [
+      "plates/02-architecture.svg",
+      "78545515cc3a4c85eaff80fc4c76ccc5170d3a0e0ddb9a538f4ec14a4d6a4c79"
+    ],
+    [
+      "plates/03-layers.svg",
+      "d126a9f75a9b5e97d829892b659fd3506f14e4dc5bd91f71e6ad990fbf694246"
+    ],
+    [
+      "plates/04-ring.svg",
+      "ec99fb1c924303ed66ac8359aec3aea11b10e5fdc31ad72774fe7a5ed8c20a19"
+    ],
+    [
+      "shots/edge.png",
+      "e3e0e3638d02fc251953325a0ad5312a0987ab15fac3300acd78482008386f53"
+    ],
+    [
+      "plates/05-overlap.svg",
+      "1a20e15fd65836aff116ad3cbe9f4a46dab1232c8dc2b33754c3e53a2a3e059d"
+    ],
+    [
+      "plates/06-gap.svg",
+      "1c966dd9b8658e51a9f5a72c47cb313a676384b0dce8aec199fd440fbf869819"
+    ],
+    [
+      "plates/07-rules.svg",
+      "6a274db80bc0d81088b3431c9044ac0d4eda93c91a7207413ac6f52096de6185"
+    ],
+    [
+      "shots/missing.png",
+      "2e663f55b9cd84b6bd98bab03e46e5609ada9cec167f845602d81d98c711336a"
+    ],
+    [
+      "plates/08-matrix.svg",
+      "874bbd27a885918cbdfc9fbaf23e18d11d28b08dfd856ba0659589df6868d416"
+    ],
+    [
+      "plates/09-score.svg",
+      "6409adb0442df9b9cc227a813913b12df6066a05b5bacc7015b6c355c31ea717"
+    ],
+    [
+      "plates/10-ai.svg",
+      "f96ec6145fdf06de36223d3ecff95807036f25b4b1b81f5ec5adc15089be541f"
+    ],
+    [
+      "plates/11-scan.svg",
+      "921e02290ab051a6309f0feedf66708bf985a01b5d01f2c0562a8fb1c5e91a2d"
+    ],
+    [
+      "plates/12-zero.svg",
+      "901f01af4842fa2f37a65f17dc08041a4ef22db4f8ef5e8f6107cd37e37e7557"
+    ],
+    [
+      "shots/instruction.png",
+      "1b71f1354e92f4d1853a8ab45d1274c1a67ce32d39eff6cf1afea61276975a54"
+    ],
+    [
+      "plates/13-receipt.svg",
+      "1126560c08a6886d5086c49fa99dd089fa4157917cf1b39711f5abdc2dac3da4"
+    ],
+    [
+      "shots/board.png",
+      "b142979309cf375fb6e957e4bf6febcad4ae604ce94c7ee9cdbaa36543b3dcc0"
+    ],
+    [
+      "handset",
+      "ad7232243557bce8d92f85999f6ab0626e27c436c8085c775730f804195d2a32"
+    ],
+    [
+      "streets-phone",
+      "ed32866bcb67affc1f394ce8031408a74ec4b629958d4ec37b9d7cf3ba1509e9"
+    ]
+  ],
+  "checks": [
+    {
+      "width": 390,
+      "overflow": false,
+      "all_images": true,
+      "weights_checked": 101,
+      "gallery": 19,
+      "all_downloads": 4,
+      "worksheet_identical": true,
+      "geo_identical": true,
+      "zoom": true,
+      "same_name_count": 4,
+      "resume_selection": "P-13",
+      "weight_31_pick_3": "P-18",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "all_images": true,
+      "weights_checked": 101,
+      "gallery": 19,
+      "all_downloads": 4,
+      "worksheet_identical": true,
+      "geo_identical": true,
+      "zoom": true,
+      "same_name_count": 4,
+      "resume_selection": "P-13",
+      "weight_31_pick_3": "P-18",
+      "errors": []
+    },
+    {
+      "width": 320,
+      "overflow": false,
+      "all_images": true,
+      "weights_checked": 101,
+      "gallery": 19,
+      "all_downloads": 4,
+      "worksheet_identical": true,
+      "geo_identical": true,
+      "zoom": true,
+      "same_name_count": 4,
+      "resume_selection": "P-13",
+      "weight_31_pick_3": "P-18",
+      "errors": []
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "all_images": true,
+      "weights_checked": 101,
+      "gallery": 19,
+      "all_downloads": 4,
+      "worksheet_identical": true,
+      "geo_identical": true,
+      "zoom": true,
+      "same_name_count": 4,
+      "resume_selection": "P-13",
+      "weight_31_pick_3": "P-18",
+      "errors": []
+    }
+  ],
+  "engine": "158.0.8127.0",
+  "status": "PASS"
+}

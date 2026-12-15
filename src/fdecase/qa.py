@@ -134,7 +134,7 @@ def _check_links_and_images(root: Path, source: str, anchors: set[str], issues: 
             continue
         if not parts.path:
             if parts.fragment and _slug(unquote(parts.fragment)) not in anchors:
-                issues.append(QAIssue("WARNING", "ANCHOR_MISSING", f"Internal heading anchor not found: {raw}"))
+                issues.append(QAIssue("ERROR", "ANCHOR_MISSING", f"Internal heading anchor not found: {raw}"))
             continue
         target = (root / unquote(parts.path)).resolve()
         if root not in target.parents or not target.exists():
@@ -229,8 +229,8 @@ def _check_browser(root: Path, issues: list[QAIssue], checks: list[str], screens
                             QAIssue("ERROR", "HTML_OVERFLOW", f"{name} viewport has horizontal page overflow.")
                         )
                     broken_images = page.locator("img").evaluate_all(
-                        "(images) => images.filter(img => img.src.startsWith('file:') "
-                        "&& (!img.complete || img.naturalWidth === 0)).map(img => img.src)"
+                        "(images) => images.filter(img => !img.complete || img.naturalWidth === 0) "
+                        ".map(img => img.currentSrc || img.src)"
                     )
                     for image in broken_images:
                         issues.append(

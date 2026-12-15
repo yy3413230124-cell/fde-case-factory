@@ -5,7 +5,7 @@ This file is the entry contract for Codex, Claude Code, ChatGPT and any external
 ## Before every task
 
 1. Read `README.md` and the relevant files under `docs/audit/`.
-2. Read the active design baseline and ADRs once they are committed. Until then, do not infer missing requirements.
+2. Read `docs/product/FDE_CASE_FACTORY_PRD_V1.0.md` as the authoritative product and implementation baseline. Do not replace it with legacy Harness specifications.
 3. Check the current GitHub branch, commit, issue and task state before editing.
 4. State which source files and evidence support the work.
 
@@ -25,7 +25,7 @@ This file is the entry contract for Codex, Claude Code, ChatGPT and any external
 
 ## Design constraints
 
-- The production workflow has six stages. Their names, boundaries and contracts must come from the approved V1.0 design baseline. Do not copy the legacy S0-S11 workflow.
+- The production workflow has exactly six stages as defined in `docs/product/FDE_CASE_FACTORY_PRD_V1.0.md`. Do not copy the legacy S0-S11 workflow.
 - Do not copy the legacy Repository-Native architecture, 20-task DAG, G0-G10 gates, 2+N portfolio topology or AgentTeams integration as V1.0 defaults without an explicit decision in the approved baseline.
 - Local-first, file-driven Workspace and CLI contracts must remain recoverable and inspectable.
 - External Agents must use documented file/CLI contracts; do not couple the core system to one vendor or one orchestration product.

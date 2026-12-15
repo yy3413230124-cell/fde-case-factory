@@ -1,0 +1,24 @@
+<div id="reprice" lang="zh-CN"><label class="form-label">单车门槛 <strong data-limit></strong><input type="range" class="form-range" min="90" max="102" step=".5" value="98" aria-label="统计门槛"></label>
+<div class="viz-row text-small"><span>90 方</span><span style="margin-left:auto">102 方</span></div><div aria-live="polite" data-out></div></div>
+<style>#reprice .form-label,#reprice .form-range{display:block;width:100%}
+#reprice .strip{display:flex;flex-wrap:nowrap;gap:2px;margin:6px 0 12px}
+#reprice .strip span{display:block;flex:1;height:25px;background:var(--muted);min-width:0}
+#reprice .strip span[data-hit=true]{background:var(--viz-series-1)}
+#reprice .line{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+#reprice [data-out]{margin-top:var(--font-size-base)}</style>
+<script>
+(()=>{const root=document.getElementById("reprice"),rows=[[93015975,88535800,8202000,95616825,89040425,44196750,93643600,91964175,32418225,94966925,90711400,38700150,91848075,89495050,54981700,95616825,88713550,32593725,93703425,90972550,28975725,94966925,90971625,47131275,96549325,90181525,20950725,93703425,90496025,33315525,94289475,89407500,19365525,95616825,93012025,240000,92993900,92565600,30578100,92711100,88185725,13812525,94426825,90998025,19476000,95616825,87662450,59332425,92711100,90710350,27790575,91543175,74428975,93683700,90109250,22932375,95616825,88911125,28461225],[98270150,79906125,11577500,99887250,86913550,42053200,98836650,84353300,34836050,99744475,86079300,38554700,94656650,83892175,57776000,99738875,84756925,32428300,100044850,82078350,31528500,99970875,83528450,49570500,100078875,87810500,19792200,98173525,84526050,34815400,99990300,82528000,20544200,99572000,81267850,8029000,99144900,82912000,34080700,99813975,82720375,12175000,98419750,83184600,23296500,100300050,84695750,57615900,99671675,84032150,27508200,98354175,67617975,100419775,82932550,23373000,99755300,85884275,27349600],[98270150,79906125,11577500,99887250,86913550,42053200,98836650,84353300,34836050,99744475,86079300,38554700,94656650,83892175,57776000,99738875,84756925,32428300,100044850,82078350,31528500,99970875,83528450,49570500,100078875,87810500,19792200,98173525,84526050,34815400,99990300,82528000,20544200,95616825,93252025,99144900,82912000,34080700,99813975,82720375,12175000,98419750,83184600,23296500,100300050,84695750,57615900,99671675,84032150,27508200,98354175,67617975,100419775,82932550,23373000,99755300,85884275,27349600]];
+
+ let input=root.querySelector('input'),out=root.querySelector('[data-out]');
+ function plot(){
+   const x=+input.value;
+   root.querySelector('[data-limit]').textContent=x+' 方';
+   out.innerHTML=rows.map((r,i)=>{
+    let v=r.slice().sort((a,b)=>b-a),pass=v.filter(t=>t>=1e6*x).length;
+    return `<div class="line"><span>${['大件先装','首车优先','车队优先'][i]}</span><span class="tabular-nums">${pass} / ${r.length} 辆　${(100*pass/r.length).toFixed(1)}%</span></div><div class="strip" role="img" aria-label="有 ${pass} 辆达到门槛">${v.map(t=>`<span data-hit="${t>=x*1e6}" data-tooltip="${(t/1e6).toFixed(3)} 方"></span>`).join('')}</div>`
+   }).join('')+'<div class="text-small text-muted">每格一辆，按装载量从高到低排列 · 实色为达标车辆</div>'
+ }
+ input.addEventListener('input',plot);plot()
+
+})();
+</script>

@@ -1,0 +1,66 @@
+# 历史资产分类清单
+
+本清单区分“资产存在”“来源已核验”“质量已评审”“允许迁移”四种状态。文件名或 PR 描述不构成质量结论。
+
+## 1. 旧 Harness 核心资产
+
+来源：[fde-case-harness main](https://github.com/yy3413230124-cell/fde-case-harness/tree/main)，Commit 107f47ece694fbdfbf925c4898046b2bbb89bd43。
+
+| 资产类别 | 数量 / 内容 | 审计判断 |
+|---|---|---|
+| 产品需求与架构 | docs/product/prd-v1.0.md、docs/architecture/overall-architecture.md | 旧 Harness 设计，不是当前声明的 Case Factory V1.0 基线 |
+| 数据 Schema | 12 个 | 可作历史数据模型参考；不可直接继承 |
+| Skills | 21 个 | 具备统一格式；需逐项映射到新六阶段后才能成为活动 Skill |
+| 默认 Workflow | 20 个任务、S0–S11 共 12 个阶段 | 与新系统六阶段要求冲突，不迁移为默认生产流程 |
+| 质量门禁 | G0–G10 | 有价值的历史门禁经验；不可直接照搬编号与全套流程 |
+| 视觉决策 | ADR-009、010、011 | 视觉无叠加注释、先做再迭代、响应式而非固定 3:4，原则继续有效 |
+| 文章决策 | ADR-013 | 文章作为主要交付物，原则继续有效 |
+| 失败复盘 | visual-acceptance-bypass-rca.md、vehicle-review-v0-strict-visual-audit.md | 负面案例，必须保留其根因与失败证据 |
+
+## 2. 可复用但未合并的工程候选
+
+来源：[fde-case-harness PR #20–#22](https://github.com/yy3413230124-cell/fde-case-harness/pulls)。
+
+- scripts/continuity.py：SHA-256、原子写入、Writer 锁、状态校验、恢复卡片。
+- scripts/case_inspect.py：只读检查、GitHub PR/Commit 对照、交付包比较。
+- scripts/case_jobs.py：输入摘要、请求幂等、分支移动保护、检查点发布。
+- scripts/harness_cli.py：init/status/start/finish/resume/rework/refresh/inspect/next 等命令。
+
+这些代码有真实 CI 记录，但仍绑定旧 Harness 的目录、Schema 和 12 阶段流程。当前 CLI 没有完整的 Finding 新增/解决命令。应提取经过验证的原语，不整体复制 700+ 行 CLI 或整套工作流。
+
+## 3. 教学案例与视觉基准
+
+| 来源 | 资产 | 可复用价值 | 当前状态 |
+|---|---|---|---|
+| [Portfolio PR #4](https://github.com/yy3413230124-cell/fde-case-portfolio/pull/4) | 城市规划选址文章、逐图策划、SVG、PDF 页面预览、provenance、reader-check | 地图表达、逐图策划、编辑型图文布局 | 候选基准；PR 未合并 |
+| [Portfolio PR #4](https://github.com/yy3413230124-cell/fde-case-portfolio/pull/4) | 工厂三维产线文章、逐图策划、SVG、PDF 页面预览、proof | 工业三维表达、交班流程、状态与证据呈现 | 候选基准；PR 未合并 |
+| [Portfolio backup/export](https://github.com/yy3413230124-cell/fde-case-portfolio/tree/backup/export-20261215) | 跨境物流智能装车文章、复现说明、HTML 工作台、Node 规则引擎、来源页记录 | 业务故事、确定性算法、可复现原型 | 候选；文章含非便携 visualize: 引用 |
+| [Vehicle V5.1 R2](https://github.com/yy3413230124-cell/fde-vehicle-review/tree/acceptance/v5.1-r2) | G9 报告、G10 运行报告、真实 Chromium 桌面/移动截图 | 真实产品界面、版本级验收、跨设备验证 | 工程与 UI 正向参考；文章写法不直接采纳 |
+| [Vehicle V5.2](https://github.com/yy3413230124-cell/fde-vehicle-review/tree/work/v5.2-fde-article-20261212) | 文章策划、FDE 能力证据矩阵、G9/G10 门禁矩阵、独立视觉预审、文章一致性报告 | 文章策划、能力证据映射、候选与签收分离 | 未发布候选；G9/G10 BLOCKED |
+
+## 4. Library 案例包 SHA-256 清单
+
+以下 SHA-256 是对原始 ZIP 字节计算的包级哈希；ZIP 完整性检查均可正常读取。原件仍保留在用户 Library，本轮未把整包复制到新仓库。
+
+| Library 资产 | File ID | 大小 | SHA-256 | 审计定位 |
+|---|---|---:|---|---|
+| 三维 CAD 标准件库 FDE 工程与验证候选 | file_000000006e6081fb9ee078a374c126cc | 6,626,015 B | cc604759eda85c6f65f6d5cfb6b2a98c97c56b54857004ce6e47845da3a74f77 | 三维交互与工程证据候选；无正式 G9/G10 |
+| TikTok 达人建联匹配与履约提醒 | file_00000000eccc81f5914eb1db16a167b4 | 6,243,262 B | 38558263b5b34dfcac075edd493767179febe6ce4334b76255cbad3a4c2a1a51 | 叙事与迭代参考；合成数据、无运行时 LLM |
+| 制造经验传承知识库 | file_0000000048ec81f588405c4a556c729c | 3,715,764 B | 37fb9fbcf1efecf57b30335b6a07d9f9dc441913ddf06a8adb0ba151e8ae0991 | 文章与检索工程参考；30 项后端测试、合成数据 |
+| 城市规划选址 FDE 动效源码与验收 | file_00000000c7a081f5a4f4f01cbc483006 | 10,063,402 B | 7a631087648cbf19bdf1e9d70345c977bbb09c23073a293665bde7976791ca07 | 动效/动画 Skills 参考；11 项外部 Skills 有锁定与许可记录 |
+| 外贸单证智能审查 | file_000000000df881fbaa3fc4dfb78bea8a | 1,181,934 B | fd521ce46989a01f6eb035edeeac53222567296c0e40e6e38bd66b1d265c0d15 | 确定性规则引擎参考；9 项规则测试 |
+| 建筑消防施工图复核 | file_000000009a3481f5aca920c99f043cff | 2,040,781 B | 737745d3edb2d89a9a7b35ea9bf54bf22fc9f87d3f5d5e42e2abe8745ffe39f5 | 证据不足的候选；不提升为正向样板 |
+| 电信网络分析 Agent | file_0000000053c081f59baf8b0daca28c56 | 2,093,026 B | 0c70d0e9e6d0a096d6a2ad273f8c98975dce92def4b39891fc78aba8d6341acb | 需要补足独立评审和证据链 |
+| 诉讼案件时间线重建 | file_00000000292c81f5820bec9a440f9f51 | 1,284,656 B | 0604d268fcc09a92e379b5637d016abaf3634f22d304a34fce8d6be134cf3faf | 时间线/事件模型参考；合成数据、8 项测试 |
+| 非标制造智能报价 | file_00000000bb4081f59a03b3b4cf6f58a7 | 3,514,617 B | 1e2d895c1d702862ca29b6a4c69fdb41f6a5f2c1801c693b78cd1fa3571bec1e | 原始资料与新工程混合，需逐文件核验 |
+| PCB 三维检修图谱 | file_00000000480881f5ae4837b560f7ab9b | 3,299,658 B | 8f82d4b1aede23d3bbc12ba56401da423204a2c09a427cae8d6f6b281fc4beaa | 3D 专业对象参考；模拟板卡、13 项检查 |
+| P1-1B 专业科研对象 Renderer 任务包 | file_00000000dff881f8b184c1ff3faa0065 | 384,304 B | 50a698a86d102315522995a5477d5cc94585b6de9d7206a69653e858a7d8e8de | 视觉引擎候选任务包，不是已通过的生产能力 |
+
+## 5. 独立视觉引擎资料
+
+Library 中的 Infographic Design Harness / Style Harness 属于独立科研绘图工程，不是 Case Factory 本体。
+
+- P0-2 任务状态为 FORMAL_RENDER_BLOCKED。
+- P1-1B-R2 仅有隔离评审，不代表正式生产通过。
+- V2.5 多张图被拒；V2.4 feedforward-network 图被记录为该工程的 Gold，但该 Gold 只适用于科研网络结构图，不是通用案例配图模板。
+- 不迁移整个大型 Harness ZIP，不把被拒图作为正向视觉参考。

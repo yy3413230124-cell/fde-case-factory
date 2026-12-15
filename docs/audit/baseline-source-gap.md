@@ -19,14 +19,38 @@ FDE Case Factory 产品需求与系统总体设计 V1.0
 
 Library 中的 02_交付方法论.pdf 是 FDE 岗位交付方法论资料，包含 Discover → Design → Deploy → Review 及客户成果相关主题；它不是 Case Factory 产品设计文档，也没有定义新系统的六阶段生产流程。
 
-## 本轮已检查的来源范围
+## 2026-12-15 全范围来源复核
 
-- GitHub 账号当前可访问的 9 个仓库及相关分支。
-- fde-case-harness 的 main、重要功能分支、备份分支和开放 PR。
-- fde-case-portfolio 的 main、backup/export 分支及 PR #4。
-- fde-vehicle-review 的 main、V5.1 R2 acceptance 分支及 V5.2 候选分支。
-- 当前 Project/Library 对产品需求、总体架构、六阶段流程、V2.1、V3 的检索。
-- 当前 ChatGPT Space 可列出的页面；未发现对应设计原件。
+本轮按可访问账号与项目资源重新执行来源检索，结果如下：
+
+### GitHub 仓库与分支
+
+账号当前可访问 9 个仓库。逐项检查了与 Factory 设计最相关的三个历史仓库的全部分支，并检查了新仓库的全部分支：
+
+- `fde-case-factory`：`main@a05dfa5166622b1485a914b6cfd527a589a975d6` 与 `audit/first-asset-migration-2026-12-15@0d0a5f134426fb63c3ae0942d8a447007b8016c3`。main 仅有 9 个文件，无 Factory PRD/总体设计原件；审计分支保存资产与审计资料，没有原始设计基线。
+- `fde-case-harness`：23 个可访问分支全部检查。各分支中能定位到的产品 PRD 均为 `docs/product/prd-v1.0.md`，没有发现名为或内容指向新 Factory 产品设计的另一份原件。
+- `fde-case-portfolio`：6 个可访问分支全部检查，没有产品需求或 Factory 总体设计原件。
+- `fde-vehicle-review`：10 个可访问分支全部检查，没有 Factory 产品需求或总体设计原件。
+- 其余 5 个仓库 `desktop-tutorial`、`123`、`agent_learning`、`liangguangnian-site`、`ai-pm-interview` 的默认分支均检查，没有发现匹配的设计文档路径。
+
+### Project / Library / Space
+
+- Library 当前可列出 177 条记录；对指定标题、PRD、总体设计、六阶段、Workspace/WorkflowRun Schema、CLI 等进行标题与内容检索，未发现 Factory V1.0 原件。
+- 当前 Project conversation 文件索引未提供对应原件；对 conversation 与 Library 的语义检索也未命中。
+- 当前账号可访问的 ChatGPT Space 列表为空，没有可继续检索的 Space 页面。
+
+### 唯一命中的旧 PRD 与架构
+
+在 `fde-case-harness main@107f47ece694fbdfbf925c4898046b2bbb89bd43` 中直接读取到：
+
+- `docs/product/prd-v1.0.md`，Git blob SHA `ddfb77ac5755d2ebf39d0547fb0dda5f9a7c13c0`，标题《FDE Case Harness 产品需求文档（PRD）》，产品名称和仓库均指向旧 Harness。
+- `docs/architecture/overall-architecture.md`，Git blob SHA `669ec20227505bab343a18639eb5cfa77ca018e4`，标题《FDE Case Harness 总体技术架构设计》，配套的是旧 Harness PRD。
+
+这两份原件已在 Batch 004 迁移为 `references/legacy-design/fde-case-harness/` 历史参考。它们不是《FDE Case Factory 产品需求与系统总体设计 V1.0》，不能通过改名、抽取相似原则或压缩旧阶段来冒充新基线。
+
+### 检索结论
+
+在当前可访问的 9 个 GitHub 仓库、相关历史仓库全部分支、其余仓库默认分支、177 条 Library 记录、Project 文件索引和可访问 Space 范围内，**仍未找到用户已确认的 Factory V1.0 原始设计文档**。这是一项明确的来源缺口，不是允许我们自行补写的设计空白。
 
 ## 对工程的影响
 

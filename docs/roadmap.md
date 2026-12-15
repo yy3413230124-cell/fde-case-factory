@@ -9,7 +9,8 @@
 | GitHub 历史仓库与分支审计 | PASS |
 | Library 代表性资产包级哈希核验 | PASS |
 | 新旧规范冲突清单 | PASS（基于当前可见来源） |
-| V1.0 产品需求与总体设计原件入库 | BLOCKED：当前来源未找到 |
+| V1.0 设计基线来源全范围复核 | PASS：相关 GitHub 仓库与分支、Library、Project/Space 已复核；原件仍 BLOCKED |
+| V1.0 产品需求与总体设计原件入库 | BLOCKED：9 个 GitHub 仓库、相关分支、177 条 Library 记录及 Project/Space 索引复核后仍未找到 Factory 原件；仅找到旧 Harness PRD |
 | 正式目录结构与核心 Schema | BLOCKED：等待设计基线 |
 | Skills 活动注册表 | PENDING：先完成逐项映射 |
 | 历史参考资产完整性复验 | PASS：153/153 Git blob SHA、原始字节 SHA-256 与字节数一致；79 项错误 SHA-256 元数据已修正 |

@@ -91,3 +91,66 @@ def test_workspace_lock_rejects_second_writer(tmp_path: Path) -> None:
         workspace_lock(root, timeout=0.01),
     ):
         pass
+
+
+
+def test_workspace_lock_recovers_after_owner_process_is_gone(tmp_path: Path) -> None:
+    import socket
+
+    root = create_workspace(tmp_path / "case", "sample-case", "Sample", "technical")
+    lock_path = root / ".fdecase.lock"
+    lock_path.write_text(
+        json.dumps({"pid": 2147483647, "host": socket.gethostname()}),
+        encoding="utf-8",
+    )
+    with workspace_lock(root, timeout=0.1):
+        assert lock_path.exists()
+    assert not lock_path.exists()
+
+
+def test_workspace_lock_keeps_live_owner_lock(tmp_path: Path) -> None:
+    import os
+    import socket
+
+    root = create_workspace(tmp_path / "case", "sample-case", "Sample", "technical")
+    lock_path = root / ".fdecase.lock"
+    lock_path.write_text(
+        json.dumps({"pid": os.getpid(), "host": socket.gethostname()}),
+        encoding="utf-8",
+    )
+    with pytest.raises(WorkspaceError, match="live process"):
+        with workspace_lock(root, timeout=0.01):
+            pass
+    assert lock_path.exists()
+
+
+def test_audit_rejects_source_root_that_contains_workspace(tmp_path: Path) -> None:
+    parent = tmp_path / "projects"
+    root = create_workspace(parent / "case", "sample-case", "Sample", "technical")
+    result = runner.invoke(app, ["audit", str(root), "--source", str(parent)])
+    assert result.exit_code == 2
+    assert "must not contain the workspace" in result.output
+
+
+def test_repeated_audit_preserves_source_hash_and_advances_checkpoint(tmp_path: Path) -> None:
+    root = create_workspace(tmp_path / "case", "sample-case", "Sample", "technical")
+    source = root / "source" / "input.txt"
+    source.write_text("stable input", encoding="utf-8")
+    first = runner.invoke(app, ["audit", str(root)])
+    second = runner.invoke(app, ["audit", str(root)])
+    assert first.exit_code == second.exit_code == 0
+    index = json.loads((root / "source-index.json").read_text(encoding="utf-8"))
+    state = load_state(root)
+    assert index["files"][0]["sha256"] == hashlib.sha256(b"stable input").hexdigest()
+    assert state["last_checkpoint"]["revision"] == 2
+
+
+def test_load_state_rejects_unknown_current_stage(tmp_path: Path) -> None:
+    root = create_workspace(tmp_path / "case", "sample-case", "Sample", "technical")
+    state_path = root / "run-state.yaml"
+    state = state_path.read_text(encoding="utf-8").replace(
+        "current_stage: intake", "current_stage: legacy_stage"
+    )
+    state_path.write_text(state, encoding="utf-8")
+    with pytest.raises(WorkspaceError, match="current_stage"):
+        load_state(root)

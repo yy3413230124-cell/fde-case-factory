@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="{{ subtitle }}">
+  <title>{{ title }} · FDE Case Factory</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="FDE Case Factory">
+      <span class="brand-mark">F</span>
+      <span>FDE CASE FACTORY</span>
+    </a>
+    <span class="header-context">ENGINEERING CASE STUDY</span>
+  </header>
+
+  <section class="print-cover" aria-hidden="true">
+    <div class="cover-kicker">FDE CASE FACTORY · ENGINEERING SERIES</div>
+    <h1>{{ title }}</h1>
+    {% if subtitle %}<p class="cover-subtitle">{{ subtitle }}</p>{% endif %}
+    <div class="cover-rule"></div>
+    <p class="cover-footer">{{ case_title }}</p>
+  </section>
+
+  <main class="page-shell">
+    <article class="article">
+      <header class="article-header">
+        <p class="eyebrow">ENGINEERING CASE STUDY</p>
+        <p class="article-series">FDE CASE FACTORY</p>
+      </header>
+      <div class="article-body">
+        {{ body | safe }}
+      </div>
+      <footer class="article-footer">
+        <span>FDE CASE FACTORY</span>
+        <span>PROJECT · PRODUCT · ENGINEERING</span>
+      </footer>
+    </article>
+  </main>
+
+  <dialog class="image-viewer" aria-label="Image preview">
+    <button class="image-viewer-close" type="button" aria-label="Close image preview">×</button>
+    <img alt="">
+    <p class="image-viewer-caption"></p>
+  </dialog>
+
+  <script>
+    (() => {
+      const dialog = document.querySelector(".image-viewer");
+      const preview = dialog.querySelector("img");
+      const caption = dialog.querySelector(".image-viewer-caption");
+      const close = dialog.querySelector(".image-viewer-close");
+      document.querySelectorAll(".article-figure img").forEach((image) => {
+        image.tabIndex = 0;
+        image.setAttribute("role", "button");
+        image.setAttribute("aria-label", "Open image preview");
+        const open = () => {
+          preview.src = image.src;
+          preview.alt = image.alt;
+          caption.textContent = image.alt;
+          dialog.showModal();
+        };
+        image.addEventListener("click", open);
+        image.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            open();
+          }
+        });
+      });
+      close.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统。本仓库是系统的唯一正式开发入口和规则维护入口。
 
-> 当前状态：M0 历史资产审计、M1 Workspace / CLI、M2 策划与视觉任务管理均已完成并合入 main。系统已具备六阶段工作区、资料审计、结构化合同、Skill 路由、阶段化上下文打包和外部 Agent 任务包；下一阶段进入 M3 数字出版引擎。正式设计基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
+> 当前状态：M0–M3 已完成并合入 main。系统已具备六阶段工作区、资料审计、结构化合同、Skill 路由、阶段化上下文打包、Agent 任务包，以及 Markdown → HTML / PDF 出版能力。下一阶段进入 M4 质量引擎。正式设计基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
 
 ## 已确认的项目边界
 
@@ -54,9 +54,13 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 
 | 里程碑 | 状态 |
 |---|---|
-| M0-A 仓库初始化、GitHub 历史审计与参考迁移 | 完成：153 条 GitHub 资产；11 个 Library ZIP 内容审计；3 个负面案例摘要；7 个 INACTIVE Skill 候选索引 |
-| M0-B V1.0 设计基线、正式 Schema 与活动 Skill Registry | BLOCKED：[Issue #2](https://github.com/yy3413230124-cell/fde-case-factory/issues/2)；等待原始设计文档 |
-| M1 Workspace / CLI / 文件审计 / 状态与恢复 | BLOCKED：Issue #2 解阻后再按基线实现，不自行定义核心契约 |
+| M0 历史资产审计与 V1.0 设计基线 | 已完成 |
+| M1 Workspace / CLI / 文件审计 / 状态与恢复 | 已完成 |
+| M2 策划与视觉任务管理 | 已完成 |
+| M3 Markdown → HTML / PDF 数字出版 | 已完成 |
+| M4 出版质量引擎 | 进行中（PR #21） |
+| M5 历史案例回归验证 | 未开始 |
+| M6 V1.0 完整生产验证 | 未开始 |
 
 
 
@@ -72,16 +76,16 @@ fdecase context ./workspaces/smart-logistics-loading editorial
 fdecase task ./workspaces/smart-logistics-loading editorial --host manual
 ```
 
-M2 的 `validate`、`context` 和 `task` 正在实现与验收；以 GitHub main 的合并状态为准。
+M2 的 `validate`、`context` 和 `task` 已通过跨平台验收。
 
 
-## 数字出版（M3）
+## 数字出版（M3 已完成）
 
 安装开发依赖并准备 Chromium：
 
 ```bash
 python -m pip install -e ".[dev]"
-python -m playwright install chromium
+python -m playwright install chromium  # Linux 可使用 --with-deps
 ```
 
 从唯一正文源生成两种出版物：

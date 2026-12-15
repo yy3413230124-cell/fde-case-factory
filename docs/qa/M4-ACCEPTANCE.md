@@ -9,7 +9,7 @@
 
 ## 1. 独立验收结论
 
-已独立对照 PRD 检查实现与测试。提交 `9df6f7a` 的完整双平台 CI 通过；之后的独立复核又发现并修复了标题 slug 归一化差异，并将 Markdown 检查统一改为与 Renderer 一致的解析器，补充引用式链接 / 图片、Setext 标题及行内代码测试。最新代码提交 `4fe8769` 尚未取得可执行的双平台 CI 结果，因此本记录暂不签发最终 PASS。质量门禁的实现范围与行为已完成静态复核。
+已独立对照 PRD 检查实现与测试。提交 `9df6f7a` 的完整双平台 CI 通过；之后的独立复核又发现并修复了标题 slug 归一化差异，并将 Markdown 检查统一改为与 Renderer 一致的解析器，补充引用式链接 / 图片、Setext 标题及行内代码测试。最新代码提交 `a96e159` 尚未取得可执行的双平台 CI 结果，因此本记录暂不签发最终 PASS。质量门禁的实现范围与行为已完成静态复核。
 
 ## 2. 自动化质量门禁
 
@@ -57,14 +57,16 @@
 | [Python tests · Run #97](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49586729087) | pytest；Wheel smoke；Ruff PASS | pytest；Wheel smoke；Ruff PASS | PASS |
 | [Validate assets and Python package · Run #124](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49586729036) | 资产记录核验；pytest；Ruff PASS | 资产记录核验；pytest；Ruff PASS | PASS |
 
-最新提交 `4fe8769` 的复验尚未完成：
+最新代码提交为 `a96e159`（仅模块级空行格式修复）；当前 PR 分支 HEAD 为 `9f4c991`，该提交仅更新本验收记录。对当前 HEAD 触发的复验仍未启动 Runner：
 
 | 工作流 | Run | Windows / Ubuntu | 观察结果 |
 |---|---:|---|---|
 | Python tests | [#101](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49588212520)、[#102](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49588874738)、[#103](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49588909582)、[#104](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49589091334) | 两个平台 Job 均未启动步骤 | `runner_id=0`、steps 为空、无 job logs |
 | Validate assets and Python package | [#128](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49588212522)、[#129](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49588874725)、[#130](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49588909600)、[#131](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49589091183) | 两个平台 Job 均未启动步骤 | `runner_id=0`、steps 为空、无 job logs |
 
-上述最新失败发生在 Runner 分配 / Job 启动阶段，pytest、Ruff、wheel smoke 和资产审计均未执行。因此不能将其解释为代码测试失败，也不能将其记作 CI 通过；必须在最新提交上重新获得 Windows / Ubuntu 的实际执行结果。 检查时 [GitHub Status](https://www.githubstatus.com/) 显示 All Systems Operational；目前无法从可用的 Actions 结果区分仓库 / 账户 runner 配额、策略或短暂调度问题，不将其臆断为全站故障。
+上述最新失败发生在 Runner 分配 / Job 启动阶段，pytest、Ruff、wheel smoke 和资产审计均未执行。因此不能将其解释为代码测试失败，也不能将其记作 CI 通过；必须在最新提交上重新获得 Windows / Ubuntu 的实际执行结果。
+
+当前 PR HEAD `9f4c991` 的 Python tests [Run #105](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49589400352) 与 Validate assets [Run #132](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49589400290) 仍出现相同的启动前失败：两个工作流的 Windows / Ubuntu Job 均为 `runner_id=0`、`runner_name` 为空、`steps=[]`，且 job logs 返回 BlobNotFound。该 HEAD 仅比最新代码提交 `a96e159` 多一笔验收文档更新，代码本身没有变化。 检查时 [GitHub Status](https://www.githubstatus.com/) 显示 All Systems Operational；目前无法从可用的 Actions 结果区分仓库 / 账户 runner 配额、策略或短暂调度问题，不将其臆断为全站故障。
 
 Wheel smoke 在两个平台均确认：
 

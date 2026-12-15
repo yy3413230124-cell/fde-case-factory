@@ -60,6 +60,7 @@ def test_render_html_creates_standalone_publication_and_copies_assets(tmp_path: 
     assert (output.parent / "style.css").is_file()
     assert (output.parent / "print.css").is_file()
     assert "image-viewer" in html
+    assert 'class="k"' in html
     assert "External reference" in html
     assert 'target="_blank"' in html
     assert "<script>alert" not in html

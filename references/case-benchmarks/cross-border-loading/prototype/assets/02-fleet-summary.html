@@ -1,0 +1,15 @@
+<div id="ord11fleet" lang="zh-CN"><div data-div></div><div class="viz-row" style="margin-top:var(--font-size-base)"><span class="text-small">同一货单 · 246 箱</span><span class="text-small text-muted">每条代表一辆车，竖线标出 98 方</span></div></div>
+<style>#ord11fleet .r{display:grid;grid-template-columns:4.8em minmax(10px,1fr) 6.3em;align-items:center;gap:8px;min-height:28px}
+#ord11fleet .band{height:14px;background:var(--muted);position:relative} #ord11fleet .band i{display:block;height:100%;background:var(--viz-series-1)}
+#ord11fleet .band::after{content:"";position:absolute;background:var(--foreground);width:1px;top:-2px;bottom:-2px;left:90.60955823587258%}
+#ord11fleet .frag{margin-block:calc(.7 * var(--font-size-base))}
+#ord11fleet .end{text-align:right}
+#ord11fleet .barhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:6px}</style>
+<script>
+(()=>{const root=document.getElementById("ord11fleet"),rows=[[[95616825,47],[93012025,198],[240000,1]],[[99572000,158],[81267850,71],[8029000,17]],[[95616825,47],[93252025,199]]];
+
+ root.querySelector('[data-div]').innerHTML=rows.map((cars,i)=>`<div class="frag">
+ <div class="barhead"><strong>${['大件先装','首车优先','车队优先'][i]}</strong><span class="text-small tabular-nums">${cars.length} 辆　利用率 ${(188868850/(108156360*cars.length)*100).toFixed(1)}%</span></div>${cars.map(([volume,n],j)=>`<div class="r text-small tabular-nums"><span>车 ${j+1} · ${n} 箱</span><div class="band" role="img" aria-label="${(volume/1e6).toFixed(3)} 方" data-tooltip="${n} 箱，${(volume/1e6).toFixed(4)} 方"><i style="width:${100*volume/108156360}%;background:var(--viz-series-${j+1})"></i></div><span class="end">${(volume/1e6).toFixed(3)} 方</span></div>`).join('')}</div>`).join('<hr>')
+
+})();
+</script>

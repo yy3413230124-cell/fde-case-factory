@@ -8,6 +8,9 @@ on:
     paths:
       - "pyproject.toml"
       - "src/**"
+      - "configs/**"
+      - "schemas/**"
+      - "skills/**"
       - "templates/**"
       - "tests/**"
       - ".github/workflows/python-tests.yml"

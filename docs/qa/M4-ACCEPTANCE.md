@@ -2,7 +2,7 @@
 
 - PR：[#21](https://github.com/yy3413230124-cell/fde-case-factory/pull/21)
 - 验收基线：FDE Case Factory PRD V1.0 §14.3、§14.4、§17 M4
-- 最新代码提交：`4fe8769357922105dbe03a500923dee126bde888`
+- 最新代码提交：`a96e15903e59c5bf0c49fd20d95f86ac03a28e02`
 - 最近一次完整双平台 CI 通过提交：`9df6f7ab6341b37579878664cd932a60d3832a72`
 - 当前验收结论：**PENDING — 最新提交尚未取得可执行的双平台 CI 证据**
 - 验收范围：M4 自动化质量引擎；不包含 M5 历史案例回归。
@@ -61,10 +61,10 @@
 
 | 工作流 | Run | Windows / Ubuntu | 观察结果 |
 |---|---:|---|---|
-| Python tests | [#101](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49588212520) | 两个 Job 均未启动步骤 | `runner_id=0`、steps 为空、无 job logs |
-| Validate assets and Python package | [#128](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49588212522) | 两个 Job 均未启动步骤 | `runner_id=0`、steps 为空、无 job logs |
+| Python tests | [#101](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49588212520)、[#102](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49588874738)、[#103](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49588909582)、[#104](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49589091334) | 两个平台 Job 均未启动步骤 | `runner_id=0`、steps 为空、无 job logs |
+| Validate assets and Python package | [#128](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49588212522)、[#129](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49588874725)、[#130](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49588909600)、[#131](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49589091183) | 两个平台 Job 均未启动步骤 | `runner_id=0`、steps 为空、无 job logs |
 
-上述最新失败发生在 Runner 分配 / Job 启动阶段，pytest、Ruff、wheel smoke 和资产审计均未执行。因此不能将其解释为代码测试失败，也不能将其记作 CI 通过；必须在最新提交上重新获得 Windows / Ubuntu 的实际执行结果。
+上述最新失败发生在 Runner 分配 / Job 启动阶段，pytest、Ruff、wheel smoke 和资产审计均未执行。因此不能将其解释为代码测试失败，也不能将其记作 CI 通过；必须在最新提交上重新获得 Windows / Ubuntu 的实际执行结果。 检查时 [GitHub Status](https://www.githubstatus.com/) 显示 All Systems Operational；目前无法从可用的 Actions 结果区分仓库 / 账户 runner 配额、策略或短暂调度问题，不将其臆断为全站故障。
 
 Wheel smoke 在两个平台均确认：
 

@@ -70,7 +70,7 @@ class EvidenceSource(ContractModel):
     id: str = Field(min_length=1)
     path: str = Field(min_length=1)
     type: str = Field(min_length=1)
-    hash: str | None = Field(default=None, pattern=r'^[a-f0-9]{64}
+    hash: str | None = Field(default=None, pattern="^[a-f0-9]{64}$")
 
 
 class EvidenceClaim(ContractModel):

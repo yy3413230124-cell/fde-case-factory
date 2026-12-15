@@ -25,7 +25,7 @@
 | 图片预览 | 实际点击图片，验证预览打开、图片源匹配及关闭行为 |
 | PDF | PyMuPDF 检查页面尺寸、逐页渲染 PNG；正文空白页为 ERROR，单独的页码页脚不视为正文 |
 | 交付完整性 | 检查核心合同、正文、HTML、PDF 等交付文件 |
-| CLI | `fdecase qa <workspace>`；写入 `qa-report.md)，存在 ERROR 时返回非零退出码 |
+| CLI | `fdecase qa <workspace>`；写入 `qa-report.md`，存在 ERROR 时返回非零退出码 |
 
 ## 3. 专项回归测试
 

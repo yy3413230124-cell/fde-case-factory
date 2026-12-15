@@ -157,3 +157,29 @@ Library 中的 Infographic Design Harness / Style Harness 属于独立科研绘�
 可复用原则包括：最小权限、不可信输入、真实执行记录、失败可恢复、真实性/合成数据区分、Claim→Evidence、文章叙事和视觉零附加标注。旧 Task/Run 状态、20-task DAG、旧 CLI 路径、G0–G10 和旧 Rubric 仅保留为历史参考。
 
 迁移后发现并登记的历史漂移：旧视觉 runbook 声称 20 个本地 Skills，而 registry 实际为 21 个。相关文件未被静默修订。
+
+
+## 12. 车辆材料审核 V5.1 / V5.2 版本化参考（2026-12-15）
+
+来源仓库：`fde-vehicle-review`。本批迁移 41 项资产，严格分成两套版本：
+
+### V5.1 R2 G9
+
+- 来源分支 `acceptance/v5.1-r2`，Commit `a29726a8a17dd3bf337d2a5c7cd4afd6224e501c`。
+- 源 signoff JSON 记录 `SIGNED`、92/100；reviewer 字段为角色级 `Independent reviewer`，没有在本次迁移中重新识别真实评审人身份。
+- 产品指纹 `2c655b98209055d5d2c026f326ef4068c98f4ae279e9d47f92a4d49f06ca3ce9`。
+- 迁移 G9 报告、签收 JSON、视觉 QA JSON、原始证据 manifest/SHA256SUMS 和 5 张代表性 Chromium 截图；完整 18 张证据仍留在原仓库。
+
+### V5.2 教学文章候选
+
+- 来源分支 `work/v5.2-fde-article-20261212`，Commit `d55b0faa96ae16e5c3e13cf35d55db7fdbfbca80`。
+- 产品源码指纹 `fe708788630d9b3bb2da33764f880a6dea8f6ab24f278580dd6a8fec8c410fd0`。
+- 9/11 门禁通过，G9/G10 BLOCKED，PR #5 Draft；产品视觉 93 和文章预审 90.5 均为 AI 评审，不是人类签收。
+- 迁移主文章、Article Plan、FDE 能力证据矩阵、需求追踪矩阵、编辑/视觉审查、交付清单、原始证据记录、3 张 SVG、2 张细节裁切 PNG 和 4 张代表性 Chromium 截图。
+- 大尺寸桌面主截图和完整文章渲染长图保留在原仓库。Git tree 中部分 `case/assets/screenshots/*.png` 只有 70–83 字节，是 LFS 指针，不是真实图片；未作为截图迁移。
+
+### 重要写作与证据边界
+
+- V5.2 文章具有项目叙事、业务流程和 FDE 能力证据的参考价值，但开头仍有一段合成数据/非真实访谈的说明性文字，不是写作 Gold。
+- V5.1 的 92 分签收只适用于 V5.1 R2 对应指纹，不能继承给 V5.2。
+- 车型图片来源与许可见迁移的 `THIRD_PARTY_NOTICES.md`；最终展示图不叠加来源标签，许可保留内部记录。

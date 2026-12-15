@@ -40,3 +40,24 @@ Library 中的 02_交付方法论.pdf 是 FDE 岗位交付方法论资料，包�
 ## 待补来源
 
 请将已确认的《FDE Case Factory 产品需求与系统总体设计 V1.0》原文件上传到本项目，或提供其 GitHub/Project 文件链接。收到后将按原件逐条核验、形成基线 Commit，并记录文档 SHA-256；不需要重新讨论已经确认的决策。
+
+
+## 进一步核验：旧 Harness V1.0 文件的身份
+
+已直接读取旧仓库 `fde-case-harness` 的 `main@107f47ece694fbdfbf925c4898046b2bbb89bd43` 中两份原件：
+
+- `docs/product/prd-v1.0.md`：标题为《FDE Case Harness 产品需求文档》，产品名称和仓库均指向 FDE Case Harness，更新时间 2026-12-11。
+- `docs/architecture/overall-architecture.md`：标题为《FDE Case Harness 总体技术架构设计》，文档状态为“架构基线 / 待实施评审”，关联旧 Harness PRD。
+
+这两份文件与新 Factory 方向存在可复用的共同原则，例如本地优先、Agent 无关、主 Agent 负责、Skills 按需调用、真实项目和浏览器证据、文章中心交付。但它们仍是旧 Harness 的设计原件，包含旧任务 DAG、旧状态目录、旧阶段/门禁和旧 Harness 产品边界。
+
+**裁决：它们是重要的历史设计参考，不是新《FDE Case Factory 产品需求与系统总体设计 V1.0》的等价原件。** 不得仅因名称相近或部分原则一致，就把它们重命名后作为新设计基线。
+
+此外，旧 `docs/architecture/multi-project-repository-governance-v1.md` 和 ADR-012 明确标记为 PROPOSED，不得当作已批准的 Factory 事实。
+
+## 基线恢复策略
+
+- 保留当前缺口，不生成一份“推测版 V1.0”来填空。
+- 可审计、可迁移历史资产继续推进。
+- 新系统目录、六阶段、Workspace/Run 状态模型和 CLI 命令合同，在原件找到并形成基线 Commit 前保持 BLOCKED。
+- 找到原件后，先做版本、来源、SHA-256 和决策一致性核验；只有原件确认为用户已批准版本，才允许冻结为新仓库的正式设计基线。

@@ -265,3 +265,30 @@ def test_evidence_schema_rejects_invalid_sha256_hash() -> None:
         pass
     else:
         raise AssertionError("JSON Schema accepted an invalid SHA-256 digest")
+
+
+def test_visual_task_packet_reports_prerequisite_aware_skill_status(tmp_path: Path) -> None:
+    root = create_workspace(tmp_path / "case", "visual-case", "Visual Case", "technical")
+    visual = {
+        "schema_version": 1,
+        "visuals": [{
+            "id": "V01",
+            "name": "System overview",
+            "section": "architecture",
+            "type": "architecture",
+            "purpose": "Explain system modules.",
+            "source_claims": [],
+            "skill_route": ["fde-visual-director", "figma-generate-diagram"],
+            "tool": "figma",
+            "outputs": ["assets/diagrams/V01.svg"],
+            "acceptance": ["Relationships are correct."],
+        }],
+    }
+    (root / "visual-plan.yaml").write_text(yaml.safe_dump(visual), encoding="utf-8")
+    packet = build_task_packet(
+        root, "visual_planning", host="codex", registry_path=REGISTRY
+    )
+    assert "Project Skill: fde-visual-director" in packet
+    assert "fde-visual-director: ready" in packet
+    assert "figma-generate-diagram: unverified" in packet
+    assert "Installation status: unknown" in packet

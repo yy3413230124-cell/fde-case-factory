@@ -125,14 +125,7 @@ def build_task_packet(
                 if not matches:
                     sections.append(f"- {skill_id}: unregistered; do not assume availability.")
                 else:
-                    skill = matches[0]
-                    availability = skill.hosts.get(host)
-                    ready = skill.runtime == "project_bundled" or (
-                        availability is not None
-                        and availability.installation == "installed"
-                        and availability.tool_connection == "connected"
-                    )
-                    status = "ready" if ready else "unverified"
-                    sections.append(f"- {skill_id}: {status} ({skill.purpose}).")
+                    status, reason = router.availability(skill_id, host)
+                    sections.append(f"- {skill_id}: {status} ({reason})")
     sections.extend(["", "## Stage-specific context", "", context])
     return "\n".join(sections).rstrip() + "\n"

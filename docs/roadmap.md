@@ -7,14 +7,14 @@
 | 新建 Private 仓库 | PASS |
 | README / AGENTS 跨 Agent 入口 | PASS |
 | GitHub 历史仓库与分支审计 | PASS |
-| Library 11 个历史 ZIP 包级复验 | PASS：11/11 SHA-256 与 CRC；613 个成员、0 危险路径；内部文件筛选待完成 |
+| Library 11 个历史 ZIP 内容审计 | PASS：11/11 SHA-256 与 CRC；613 个成员、0 危险路径；逐包检查案例、测试、视觉、Skills、许可与引用；裁决见 library-content-audit.md |
 | 新旧规范冲突清单 | PASS（基于当前可见来源） |
 | V1.0 设计基线来源全范围复核 | PASS：相关 GitHub 仓库与分支、Library、Project/Space 已复核；原件仍 BLOCKED |
 | V1.0 产品需求与总体设计原件入库 | BLOCKED：9 个 GitHub 仓库、相关分支、177 条 Library 记录及 Project/Space 索引复核后仍未找到 Factory 原件；仅找到旧 Harness PRD |
 | 正式目录结构与核心 Schema | BLOCKED：等待设计基线 |
-| Skills 活动注册表 | PENDING：先完成逐项映射 |
+| Skills 活动注册表 | BLOCKED：21 个旧 Harness Skills 与 7 个动效 Skill 均仅作候选；等待 V1.0 Skill Schema/路由基线 |
 | 历史参考资产完整性复验 | PASS：153/153 Git blob SHA、原始字节 SHA-256 与字节数一致；79 项错误 SHA-256 元数据已修正 |
-| GitHub 历史参考资产物理迁移 | PASS：八批共 153 条记录、141 个唯一源文件版本；12 条为明确登记的分类镜像。Library ZIP 仅完成包级审计，未整包导入，内部文件筛选待完成 |
+| GitHub 历史参考资产物理迁移 | PASS：八批共 153 条记录、141 个唯一源文件版本；12 条为明确登记的分类镜像。Library ZIP 完成内容审计；不整包导入，3 个负面案例摘要与 7 个动效 Skill 候选索引已进入 references |
 | 车辆审核版本化参考 | PASS：Batch 007 共 52 条记录；V5.1 R2 与 V5.2 候选分开归档，不继承签收状态 |
 | 历史 Skills 能力审计 | PASS：21/21 原始 Skill 归档；新系统激活仍 BLOCKED，等待 V1.0 基线映射 |
 | 旧规范与运行手册归档 | PASS：7 项政策/标准/手册迁移为历史参考；旧状态和路径不作为新合同 |

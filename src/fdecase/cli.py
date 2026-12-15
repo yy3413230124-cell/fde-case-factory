@@ -180,7 +180,10 @@ def resume(
 
 
 def _registry_default() -> Path:
-    return Path(__file__).resolve().parents[2] / "configs" / "skill-registry.yaml"
+    path = Path(__file__).resolve().parents[2] / "configs" / "skill-registry.yaml"
+    if not path.is_file():
+        path = Path(__file__).resolve().parent / "resources" / "configs" / "skill-registry.yaml"
+    return path
 
 
 @app.command()

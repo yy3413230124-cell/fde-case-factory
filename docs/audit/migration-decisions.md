@@ -1,0 +1,49 @@
+# 历史资产迁移决策
+
+**当前物理迁移状态：** 尚未迁移历史资产文件。当前仓库仅有 Bootstrap 与审计文档。所有历史来源保持不变。
+
+## 1. 已批准进入迁移候选队列
+
+| 资产 | 目标位置（暂定） | 迁移方式 | 限制 |
+|---|---|---|---|
+| Portfolio PR #4 城市规划/工厂三维基准 | references/visual-benchmarks/ | 选择文章策划、provenance、proof、代表性 SVG 与 PDF 页面预览 | 保留 PR 分支 Commit；标记为 candidate，不标为 Gold |
+| Vehicle V5.1 R2 G9 报告与真实 Chromium 截图 | references/ui-benchmarks/vehicle-review-v5.1-r2/ | 选择报告、桌面/移动截图、版本锁定记录 | 仅作为产品/UI 与验收参考；文章图注写法不作为模板 |
+| Vehicle V5.2 候选门禁与文章策划 | references/negative-cases/vehicle-review-v5.2/ | 迁移策划、门禁矩阵、一致性报告 | 必须标记 G9/G10 BLOCKED |
+| 跨境物流智能装车 | references/case-benchmarks/cross-border-loading/ | 从 Portfolio backup 分支选择 README、文章、复现说明、原型源码和来源页记录 | 保留非便携 visualize: 引用问题记录；不标记正式发布 |
+| 旧 Harness 视觉决策与负面 RCA | references/legacy-decisions/、references/negative-cases/ | 逐文件复制并保留原始路径/Commit/SHA-256 | 不直接作为 V1.0 活动规范，需由新基线引用 |
+| Library 案例 ZIP | references/library-index/ | 先迁移包级 manifest 与 SHA-256，不复制整包 | 原件仍在 Library；只有通过逐项审计的内容才可提取 |
+| 外部动画 Skills | skills/external/ | 注册 upstream、commit、license 和用途，不默认复制代码 | 11 项 Skills 来自外部锁定包，按 MIT 许可与依赖边界逐项处理 |
+
+## 2. 明确不整体迁移
+
+- 整个 fde-case-harness 仓库：包含旧 12 阶段、20 任务、12 Schema、21 Skills 与多层治理，不是新系统的可直接模板。
+- 整个 Vehicle V5.2 PR #5 分支：486 个变更文件、约 214 MB 仓库体量，且 G9/G10 未签收。
+- 整个 Infographic Design Harness 大型 ZIP：该工程 P0-2 正式渲染阻断，不能作为生产运行时。
+- 所有 Library ZIP 一次性批量导入：会把候选、未验收和范围不清的项目混入正式规则库。
+- 旧 G0–G10 与 S0–S11 工作流：与新六阶段要求冲突。
+- 未经逐项审查的全部 21 个内部 Skills：先做注册表映射，不默认启用。
+
+## 3. 迁移前置检查
+
+每个实际复制的资产必须在 docs/audit/asset-manifest.json 中具备：
+
+- 唯一 asset_id
+- 来源类型（GitHub / Library）
+- 原仓库、分支、Commit、路径，或 Library file_id/version_id
+- Git blob SHA（如适用）
+- SHA-256（完整 64 位，不允许省略号）
+- 文件大小与 MIME/格式
+- 许可/来源记录
+- 质量类别：positive-reference / candidate / negative-case / deprecated / blocked
+- 迁移状态、目标路径、迁移 Commit
+- 不迁移原因（如适用）
+
+## 4. 本轮迁移状态
+
+- [x] 新仓库建立。
+- [x] 相关 GitHub 仓库、分支、开放 PR 审计。
+- [x] 代表性 Library ZIP 完整性与包级 SHA-256 核验。
+- [x] 新旧规范冲突清单（基于当前可见来源）。
+- [ ] 设计基线原件找回与冻结。
+- [ ] 首批候选资产逐项批准并物理迁移。
+- [ ] Schema、Skills 活动注册表和目录结构按基线初始化。

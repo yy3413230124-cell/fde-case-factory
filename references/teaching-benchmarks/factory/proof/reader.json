@@ -1,0 +1,60 @@
+{
+  "edition": "44d4c172430cf3b05e7171459803a4b7e74c215a3915b1f1f43c235298866b1d",
+  "app": "e4eff04b2abaa329d9c6d1e3cd4cc000a02e5c08c945c854137a34963d14973b",
+  "screens": [
+    {
+      "width": 1440,
+      "height": 940,
+      "figures": 21,
+      "replay": 7,
+      "scenarios": 180,
+      "downloads": 6,
+      "lookups": 36,
+      "mutations": 20,
+      "overflow": 0,
+      "embedded": "WebGL2",
+      "exercise": "locate, reject 9.9, persist form, reject 3.2, accept 3.2",
+      "after": "7 / 12"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "figures": 21,
+      "replay": 7,
+      "scenarios": 180,
+      "downloads": 6,
+      "lookups": 36,
+      "mutations": 20,
+      "overflow": 0,
+      "embedded": "WebGL2",
+      "exercise": "locate, reject 9.9, persist form, reject 3.2, accept 3.2",
+      "after": "7 / 12"
+    },
+    {
+      "width": 320,
+      "height": 694,
+      "figures": 21,
+      "replay": 7,
+      "scenarios": 180,
+      "downloads": 6,
+      "lookups": 36,
+      "mutations": 20,
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "height": 990,
+      "figures": 21,
+      "replay": 7,
+      "scenarios": 180,
+      "downloads": 6,
+      "lookups": 36,
+      "mutations": 20,
+      "overflow": 0
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "browser": "158.0.8127.0",
+  "mode": "DOM repeat"
+}

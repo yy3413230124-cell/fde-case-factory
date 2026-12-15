@@ -1,0 +1,176 @@
+"""Workspace layout, safe paths, atomic writes, and single-writer locking."""
+
+from __future__ import annotations
+
+import contextlib
+import json
+import os
+import tempfile
+import time
+from collections.abc import Iterator
+from pathlib import Path
+
+WORKSPACE_FILES = (
+    "case.yaml",
+    "evidence.yaml",
+    "editorial-plan.md",
+    "visual-plan.yaml",
+    "article.md",
+    "qa-report.md",
+    "run-state.yaml",
+    "source-index.json",
+)
+STAGES = ("intake", "editorial", "visual_planning", "production", "publishing", "quality")
+
+
+class WorkspaceError(RuntimeError):
+    """Raised when a workspace is invalid or unsafe."""
+
+
+def resolve_workspace(path: Path) -> Path:
+    root = path.expanduser().resolve()
+    if not root.exists() or not root.is_dir():
+        raise WorkspaceError(f"Workspace directory does not exist: {root}")
+    if not (root / "case.yaml").is_file() or not (root / "run-state.yaml").is_file():
+        raise WorkspaceError(f"Not an FDE Case Factory workspace: {root}")
+    return root
+
+
+def atomic_write(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temp_name, path)
+    except Exception:
+        with contextlib.suppress(FileNotFoundError):
+            os.unlink(temp_name)
+        raise
+
+
+@contextlib.contextmanager
+def workspace_lock(root: Path, timeout: float = 5.0) -> Iterator[None]:
+    """Acquire an exclusive lock without platform-specific dependencies."""
+    lock_path = root / ".fdecase.lock"
+    deadline = time.monotonic() + timeout
+    descriptor: int | None = None
+    while descriptor is None:
+        try:
+            descriptor = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+            os.write(descriptor, f"pid={os.getpid()}\n".encode())
+        except FileExistsError:
+            if time.monotonic() >= deadline:
+                raise WorkspaceError(
+                    f"Workspace is locked ({lock_path}). Check for an interrupted writer "
+                    "before removing the lock file."
+                )
+            time.sleep(0.05)
+    try:
+        yield
+    finally:
+        if descriptor is not None:
+            os.close(descriptor)
+        with contextlib.suppress(FileNotFoundError):
+            lock_path.unlink()
+
+
+def load_yaml(path: Path) -> dict:
+    import yaml
+
+    with path.open("r", encoding="utf-8") as stream:
+        value = yaml.safe_load(stream)
+    if not isinstance(value, dict):
+        raise WorkspaceError(f"Expected a YAML mapping in {path.name}")
+    return value
+
+
+def dump_yaml(value: dict) -> str:
+    import yaml
+
+    return yaml.safe_dump(value, allow_unicode=True, sort_keys=False, default_flow_style=False)
+
+
+def load_state(root: Path) -> dict:
+    state = load_yaml(root / "run-state.yaml")
+    if state.get("schema_version") != 1:
+        raise WorkspaceError("Unsupported run-state schema_version; expected 1")
+    if state.get("case_id") != load_yaml(root / "case.yaml").get("case", {}).get("id"):
+        raise WorkspaceError("run-state.yaml case_id does not match case.yaml")
+    stages = state.get("stages")
+    if not isinstance(stages, dict) or tuple(stages.keys()) != STAGES:
+        raise WorkspaceError("run-state.yaml must contain the six V1.0 stages in order")
+    return state
+
+
+def save_state(root: Path, state: dict) -> None:
+    atomic_write(root / "run-state.yaml", dump_yaml(state))
+
+
+def create_workspace(root: Path, case_id: str, title: str, case_type: str) -> Path:
+    root = root.expanduser().resolve()
+    if root.exists() and any(root.iterdir()):
+        raise WorkspaceError(f"Target directory is not empty: {root}")
+    root.mkdir(parents=True, exist_ok=True)
+    (root / "source").mkdir(exist_ok=True)
+    (root / "assets" / "cover").mkdir(parents=True, exist_ok=True)
+    (root / "assets" / "product").mkdir(parents=True, exist_ok=True)
+    (root / "assets" / "diagrams").mkdir(parents=True, exist_ok=True)
+    (root / "assets" / "charts").mkdir(parents=True, exist_ok=True)
+    (root / "assets" / "illustrations").mkdir(parents=True, exist_ok=True)
+    (root / "publication" / "html").mkdir(parents=True, exist_ok=True)
+    (root / "publication" / "pdf").mkdir(parents=True, exist_ok=True)
+    (root / "qa").mkdir(exist_ok=True)
+
+    case = {
+        "schema_version": 1,
+        "case": {
+            "id": case_id,
+            "title": title,
+            "type": case_type,
+            "language": "zh-CN",
+            "primary_angle": "product-and-technology",
+            "audience": [],
+            "reader_promise": "",
+            "key_points": [],
+            "learning_outcomes": [],
+        },
+        "writing": {
+            "profile": "project-driven-structured-technical",
+            "technical_density": "high",
+            "scan_friendly": True,
+        },
+        "visual": {"art_direction": "", "image_generation": "disabled"},
+        "implementation": {"scopes": []},
+        "publishing": {
+            "markdown": "required",
+            "html": "required",
+            "pdf": "required",
+            "social_assets": "optional",
+        },
+    }
+    evidence = {"schema_version": 1, "sources": [], "claims": []}
+    visual_plan = {"schema_version": 1, "visuals": []}
+    state = {
+        "schema_version": 1,
+        "case_id": case_id,
+        "current_stage": "intake",
+        "stages": {stage: "not_started" for stage in STAGES},
+        "last_checkpoint": None,
+        "next_action": ["将项目原始资料放入 source/，或通过 audit --source 指定外部只读资料目录"],
+        "blocked": False,
+    }
+    atomic_write(root / "case.yaml", dump_yaml(case))
+    atomic_write(root / "evidence.yaml", dump_yaml(evidence))
+    atomic_write(root / "editorial-plan.md", "# 文章策划\n\n> 待完成阶段 02：文章策划与内容架构。\n")
+    atomic_write(root / "visual-plan.yaml", dump_yaml(visual_plan))
+    atomic_write(root / "article.md", f"# {title}\n\n> 正文待生产。\n")
+    atomic_write(root / "qa-report.md", "# 质量验收记录\n\n状态：NOT_STARTED\n")
+    atomic_write(root / "source-index.json", json.dumps(
+        {"schema_version": 1, "case_id": case_id, "roots": [], "files": []},
+        ensure_ascii=False, indent=2,
+    ) + "\n")
+    save_state(root, state)
+    return root

@@ -1,0 +1,160 @@
+"""Typer command-line interface for the V1.0 M1 workspace slice."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import typer
+
+from fdecase.intake import audit_sources
+from fdecase.workspace import (
+    STAGES,
+    WorkspaceError,
+    create_workspace,
+    load_state,
+    resolve_workspace,
+    save_state,
+    workspace_lock,
+)
+
+app = typer.Typer(
+    name="fdecase",
+    help="FDE Case Factory — local-first case production workspace.",
+    no_args_is_help=True,
+    add_completion=False,
+)
+
+
+def _slug(value: str) -> str:
+    value = value.strip().lower()
+    value = re.sub(r"[^a-z0-9-]+", "-", value)
+    value = re.sub(r"-{2,}", "-", value).strip("-")
+    if not value or not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,62}", value):
+        raise typer.BadParameter("case id must be 2-63 characters: lowercase letters, digits, hyphens")
+    return value
+
+
+def _handle_error(error: Exception) -> None:
+    typer.secho(f"Error: {error}", fg=typer.colors.RED, err=True)
+    raise typer.Exit(code=2)
+
+
+@app.command()
+def init(
+    case_id: str = typer.Argument(..., help="Stable case identifier, e.g. smart-logistics-loading"),
+    title: str | None = typer.Option(None, "--title", help="Human-readable case title"),
+    case_type: str = typer.Option(
+        "technical", "--type",
+        help="One of product, technical, business, system, agent, comprehensive.",
+    ),
+    root: Path = typer.Option(Path("workspaces"), "--root", help="Workspace parent directory"),
+) -> None:
+    """Create a new case workspace with the six V1.0 core files."""
+    try:
+        normalized = _slug(case_id)
+        allowed = {"product", "technical", "business", "system", "agent", "comprehensive"}
+        if case_type not in allowed:
+            raise typer.BadParameter(f"--type must be one of: {', '.join(sorted(allowed))}")
+        destination = root.expanduser().resolve() / normalized
+        create_workspace(destination, normalized, title or normalized.replace("-", " ").title(), case_type)
+        typer.secho(f"Created workspace: {destination}", fg=typer.colors.GREEN)
+        typer.echo("Next: add source files to source/ and run fdecase audit.")
+    except (WorkspaceError, OSError, typer.BadParameter) as error:
+        _handle_error(error)
+
+
+@app.command()
+def audit(
+    workspace: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True),
+    source: list[Path] = typer.Option(
+        [], "--source", help="Additional read-only source directory; repeat for multiple roots.",
+    ),
+) -> None:
+    """Inventory source files and calculate SHA-256 without modifying source material."""
+    try:
+        root = resolve_workspace(workspace)
+        roots = source or [root / "source"]
+        with workspace_lock(root):
+            index = audit_sources(root, roots)
+            state = load_state(root)
+            previous = state.get("last_checkpoint") or {}
+            state["last_checkpoint"] = {
+                "artifact": "source-index.json",
+                "revision": int(previous.get("revision", 0)) + 1,
+            }
+            state["next_action"] = [
+                "核对 source-index.json 与资料清单",
+                "整理 evidence.yaml 中的重要事实及其来源",
+            ]
+            save_state(root, state)
+        typer.echo(
+            f"Audited {index['file_count']} files "
+            f"({index['total_bytes']} bytes) across {len(index['roots'])} source root(s)."
+        )
+        typer.echo(f"Index: {root / 'source-index.json'}")
+    except (WorkspaceError, OSError, ValueError) as error:
+        _handle_error(error)
+
+
+@app.command()
+def status(
+    workspace: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True),
+    as_json: bool = typer.Option(False, "--json", help="Print machine-readable run state."),
+) -> None:
+    """Show the persisted six-stage production state."""
+    try:
+        root = resolve_workspace(workspace)
+        state = load_state(root)
+        if as_json:
+            typer.echo(json.dumps(state, ensure_ascii=False, indent=2))
+            return
+        typer.echo(f"Case: {state['case_id']}")
+        typer.echo(f"Current stage: {state['current_stage']}")
+        for stage in STAGES:
+            typer.echo(f"  {stage:16} {state['stages'][stage]}")
+        typer.echo(f"Blocked: {state.get('blocked', False)}")
+        if state.get("last_checkpoint"):
+            typer.echo(f"Checkpoint: {state['last_checkpoint']}")
+        for action in state.get("next_action") or []:
+            typer.echo(f"Next: {action}")
+    except (WorkspaceError, OSError) as error:
+        _handle_error(error)
+
+
+@app.command()
+def resume(
+    workspace: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True),
+    as_json: bool = typer.Option(False, "--json", help="Print machine-readable resume context."),
+) -> None:
+    """Reconstruct the next action from local state; does not silently advance a stage."""
+    try:
+        root = resolve_workspace(workspace)
+        state = load_state(root)
+        context = {
+            "case_id": state["case_id"],
+            "current_stage": state["current_stage"],
+            "stage_status": state["stages"].get(state["current_stage"]),
+            "last_checkpoint": state.get("last_checkpoint"),
+            "next_action": state.get("next_action", []),
+            "blocked": state.get("blocked", False),
+        }
+        if as_json:
+            typer.echo(json.dumps(context, ensure_ascii=False, indent=2))
+            return
+        typer.echo(f"Resume case: {context['case_id']}")
+        typer.echo(f"Stage: {context['current_stage']} ({context['stage_status']})")
+        if context["last_checkpoint"]:
+            typer.echo(f"Last checkpoint: {context['last_checkpoint']}")
+        if context["blocked"]:
+            typer.secho("Workspace is blocked; inspect the recorded blocker before continuing.", fg=typer.colors.YELLOW)
+        for action in context["next_action"]:
+            typer.echo(f"Next action: {action}")
+        typer.echo("State was read from disk; no stage was advanced.")
+    except (WorkspaceError, OSError) as error:
+        _handle_error(error)
+
+
+if __name__ == "__main__":
+    app()

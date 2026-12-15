@@ -2,7 +2,7 @@
 
 FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统。本仓库是系统的唯一正式开发入口和规则维护入口。
 
-> 当前状态：M0 仓库初始化、历史资产审计与选择性参考迁移已完成并合入 main（2026-12-15）。但 Factory V1.0 设计基线原件仍未找到，因此正式产品设计入库、核心 Schema、活动 Skill Registry 和 M1 Workspace/CLI/状态恢复实现均保持 BLOCKED；不得用旧 Harness 设计代替。
+> 当前状态：M0 历史资产审计与 V1.0 产品设计基线已完成并合入 main。正式基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。M1 Workspace / CLI 正在实现；旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
 
 ## 已确认的项目边界
 
@@ -22,7 +22,7 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 - [Library ZIP 内部内容审计与逐包裁决](docs/audit/library-content-audit.md)
 - [新旧规范冲突裁决](docs/audit/conflict-resolution.md)
 - [迁移决策与状态](docs/audit/migration-decisions.md)
-- [V1.0 设计基线来源缺口](docs/audit/baseline-source-gap.md)
+- [FDE Case Factory V1.0 正式产品基线](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)
 - [迁移资产来源与完整性清单](docs/audit/asset-manifest.json)
 - [迁移资产 SHA-256 独立复核报告](docs/audit/asset-sha256-audit.json)
 - [历史参考资产使用边界](references/README.md)

@@ -1,10 +1,9 @@
-name: Validate historical asset audit
+name: Validate assets and Python package
 
 on:
   push:
     branches:
       - main
-      - "audit/**"
   pull_request:
     branches:
       - main
@@ -12,7 +11,9 @@ on:
       - "docs/audit/**"
       - "references/**"
       - "scripts/validate_asset_audit.py"
-      - "tests/test_validate_asset_audit.py"
+      - "tests/**"
+      - "src/**"
+      - "pyproject.toml"
       - ".github/workflows/validate-asset-audit.yml"
 
 permissions:
@@ -26,7 +27,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+      - name: Install package and test dependencies
+        run: python -m pip install -e ".[dev]"
       - name: Validate committed asset audit records
         run: python scripts/validate_asset_audit.py
-      - name: Run validator unit tests
-        run: python -m unittest discover -s tests -v
+      - name: Run all tests
+        run: pytest
+      - name: Lint
+        run: ruff check src tests

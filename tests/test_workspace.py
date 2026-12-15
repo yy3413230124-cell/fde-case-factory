@@ -4,7 +4,6 @@ import hashlib
 import json
 import subprocess
 import sys
-import time
 from pathlib import Path
 
 import pytest
@@ -184,7 +183,7 @@ def test_workspace_lock_recovers_after_real_process_termination(tmp_path: Path) 
         process.terminate()
         process.wait(timeout=10)
         with workspace_lock(root, timeout=1):
-            assert not process.poll() is None
+            assert process.poll() is not None
     finally:
         if process.poll() is None:
             process.kill()

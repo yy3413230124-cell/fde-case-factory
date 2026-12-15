@@ -2,7 +2,7 @@
 
 FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统。本仓库是系统的唯一正式开发入口和规则维护入口。
 
-> 当前状态：M0 历史资产审计、M1 Workspace / CLI、M2 策划与视觉任务管理均已完成并合入 main。系统已具备六阶段工作区、资料审计、结构化合同、Skill 路由、阶段化上下文打包和外部 Agent 任务包；下一阶段进入 M3 数字出版引擎。正式设计基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
+> 当前状态：M0–M3 已完成并合入 main。系统已具备六阶段工作区、资料审计、结构化合同、Skill 路由、阶段化上下文打包、Agent 任务包，以及 Markdown → HTML / PDF 出版能力。下一阶段进入 M4 质量引擎。正式设计基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
 
 ## 已确认的项目边界
 
@@ -72,16 +72,16 @@ fdecase context ./workspaces/smart-logistics-loading editorial
 fdecase task ./workspaces/smart-logistics-loading editorial --host manual
 ```
 
-M2 的 `validate`、`context` 和 `task` 正在实现与验收；以 GitHub main 的合并状态为准。
+M2 的 `validate`、`context` 和 `task` 已通过跨平台验收。
 
 
-## 数字出版（M3）
+## 数字出版（M3 已完成）
 
 安装开发依赖并准备 Chromium：
 
 ```bash
 python -m pip install -e ".[dev]"
-python -m playwright install chromium
+python -m playwright install chromium  # Linux 可使用 --with-deps
 ```
 
 从唯一正文源生成两种出版物：

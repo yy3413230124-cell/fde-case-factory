@@ -62,10 +62,14 @@ def _process_is_alive(pid: int) -> bool:
         kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
         kernel32.OpenProcess.restype = wintypes.HANDLE
         kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+        kernel32.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
+        kernel32.GetExitCodeProcess.restype = wintypes.BOOL
         handle = kernel32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
         if handle:
+            exit_code = wintypes.DWORD()
+            checked = kernel32.GetExitCodeProcess(handle, ctypes.byref(exit_code))
             kernel32.CloseHandle(handle)
-            return True
+            return not checked or exit_code.value == 259  # STILL_ACTIVE
         return ctypes.get_last_error() != 87  # ERROR_INVALID_PARAMETER means no such PID
     try:
         os.kill(pid, 0)

@@ -1,0 +1,598 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "vehicle-review-v5.2-fde-article",
+  "run_id": "VEHICLE-V52-FDE-ARTICLE-48963756240",
+  "harness_version": "0.1.0+git.107f47ece694fbdf",
+  "delivered_at": "2026-12-12T18:26:23+08:00",
+  "primary_article_path": "case/case-study.md",
+  "artifacts": [
+    {
+      "path": ".github/workflows/article-render.yml",
+      "type": "CONFIG",
+      "verification_status": "VERIFIED",
+      "description": "GitHub Actions workflow for real Chromium desktop/mobile rendering.",
+      "evidence_refs": [
+        "tools/verify_article_render.py",
+        "tools/generate_article_detail_crops.py",
+        "evidence/v5.2-photo-candidate/run-48837118890/manifest.json"
+      ]
+    },
+    {
+      "path": "case/assets/01-review-workflow.svg",
+      "type": "OTHER",
+      "verification_status": "VERIFIED",
+      "description": "Editable SVG state-machine diagram.",
+      "evidence_refs": [
+        "versions/v5.2-photo-candidate/app/main.py"
+      ]
+    },
+    {
+      "path": "case/assets/02-vin-source-location.svg",
+      "type": "OTHER",
+      "verification_status": "VERIFIED",
+      "description": "Editable SVG source-localization diagram.",
+      "evidence_refs": [
+        "versions/v5.2-photo-candidate/app/materials.py",
+        "versions/v5.2-photo-candidate/app/static/app.js"
+      ]
+    },
+    {
+      "path": "case/assets/03-system-architecture.svg",
+      "type": "OTHER",
+      "verification_status": "VERIFIED",
+      "description": "Editable SVG architecture diagram.",
+      "evidence_refs": [
+        "versions/v5.2-photo-candidate/app/main.py",
+        "versions/v5.2-photo-candidate/app/materials.py"
+      ]
+    },
+    {
+      "path": "case/assets/README.md",
+      "type": "DOCUMENT",
+      "verification_status": "VERIFIED",
+      "description": "Asset provenance register for original screenshots and editable SVGs.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/manifest.json",
+        "case/assets/screenshots/crop-manifest.json"
+      ]
+    },
+    {
+      "path": "case/assets/screenshots/01-desktop-1600-case.png",
+      "type": "SCREENSHOT",
+      "version": "V5.2-Run-48837118890",
+      "verification_status": "VERIFIED",
+      "description": "Original Chromium evidence referenced through a Git symlink.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/manifest.json",
+        "evidence/v5.2-photo-candidate/run-48837118890/01-desktop-1600-case.png"
+      ]
+    },
+    {
+      "path": "case/assets/screenshots/03-mobile-390-case.png",
+      "type": "SCREENSHOT",
+      "version": "V5.2-Run-48837118890",
+      "verification_status": "VERIFIED",
+      "description": "Original Chromium evidence referenced through a Git symlink.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/manifest.json",
+        "evidence/v5.2-photo-candidate/run-48837118890/03-mobile-390-case.png"
+      ]
+    },
+    {
+      "path": "case/assets/screenshots/04-mobile-pdf-200-panned.png",
+      "type": "SCREENSHOT",
+      "version": "V5.2-Run-48837118890",
+      "verification_status": "VERIFIED",
+      "description": "Original Chromium evidence referenced through a Git symlink.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/manifest.json",
+        "evidence/v5.2-photo-candidate/run-48837118890/04-mobile-pdf-200-panned.png"
+      ]
+    },
+    {
+      "path": "case/assets/screenshots/07-vin-located.png",
+      "type": "SCREENSHOT",
+      "version": "V5.2-Run-48837118890",
+      "verification_status": "VERIFIED",
+      "description": "Original Chromium evidence referenced through a Git symlink.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/manifest.json",
+        "evidence/v5.2-photo-candidate/run-48837118890/07-vin-located.png"
+      ]
+    },
+    {
+      "path": "case/assets/screenshots/09-returned.png",
+      "type": "SCREENSHOT",
+      "version": "V5.2-Run-48837118890",
+      "verification_status": "VERIFIED",
+      "description": "Original Chromium evidence referenced through a Git symlink.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/manifest.json",
+        "evidence/v5.2-photo-candidate/run-48837118890/09-returned.png"
+      ]
+    },
+    {
+      "path": "case/assets/screenshots/11-resubmitted.png",
+      "type": "SCREENSHOT",
+      "version": "V5.2-Run-48837118890",
+      "verification_status": "VERIFIED",
+      "description": "Original Chromium evidence referenced through a Git symlink.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/manifest.json",
+        "evidence/v5.2-photo-candidate/run-48837118890/11-resubmitted.png"
+      ]
+    },
+    {
+      "path": "case/assets/screenshots/12-rechecked.png",
+      "type": "SCREENSHOT",
+      "version": "V5.2-Run-48837118890",
+      "verification_status": "VERIFIED",
+      "description": "Original Chromium evidence referenced through a Git symlink.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/manifest.json",
+        "evidence/v5.2-photo-candidate/run-48837118890/12-rechecked.png"
+      ]
+    },
+    {
+      "path": "case/assets/screenshots/13-approved.png",
+      "type": "SCREENSHOT",
+      "version": "V5.2-Run-48837118890",
+      "verification_status": "VERIFIED",
+      "description": "Original Chromium evidence referenced through a Git symlink.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/manifest.json",
+        "evidence/v5.2-photo-candidate/run-48837118890/13-approved.png"
+      ]
+    },
+    {
+      "path": "case/assets/screenshots/14-audit-log-newest.png",
+      "type": "SCREENSHOT",
+      "version": "V5.2-Run-48837118890",
+      "verification_status": "VERIFIED",
+      "description": "Original Chromium evidence referenced through a Git symlink.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/manifest.json",
+        "evidence/v5.2-photo-candidate/run-48837118890/14-audit-log-newest.png"
+      ]
+    },
+    {
+      "path": "case/assets/screenshots/crop-manifest.json",
+      "type": "CONFIG",
+      "verification_status": "VERIFIED",
+      "description": "Source-bound crop provenance, CSS/pixel coordinates and SHA-256 for article detail crops.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/07-vin-located.png"
+      ]
+    },
+    {
+      "path": "case/assets/screenshots/detail-registration-vin.png",
+      "type": "SCREENSHOT",
+      "version": "V5.2-derived-crop",
+      "verification_status": "VERIFIED",
+      "description": "Detail crop of the registration PDF VIN field from V5.2 Chromium screenshot 07; source hash and crop box in crop-manifest.json.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/07-vin-located.png",
+        "case/assets/screenshots/crop-manifest.json"
+      ]
+    },
+    {
+      "path": "case/assets/screenshots/detail-vin-compare.png",
+      "type": "SCREENSHOT",
+      "version": "V5.2-derived-crop",
+      "verification_status": "VERIFIED",
+      "description": "Detail crop of the VIN comparison card from V5.2 Chromium screenshot 07; source hash and crop box in crop-manifest.json.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/07-vin-located.png",
+        "case/assets/screenshots/crop-manifest.json"
+      ]
+    },
+    {
+      "path": "case/case-study.md",
+      "type": "DOCUMENT",
+      "version": "V5.2-FDE-article-revision-2",
+      "verification_status": "VERIFIED",
+      "description": "Frozen FDE article on resolving a VIN conflict, including source Markdown and browser checks.",
+      "evidence_refs": [
+        "versions/v5.2-photo-candidate/app/main.py",
+        "case/review/v5.2-independent-visual-review.md",
+        "evidence/v5.2-photo-candidate/run-48837118890/manifest.json",
+        "evidence/v5.2-photo-candidate/g10-run-48837118890/run-report.json",
+        "evidence/article-render/run-48955174929/render-report.json",
+        "evidence/article-render/run-48963756240/render-report.json"
+      ]
+    },
+    {
+      "path": "case/index.html",
+      "type": "DOCUMENT",
+      "verification_status": "VERIFIED",
+      "description": "Reading edition of the same text. All 11 image references match the Markdown in order, including 3 SVG diagrams.",
+      "evidence_refs": [
+        "case/case-study.md",
+        "evidence/article-render/run-48955174929/render-report.json",
+        "evidence/article-render/run-48963756240/render-report.json"
+      ],
+      "version": "V5.2-FDE-article-revision-2"
+    },
+    {
+      "path": "case/planning/requirements-traceability-matrix.md",
+      "type": "DOCUMENT",
+      "version": "V5.2-final-delivery-20261212",
+      "verification_status": "VERIFIED",
+      "description": "V5.2 RQ-01–RQ-08 scenario-derived requirement, implementation and test traceability; synthetic teaching scope disclosed.",
+      "evidence_refs": [
+        "case/review/v5.2-final-gate-matrix.md"
+      ]
+    },
+    {
+      "path": "case/review/article-consistency-report.md",
+      "type": "DOCUMENT",
+      "verification_status": "VERIFIED",
+      "description": "Current Markdown, HTML, technical claims and browser evidence checked against V5.2.",
+      "evidence_refs": [
+        "case/case-study.md"
+      ]
+    },
+    {
+      "path": "case/review/article-editorial-review.md",
+      "type": "DOCUMENT",
+      "verification_status": "VERIFIED",
+      "description": "AI editorial pre-review, 90.5/100. Independent human review remains open.",
+      "evidence_refs": [
+        "case/case-study.md",
+        "case/index.html",
+        "evidence/article-render/run-48955174929/render-report.json"
+      ]
+    },
+    {
+      "path": "case/review/INDEPENDENT_HUMAN_ARTICLE_REVIEW_TEMPLATE.md",
+      "type": "DOCUMENT",
+      "version": "V5.2-final-delivery-20261212",
+      "verification_status": "VERIFIED",
+      "description": "Blank traceable human review template; not prefilled or signed by AI.",
+      "evidence_refs": [
+        "case/review/v5.2-final-gate-matrix.md"
+      ]
+    },
+    {
+      "path": "case/review/v5.2-final-gate-matrix.md",
+      "type": "DOCUMENT",
+      "version": "V5.2-final-delivery-20261212",
+      "verification_status": "VERIFIED",
+      "description": "G0 through G8 passed. Independent human G9 and dependent delivery G10 are blocked.",
+      "evidence_refs": [
+        "case/review/article-consistency-report.md",
+        "case/review/article-editorial-review.md",
+        "case/review/v5.2-visual-release-gate.json",
+        "evidence/article-render/run-48955174929/render-report.json",
+        "evidence/article-render/run-48963756240/render-report.json"
+      ]
+    },
+    {
+      "path": "case/review/v5.2-independent-visual-review.md",
+      "type": "DOCUMENT",
+      "version": "V5.2-source-fingerprint-fe708788630d9b3b",
+      "verification_status": "VERIFIED",
+      "description": "Independent AI visual review, 93/100 PASS, bound to the exact V5.2 source fingerprint.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/manifest.json",
+        "evidence/v5.2-photo-candidate/run-48837118890/SHA256SUMS"
+      ]
+    },
+    {
+      "path": "case/review/v5.2-package-reproduction-report.md",
+      "type": "DOCUMENT",
+      "version": "V5.2-final-delivery-20261212",
+      "verification_status": "VERIFIED",
+      "description": "Linux Python 3.12.16 reproduction of the frozen inputs, with separate historical package records.",
+      "evidence_refs": [
+        "case/review/v5.2-final-gate-matrix.md"
+      ]
+    },
+    {
+      "path": "case/review/v5.2-visual-qa.json",
+      "type": "CONFIG",
+      "version": "V5.2-source-fingerprint-fe708788630d9b3b",
+      "verification_status": "VERIFIED",
+      "description": "Structured visual QA record for V5.2, 93/100 PASS.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/manifest.json",
+        "evidence/v5.2-photo-candidate/run-48837118890/SHA256SUMS"
+      ]
+    },
+    {
+      "path": "case/review/v5.2-visual-release-gate.json",
+      "type": "CONFIG",
+      "version": "V5.2-final-delivery-20261212",
+      "verification_status": "VERIFIED",
+      "description": "Harness visual_release_gate-compatible report; AI visual review 93/100, not human sign-off.",
+      "evidence_refs": [
+        "case/review/v5.2-final-gate-matrix.md"
+      ]
+    },
+    {
+      "path": "delivery/manifest.json",
+      "type": "CONFIG",
+      "verification_status": "VERIFIED",
+      "description": "Candidate manifest checked against the gate matrix, both article files, all image inputs, render reports and screenshot hashes.",
+      "evidence_refs": [
+        "docs/acceptance/HARNESS_ARTICLE_GATE_COMPATIBILITY.md",
+        "delivery/article-evidence.json",
+        "case/review/v5.2-final-gate-matrix.md"
+      ]
+    },
+    {
+      "path": "delivery/README.md",
+      "type": "DOCUMENT",
+      "verification_status": "VERIFIED",
+      "description": "V5.2 candidate delivery guide updated to the final corrected article render and current G8/G9/G10 boundaries.",
+      "evidence_refs": [
+        "case/case-study.md",
+        "case/index.html"
+      ]
+    },
+    {
+      "path": "tools/generate_article_detail_crops.py",
+      "type": "SOURCE_CODE",
+      "verification_status": "VERIFIED",
+      "description": "Deterministic generator for evidence-bound screenshot detail crops.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/07-vin-located.png",
+        "case/assets/screenshots/crop-manifest.json"
+      ]
+    },
+    {
+      "path": "tools/verify_article_render.py",
+      "type": "SOURCE_CODE",
+      "verification_status": "VERIFIED",
+      "description": "Chromium desktop and mobile checks, Markdown checks and SHA-256 binding of article inputs.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/07-vin-located.png",
+        "case/assets/screenshots/crop-manifest.json",
+        "evidence/article-render/run-48955174929/render-report.json",
+        "evidence/article-render/run-48963756240/render-report.json"
+      ]
+    },
+    {
+      "path": "delivery/article-evidence.json",
+      "type": "CONFIG",
+      "verification_status": "VERIFIED",
+      "description": "Article input SHA-256 values and separate G8 reference and replay identities.",
+      "evidence_refs": [
+        "case/case-study.md",
+        "case/index.html",
+        "evidence/article-render/run-48955174929/render-report.json",
+        "evidence/article-render/run-48963756240/render-report.json"
+      ]
+    },
+    {
+      "path": "tools/verify_article_delivery.py",
+      "type": "SOURCE_CODE",
+      "verification_status": "VERIFIED",
+      "description": "Candidate consistency and render verification. Cannot issue release approval.",
+      "evidence_refs": [
+        "delivery/article-evidence.json",
+        "case/review/v5.2-final-gate-matrix.md"
+      ]
+    },
+    {
+      "path": "tools/test_article_delivery.py",
+      "type": "SOURCE_CODE",
+      "verification_status": "VERIFIED",
+      "description": "Candidate verification regression tests.",
+      "evidence_refs": [
+        "tools/verify_article_delivery.py"
+      ]
+    },
+    {
+      "path": "case/planning/article-production-plan.md",
+      "type": "DOCUMENT",
+      "verification_status": "VERIFIED",
+      "description": "Article plan and narrative decisions.",
+      "evidence_refs": [
+        "case/case-study.md"
+      ]
+    },
+    {
+      "path": "case/planning/fde-capability-evidence-matrix.md",
+      "type": "DOCUMENT",
+      "verification_status": "VERIFIED",
+      "description": "Internal capability mapping C1 to C10 and evidence limits.",
+      "evidence_refs": [
+        "case/case-study.md"
+      ]
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "type": "DOCUMENT",
+      "verification_status": "VERIFIED",
+      "description": "Vehicle photo attribution and license.",
+      "evidence_refs": [
+        "versions/v5.2-photo-candidate/app/static/assets/vehicle-onyx-photo.provenance.json"
+      ]
+    },
+    {
+      "path": ".fde/harness-lock.yaml",
+      "type": "CONFIG",
+      "verification_status": "VERIFIED",
+      "description": "Exact Harness pin for local and CI validators.",
+      "evidence_refs": [
+        ".fde/project.yaml"
+      ]
+    },
+    {
+      "path": ".fde/project.yaml",
+      "type": "CONFIG",
+      "verification_status": "VERIFIED",
+      "description": "Project and Harness identifiers.",
+      "evidence_refs": [
+        ".fde/harness-lock.yaml"
+      ]
+    },
+    {
+      "path": "evidence/v5.2-photo-candidate/run-48837118890/05b-mobile-vin-located.png",
+      "type": "SCREENSHOT",
+      "verification_status": "VERIFIED",
+      "description": "Mobile VIN document location in the running prototype.",
+      "evidence_refs": [
+        "evidence/v5.2-photo-candidate/run-48837118890/manifest.json"
+      ]
+    },
+    {
+      "path": "evidence/article-render/run-48955174929/render-report.json",
+      "type": "TEST_REPORT",
+      "version": "git.4e523654c7e669a01aa65e40001df70b15209e80",
+      "verification_status": "VERIFIED",
+      "description": "Chromium reference, Run 48955174929, render-report.json",
+      "evidence_refs": [
+        "case/case-study.md",
+        "case/index.html"
+      ]
+    },
+    {
+      "path": "evidence/article-render/run-48955174929/desktop-1440.png",
+      "type": "SCREENSHOT",
+      "version": "git.4e523654c7e669a01aa65e40001df70b15209e80",
+      "verification_status": "VERIFIED",
+      "description": "Chromium reference, Run 48955174929, desktop-1440.png",
+      "evidence_refs": [
+        "evidence/article-render/run-48955174929/render-report.json"
+      ]
+    },
+    {
+      "path": "evidence/article-render/run-48955174929/mobile-390.png",
+      "type": "SCREENSHOT",
+      "version": "git.4e523654c7e669a01aa65e40001df70b15209e80",
+      "verification_status": "VERIFIED",
+      "description": "Chromium reference, Run 48955174929, mobile-390.png",
+      "evidence_refs": [
+        "evidence/article-render/run-48955174929/render-report.json"
+      ]
+    },
+    {
+      "path": "evidence/article-render/run-48963756240/render-report.json",
+      "type": "TEST_REPORT",
+      "version": "git.48e579b58add1c4dd68b9f6d1ce5b3e6efe48564",
+      "verification_status": "VERIFIED",
+      "description": "Chromium replay, Run 48963756240, render-report.json",
+      "evidence_refs": [
+        "case/case-study.md",
+        "case/index.html"
+      ]
+    },
+    {
+      "path": "evidence/article-render/run-48963756240/desktop-1440.png",
+      "type": "SCREENSHOT",
+      "version": "git.48e579b58add1c4dd68b9f6d1ce5b3e6efe48564",
+      "verification_status": "VERIFIED",
+      "description": "Chromium replay, Run 48963756240, desktop-1440.png",
+      "evidence_refs": [
+        "evidence/article-render/run-48963756240/render-report.json"
+      ]
+    },
+    {
+      "path": "evidence/article-render/run-48963756240/mobile-390.png",
+      "type": "SCREENSHOT",
+      "version": "git.48e579b58add1c4dd68b9f6d1ce5b3e6efe48564",
+      "verification_status": "VERIFIED",
+      "description": "Chromium replay, Run 48963756240, mobile-390.png",
+      "evidence_refs": [
+        "evidence/article-render/run-48963756240/render-report.json"
+      ]
+    }
+  ],
+  "evidence_refs": [
+    "versions/v5.2-photo-candidate/",
+    "evidence/v5.2-photo-candidate/run-48837118890/manifest.json",
+    "evidence/v5.2-photo-candidate/run-48837118890/SHA256SUMS",
+    "evidence/v5.2-photo-candidate/windows-smoke/run-48837118890/windows-smoke-report.json",
+    "evidence/v5.2-photo-candidate/g10-run-48837118890/run-report.json",
+    "case/review/v5.2-independent-visual-review.md",
+    "case/review/v5.2-visual-qa.json",
+    "case/assets/screenshots/crop-manifest.json",
+    "docs/acceptance/HARNESS_ARTICLE_GATE_COMPATIBILITY.md",
+    "case/planning/requirements-traceability-matrix.md",
+    "case/review/v5.2-final-gate-matrix.md",
+    "case/review/INDEPENDENT_HUMAN_ARTICLE_REVIEW_TEMPLATE.md",
+    "case/review/v5.2-package-reproduction-report.md",
+    "case/review/v5.2-visual-release-gate.json",
+    "delivery/article-evidence.json",
+    "case/review/article-consistency-report.md",
+    "case/review/article-editorial-review.md",
+    "case/planning/fde-capability-evidence-matrix.md",
+    "THIRD_PARTY_NOTICES.md",
+    ".fde/harness-lock.yaml",
+    "evidence/v5.2-photo-candidate/run-48837118890/05b-mobile-vin-located.png",
+    "evidence/article-render/run-48955174929/render-report.json",
+    "evidence/article-render/run-48955174929/desktop-1440.png",
+    "evidence/article-render/run-48955174929/mobile-390.png",
+    "evidence/article-render/run-48963756240/render-report.json",
+    "evidence/article-render/run-48963756240/desktop-1440.png",
+    "evidence/article-render/run-48963756240/mobile-390.png"
+  ],
+  "gate_summary": {
+    "overall_status": "BLOCKED",
+    "required_gates_total": 11,
+    "required_gates_passed": 9,
+    "p0_open_count": 0,
+    "p1_open_count": 0
+  },
+  "known_limitations": [
+    "All case, vehicle, person, plate and material data are synthetic teaching data.",
+    "The vehicle hero is a licensed model-exterior reference photograph, not a photograph of the synthetic applicant's actual vehicle.",
+    "Generated PDF materials are synthetic teaching documents, not official certificates.",
+    "No official registry integration, production deployment, measured business impact or real user research is evidenced.",
+    "No OCR, LLM, Agent or model-based document extraction is implemented; current VIN positioning uses PDF text search.",
+    "V5.2 G10 proves same-file SQLite persistence across two Uvicorn processes in the tested Linux environment only.",
+    "V5.2 independent AI visual review scored 93/100 against the exact V5.2 fingerprint; the reviewer is ChatGPT GPT-6.2, not a human reviewer.",
+    "V5.1 G9 92/100 is historical and does not apply to V5.2.",
+    "V5.2 Windows evidence is a startup and static-resource smoke test, not full Windows browser E2E.",
+    "The two detail crops are derived from V5.2 original Chromium screenshot 07; source hash and exact crop boxes are recorded in crop-manifest.json and rechecked by the render workflow.",
+    "The original R2 ZIP hash and 115-entry inventory exist remotely, but the ZIP payload was not found in the audited remote Git trees.",
+    "The current single-case teaching prototype has no real identity authentication or organization-level authorization model.",
+    "The FDE article has passed automated Chromium desktop/mobile rendering and AI-assisted visual review, but a traceable independent human article review remains pending.",
+    "Harness is explicitly pinned to exact commit 107f47ece694fbdfbf925c4898046b2bbb89bd43 (VERSION 0.1.0); GitHub Release remains UNRELEASED. The article rubric and primary_article_path schema are compatible at this commit.",
+    "The official Harness CI job must checkout a second private repository; configure case-repository Actions secret FDE_HARNESS_READ_TOKEN with read-only access to fde-case-harness. Without it, the case-side pin/path self-check runs but official cross-repository validator job is skipped.",
+    "The workbench displays PNG pages rendered from a generated PDF, with a separate original PDF download.",
+    "The current AI article pre-review scored 90.5/100. G9 requires an independent human review and G10 depends on G9 and formal validation.",
+    "Product and article reruns used Linux. The historical Windows startup check does not cover full browser E2E."
+  ],
+  "reproduction_instructions": {
+    "prerequisites": [
+      "Run product commands from versions/v5.2-photo-candidate/",
+      "Python 3.12 (verified on Linux 3.12.16)",
+      "Node.js for syntax check (verified on v24.24.0)",
+      "For offline package verification run python -B tools/verify_article_delivery.py from the package root."
+    ],
+    "install_commands": [
+      "python -m pip install -r requirements.txt",
+      "python -m pip install 'pytest>=8,<10' 'httpx>=0.27,<1'"
+    ],
+    "environment_variable_names": [
+      "FDE_DB_PATH"
+    ],
+    "start_commands": [
+      "python -m uvicorn app.main:app --host 127.0.0.1 --port 8000"
+    ],
+    "test_commands": [
+      "python -m pytest -q -p no:cacheprovider tests",
+      "node --check app/static/app.js",
+      "python -m compileall -q app scripts tests"
+    ],
+    "verified": true,
+    "verification_notes": "Frozen product source in the downloaded artifact reproduced on Linux using Python 3.12.16. All 24 tests, syntax checks, direct Chromium workflow and 13 same-file SQLite restart checks passed. See case/review/v5.2-package-reproduction-report.md for scope and historical evidence."
+  },
+  "not_applicable_items": [
+    {
+      "item": "Real applicant interview transcripts",
+      "reason": "The case uses synthetic teaching data and no real user research was supplied."
+    },
+    {
+      "item": "Official vehicle registry integration",
+      "reason": "No external government integration exists in the current implementation."
+    },
+    {
+      "item": "Production deployment and measured business impact",
+      "reason": "The current candidate is a local FastAPI/SQLite prototype and no production telemetry is available."
+    }
+  ]
+}

@@ -13,6 +13,7 @@
 | Work 城市选址 / 工厂三维样板 | references/teaching-benchmarks/ | 41 项文章、写作方法、逐图策划、SVG、PDF 页面预览、实验与证据资产已迁移 | candidate；源 PR #4 仍为 Draft；34/34 来源哈希声明匹配当前文件，文章引用的部分图片仍未随源 PR 同步 |
 | 旧 Harness Skills | references/legacy-skills/ | 21 个本地 Skills + 4 项注册/外部来源说明已迁移 | 历史参考；旧路径/Schema/门禁需映射，新系统未激活 |
 | 旧 Harness 规范与操作手册 | references/legacy-standards/ | 7 项真实性/执行/安全/历史规范/操作手册已迁移 | 历史参考；原则可复用，旧运行合同不继承 |
+| 车辆材料审核 V5.1 / V5.2 | references/case-benchmarks/vehicle-review/ | 41 项文章、门禁、能力矩阵、证据和视觉资产已迁移；两个版本独立 | V5.1 R2 G9 为历史签收；V5.2 仍 9/11、G9/G10 BLOCKED；不拼接状态 |
 | 旧 Harness 视觉决策与负面 RCA | references/legacy-decisions/、references/negative-cases/ | 第一批 6 项已完成物理迁移；清单记录源/目标 SHA-256 与迁移 Commit | 已迁移文件仅作历史参考，不直接成为 V1.0 活动规范 |
 | 旧 Harness PRD / 总体架构 / 治理提案 | references/legacy-design/fde-case-harness/ | 第四批 5 项历史设计文件已迁移并复验 | 产品身份和实现合同属于旧 Harness；PROPOSED 文档不升格为批准决策 |
 | Library 案例 ZIP | references/library-index/ | 先迁移包级 manifest 与 SHA-256，不复制整包 | 原件仍在 Library；只有通过逐项审计的内容才可提取 |
@@ -55,5 +56,6 @@
 - [x] 第四批 5 项旧 Harness PRD / 架构 / 治理参考已迁移，不作为新基线。
 - [x] 第五批 25 项旧 Skills 与外部来源元数据已迁移，21 个 Skill 完成能力审计。
 - [x] 第六批 7 项旧规范与操作手册已迁移并标注合同边界。
+- [x] 第七批 41 项车辆审核 V5.1 / V5.2 版本化参考已迁移，版本和签收状态分开。
 - [ ] 其他视觉基准和代码原语继续逐项审批与迁移。
 - [ ] Schema、Skills 活动注册表和目录结构按基线初始化。

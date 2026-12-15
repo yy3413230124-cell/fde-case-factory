@@ -22,15 +22,21 @@ REQUIRED = {
 
 SMOKE_CODE = """
 from pathlib import Path
+import os
 import tempfile
 
+import fdecase
 from fdecase.cli import _registry_default
 from fdecase.publishing.renderer import HTML_TEMPLATE_DIR, render_html
 from fdecase.task_packets import build_task_packet
 from fdecase.workspace import create_workspace
 
+wheel_target = Path(os.environ["FDECASE_WHEEL_TARGET"]).resolve()
+assert Path(fdecase.__file__).resolve().is_relative_to(wheel_target), fdecase.__file__
 assert HTML_TEMPLATE_DIR.is_dir(), HTML_TEMPLATE_DIR
+assert HTML_TEMPLATE_DIR.resolve().is_relative_to(wheel_target), HTML_TEMPLATE_DIR
 assert _registry_default().is_file(), _registry_default()
+assert _registry_default().resolve().is_relative_to(wheel_target), _registry_default()
 root = Path(tempfile.mkdtemp()) / "wheel-case"
 create_workspace(root, "wheel-case", "Wheel Case", "technical")
 assert "文章定位" in (root / "editorial-plan.md").read_text(encoding="utf-8")
@@ -77,6 +83,7 @@ def main() -> int:
         )
         environment = os.environ.copy()
         environment["PYTHONPATH"] = str(target)
+        environment["FDECASE_WHEEL_TARGET"] = str(target)
         subprocess.run(
             [sys.executable, "-c", SMOKE_CODE],
             cwd=workdir,

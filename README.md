@@ -2,7 +2,7 @@
 
 FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统。本仓库是系统的唯一正式开发入口和规则维护入口。
 
-> 当前状态：M0 历史资产审计与 V1.0 产品设计基线已完成并合入 main。正式基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。M1 Workspace / CLI 首批实现已合并；Windows 与 Ubuntu CI 均已通过，正在完成恢复与状态校验边界；旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
+> 当前状态：M0 历史资产审计、M1 Workspace / CLI、M2 策划与视觉任务管理均已完成并合入 main。系统已具备六阶段工作区、资料审计、结构化合同、Skill 路由、阶段化上下文打包和外部 Agent 任务包；下一阶段进入 M3 数字出版引擎。正式设计基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
 
 ## 已确认的项目边界
 
@@ -75,11 +75,23 @@ fdecase task ./workspaces/smart-logistics-loading editorial --host manual
 M2 的 `validate`、`context` 和 `task` 正在实现与验收；以 GitHub main 的合并状态为准。
 
 
-## 数字出版（M3 实现中）
+## 数字出版（M3）
+
+安装开发依赖并准备 Chromium：
+
+```bash
+python -m pip install -e ".[dev]"
+python -m playwright install chromium
+```
+
+从唯一正文源生成两种出版物：
 
 ```bash
 fdecase render html ./workspaces/my-case
 fdecase render pdf ./workspaces/my-case
 ```
 
-HTML 与 PDF 均从 `article.md` 生成；HTML 使用独立阅读模板，PDF 使用 Chromium 和 print CSS。
+- HTML：`publication/html/index.html`
+- PDF：`publication/pdf/article.pdf`
+
+HTML 和 PDF 均由 `article.md` 生成；本地图片会复制到出版目录，缺失或越界引用会被拒绝。

@@ -80,12 +80,11 @@ def audit(
         with workspace_lock(root):
             index = audit_sources(root, roots)
             state = load_state(root)
+            previous = state.get("last_checkpoint") or {}
             state["last_checkpoint"] = {
                 "artifact": "source-index.json",
-                "revision": int(state.get("last_checkpoint_revision", 0)) + 1,
+                "revision": int(previous.get("revision", 0)) + 1,
             }
-            state.pop("last_checkpoint_revision", None)
-            state["last_checkpoint_revision"] = state["last_checkpoint"]["revision"]
             state["next_action"] = [
                 "核对 source-index.json 与资料清单",
                 "整理 evidence.yaml 中的重要事实及其来源",

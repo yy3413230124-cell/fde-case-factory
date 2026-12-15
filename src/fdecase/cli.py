@@ -11,8 +11,8 @@ from pathlib import Path
 import typer
 
 from fdecase.context import build_context
-from fdecase.publishing.renderer import render_html, render_pdf
 from fdecase.intake import audit_sources
+from fdecase.publishing.renderer import render_html, render_pdf
 from fdecase.task_packets import build_task_packet
 from fdecase.validation import validate_workspace
 from fdecase.workspace import (

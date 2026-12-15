@@ -102,10 +102,10 @@ def test_quality_engine_ignores_links_and_images_inside_fenced_code(tmp_path: Pa
     root = _published_workspace(tmp_path)
     article = (root / "article.md").read_text(encoding="utf-8")
     article += (
-        "\n\n\`\`\`markdown\n"
+        "\n\n```markdown\n"
         "![Example](assets/not-a-real-image.png)\n"
         "[Example](not-a-real-file.md)\n"
-        "\`\`\`\n"
+        "```\n"
     )
     (root / "article.md").write_text(article, encoding="utf-8")
     result = run_quality_checks(root)

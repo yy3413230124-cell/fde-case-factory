@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "library-package-audit-2026-12-15",
+  "audited_at": "2026-12-15",
+  "source_surface": "ChatGPT Personal Library",
+  "source_version_note": "使用审计时可读取的当前 Library 文件记录；Files 列表未对全部条目返回独立 version_id。",
+  "scope": "package-level byte integrity, ZIP structure safety, and selective documentation/evidence metadata review",
+  "method": [
+    "Materialized the 11 source ZIPs read-only into a temporary audit directory; original Library records were not modified.",
+    "Recomputed SHA-256 over each raw ZIP byte stream and compared it with docs/audit/asset-inventory.md.",
+    "Ran ZIP CRC integrity checks (ZipFile.testzip).",
+    "Checked absolute paths, parent-directory traversal, symlink entries, and duplicate archive member paths.",
+    "Read selected README, delivery notes, case-study, test, verification, visual-review, and license files; did not execute packaged applications or repeat browser/visual acceptance."
+  ],
+  "summary": {
+    "packages": 11,
+    "sha256_match_inventory": 11,
+    "zip_crc_pass": 11,
+    "entries": 613,
+    "zip_bytes": 40447419,
+    "uncompressed_bytes": 57569134,
+    "unsafe_member_paths": 0,
+    "symlink_entries": 0,
+    "duplicate_member_paths": 0
+  },
+  "migration_boundary": "The 11 ZIPs remain in Personal Library. This report records package-level integrity and selection decisions only; it does not claim their internal files have been migrated into GitHub.",
+  "packages": [
+    {
+      "file_id": "file_000000006e6081fb9ee078a374c126cc",
+      "name": "三维CAD标准件库-FDE工程与验证候选.zip",
+      "size_bytes": 6626015,
+      "sha256": "cc604759eda85c6f65f6d5cfb6b2a98c97c56b54857004ce6e47845da3a74f77",
+      "entry_count": 139,
+      "uncompressed_bytes": 8657241,
+      "quality_class": "candidate_not_gold",
+      "license_notes": "Three.js r180 与 OrbitControls 本地 vendored MIT；保留 product/web/vendor/LICENSE。",
+      "known_findings": [
+        "G8 PASS；G9 仍为 user-only。",
+        "历史视觉评审 91/100，不等于最终人类签收。",
+        "功能证据含 RUNNING 12/20、7/20 mandatory gates passed；READY 不等于执行完成。",
+        "仅 3 个教学规格，网格不是 STEP 或可制造实体。"
+      ],
+      "decision": "优先候选：选择性迁移案例文章、产品源码、关键浏览器证据、SVG 与测试；保持候选状态，不晋升 Gold。"
+    },
+    {
+      "file_id": "file_00000000eccc81f5914eb1db16a167b4",
+      "name": "TikTok达人建联匹配与履约提醒-FDE试读工程与证据.zip",
+      "size_bytes": 6243262,
+      "sha256": "38558263b5b34dfcac075edd493767179febe6ce4334b76255cbad3a4c2a1a51",
+      "entry_count": 114,
+      "uncompressed_bytes": 7773193,
+      "quality_class": "candidate_not_gold_synthetic",
+      "license_notes": "未发现独立第三方许可文件；保留原始出处说明。",
+      "known_findings": [
+        "G8 PASS；独立试读仅支持提交人类 G9，不是用户 G9 签收。",
+        "视觉自评 90/100；独立试读 390/1440 离线查看通过。",
+        "固定合成商品/达人样本；未连接 TikTok 账号、寄样、通知、私信、投放或发布。",
+        "未在 Windows 原生环境复验。"
+      ],
+      "decision": "优先候选：选择性迁移文章、产品源码、G0-G8、独立试读与视觉证据；明确合成数据和未签收状态。"
+    },
+    {
+      "file_id": "file_0000000048ec81f588405c4a556c729c",
+      "name": "制造经验传承知识库-FDE工程与证据.zip",
+      "size_bytes": 3715764,
+      "sha256": "37fb9fbcf1efecf57b30335b6a07d9f9dc441913ddf06a8adb0ba151e8ae0991",
+      "entry_count": 63,
+      "uncompressed_bytes": 5106939,
+      "quality_class": "candidate_reference_synthetic",
+      "license_notes": "包含 THIRD_PARTY_NOTICES.md，迁移时必须保留 React/ReactDOM MIT notice。",
+      "known_findings": [
+        "后端 30/30 测试通过。",
+        "真实 Chromium 本地 URL 采集 12 张截图；报告为 240 条合成问句。",
+        "离线阅读 320/390/768/1440 视口通过。",
+        "独立编辑签收、业务专家现场安全确认、企业权限和正式部署未完成。"
+      ],
+      "decision": "优先候选：迁移案例、源码、30/30 测试报告、浏览器证据和第三方声明；不标记为生产验收。"
+    },
+    {
+      "file_id": "file_00000000c7a081f5a4f4f01cbc483006",
+      "name": "城市规划选址-FDE动效源码与验收.zip",
+      "size_bytes": 10063402,
+      "sha256": "7a631087648cbf19bdf1e9d70345c977bbb09c23073a293665bde7976791ca07",
+      "entry_count": 105,
+      "uncompressed_bytes": 13880111,
+      "quality_class": "visual_reference_and_external_skills_candidate",
+      "license_notes": "OSM 数据按 ODbL 1.0；iart.ai motion/web-animation skills 声明 MIT；Remotion 有独立许可要求，包内明确不再分发官方 Skills 文档。",
+      "known_findings": [
+        "11 项本地 Skills 在全新 Codex app-server 只读发现中注册成功，0 错误；共 25 个 .agents/skills 文件路径。",
+        "离线播放、章节、拖动、字幕和移动视口证据 PASS。",
+        "Hosted active-turn hot reload 未测试。",
+        "项目为动画课程与视觉表达样板，不是选址业务产品本身。"
+      ],
+      "decision": "优先作为动效/视觉参考；仅迁移明确授权的 iart.ai MIT Skills 和必要许可/证据；Remotion 官方 Skills 只保留上游引用，不复制未获再授权文档；OSM 数据及派生物保留 ODbL 署名。"
+    },
+    {
+      "file_id": "file_000000000df881fbaa3fc4dfb78bea8a",
+      "name": "外贸单证智能审查-FDE工程与证据.zip",
+      "size_bytes": 1181934,
+      "sha256": "fd521ce46989a01f6eb035edeeac53222567296c0e40e6e38bd66b1d265c0d15",
+      "entry_count": 26,
+      "uncompressed_bytes": 1899569,
+      "quality_class": "candidate_reference_synthetic",
+      "license_notes": "未发现独立第三方许可文件；保留原始出处说明。",
+      "known_findings": [
+        "9 项确定性规则测试全部通过。",
+        "真实 Chromium 证据覆盖 1440 与 390 视口；无外部请求。",
+        "输入为结构化合成样例；未接 OCR、通关系统或真实单证。",
+        "无独立签收，不代表真实合规判断。"
+      ],
+      "decision": "优先候选：迁移案例、确定性引擎、规则测试、真实浏览器截图与导出证据；不宣传 OCR 或通关能力。"
+    },
+    {
+      "file_id": "file_000000009a3481f5aca920c99f043cff",
+      "name": "建筑消防施工图复核-工程与验证.zip",
+      "size_bytes": 2040781,
+      "sha256": "737745d3edb2d89a9a7b35ea9bf54bf22fc9f87d3f5d5e42e2abe8745ffe39f5",
+      "entry_count": 14,
+      "uncompressed_bytes": 2910607,
+      "quality_class": "negative_case_with_known_packaging_defect",
+      "license_notes": "未发现独立第三方许可文件；保留原始出处说明。",
+      "known_findings": [
+        "9 点旧网格 0 个命中、补边界后 16 点出现 3 个反例；只证明教学数学边界。",
+        "明确不输出消防合规、施工图、设备规格或放行状态。",
+        "source/reader/case-study.md 引用 ../../screenshots/telecom-01-impact.png，但该 ZIP 内没有该文件；文章首图路径错误。"
+      ],
+      "decision": "作为边界/负面案例保留；衍生迁移前必须修正图像引用并重新验证，不能直接列为正向 Gold 样板。"
+    },
+    {
+      "file_id": "file_0000000053c081f59baf8b0daca28c56",
+      "name": "电信网络分析Agent-工程与验证.zip",
+      "size_bytes": 2093026,
+      "sha256": "0c70d0e9e6d0a096d6a2ad273f8c98975dce92def4b39891fc78aba8d6341acb",
+      "entry_count": 24,
+      "uncompressed_bytes": 3484832,
+      "quality_class": "candidate_reference_synthetic",
+      "license_notes": "未发现独立第三方许可文件；保留原始出处说明。",
+      "known_findings": [
+        "9 组 Python/Chromium 查询结果逐项对照。",
+        "真实 Chromium 覆盖 320/390/768/1440，0 HTTP 请求、0 页面错误。",
+        "固定种子的虚构站点小时记录；无生产网、真实客户数据、运维控制或根因证明。"
+      ],
+      "decision": "优先候选：迁移只读查询案例、计划/范围约束、Python parity 和浏览器证据；保持合成数据边界。"
+    },
+    {
+      "file_id": "file_00000000292c81f5820bec9a440f9f51",
+      "name": "诉讼案件时间线重建-FDE工程与证据.zip",
+      "size_bytes": 1284656,
+      "sha256": "0604d268fcc09a92e379b5637d016abaf3634f22d304a34fce8d6be134cf3faf",
+      "entry_count": 28,
+      "uncompressed_bytes": 2322477,
+      "quality_class": "candidate_reference_synthetic",
+      "license_notes": "未发现独立第三方许可文件；保留原始出处说明。",
+      "known_findings": [
+        "8 项 Python 测试和真实浏览器交互证据。",
+        "20 份合成卷宗、557 行事件；432 条明确、125 条区间。",
+        "无真实案件材料、法律建议、OCR 或内置 LLM；无独立签收。"
+      ],
+      "decision": "优先候选：迁移文章、区间算法、测试和浏览器证据；明确仅为合成材料整理练习。"
+    },
+    {
+      "file_id": "file_00000000bb4081f59a03b3b4cf6f58a7",
+      "name": "非标制造智能报价-FDE工程与验证.zip",
+      "size_bytes": 3514617,
+      "sha256": "1e2d895c1d702862ca29b6a4c69fdb41f6a5f2c1801c693b78cd1fa3571bec1e",
+      "entry_count": 66,
+      "uncompressed_bytes": 4835424,
+      "quality_class": "candidate_with_evidence_metadata_conflict",
+      "license_notes": "未发现独立第三方许可文件；保留原始出处说明。",
+      "known_findings": [
+        "11 项浏览器检查；候选模型 inactive，MAPE 9.91% 高于当前模型 9.16%，未自动启用。",
+        "交付说明声明所有数据为合成或教学录入，但 verification/quote-browser.json 的 original/revised RFQ 与 Quote 均写 is_simulated:false；元数据语义冲突。",
+        "没有生产发布、客户发价、利润审批、认证或真实工时证明。"
+      ],
+      "decision": "候选保留；在迁移为正向参考前，先统一 is_simulated 字段语义和证据声明，不得将这些记录描述为真实客户报价。"
+    },
+    {
+      "file_id": "file_00000000480881f5ae4837b560f7ab9b",
+      "name": "PCB三维检修图谱-FDE工程与验证.zip",
+      "size_bytes": 3299658,
+      "sha256": "8f82d4b1aede23d3bbc12ba56401da423204a2c09a427cae8d8d6b281fc4beaa",
+      "entry_count": 27,
+      "uncompressed_bytes": 6270133,
+      "quality_class": "candidate_visual_reference",
+      "license_notes": "随包 Three.js 0.180.0 vendored MIT；迁移时保留 vendor/LICENSE。",
+      "known_findings": [
+        "真实离线 Chromium WebGL 2 与 SwiftShader；13 项产品检查，390px 无整页横向溢出。",
+        "使用 CTRL-24 教学仿真板卡，不连接实物、仪表、生产数据库或 LLM。",
+        "本地浏览器角色切换不是身份鉴权；记录只在本浏览器。"
+      ],
+      "decision": "优先作为专业对象可视化与复核闭环视觉参考；保留仿真板卡边界、浏览器证据和 MIT notice。"
+    },
+    {
+      "file_id": "file_00000000dff881f8b184c1ff3faa0065",
+      "name": "P1-1B_专业科研对象Renderer与FigureFamily构图引擎整改任务书_完整包.zip",
+      "size_bytes": 384304,
+      "sha256": "50a698a86d102315522995a5477d5cc94585b6de9d7206a69653e858a7d8e8de",
+      "entry_count": 7,
+      "uncompressed_bytes": 428608,
+      "quality_class": "blocked_negative_reference",
+      "license_notes": "未发现独立第三方许可文件；任务书和视觉参考图仅作内部历史审计。",
+      "known_findings": [
+        "仅含整改任务书和 6 个视觉参考资产，没有可运行 Renderer/Planner 引擎。",
+        "原任务明确只允许评审区候选，正式生产入口关闭，不得晋升 Gold。",
+        "不能将任务书或图示包装为已交付的专业科研绘图能力。"
+      ],
+      "decision": "只作为阻断/负面案例与问题定义参考；不迁移为可执行 Skill、Renderer 或生产能力。"
+    }
+  ]
+}

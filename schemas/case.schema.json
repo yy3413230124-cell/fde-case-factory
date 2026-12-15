@@ -1,33 +1,49 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "FDE Case Factory Case",
+  "title": "CaseFile",
   "type": "object",
-  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "case": {
+      "$ref": "#/$defs/CaseDetails"
+    },
+    "writing": {
+      "$ref": "#/$defs/WritingConfig"
+    },
+    "visual": {
+      "$ref": "#/$defs/VisualConfig"
+    },
+    "implementation": {
+      "$ref": "#/$defs/ImplementationConfig"
+    },
+    "publishing": {
+      "$ref": "#/$defs/PublishingConfig"
+    }
+  },
   "required": [
     "schema_version",
     "case"
   ],
-  "properties": {
-    "schema_version": {
-      "const": 1
-    },
-    "case": {
-      "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "CaseDetails": {
       "additionalProperties": false,
-      "required": [
-        "id",
-        "title",
-        "type",
-        "primary_angle"
-      ],
       "properties": {
         "id": {
-          "type": "string",
-          "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+          "maxLength": 63,
+          "minLength": 2,
+          "pattern": "^[a-z0-9][a-z0-9-]+$",
+          "title": "Id",
+          "type": "string"
         },
         "title": {
-          "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
         },
         "type": {
           "enum": [
@@ -37,48 +53,184 @@
             "system",
             "agent",
             "comprehensive"
-          ]
+          ],
+          "title": "Type",
+          "type": "string"
         },
         "language": {
+          "default": "zh-CN",
+          "title": "Language",
           "type": "string"
         },
         "primary_angle": {
-          "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "title": "Primary Angle",
+          "type": "string"
         },
         "audience": {
-          "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "title": "Audience",
+          "type": "array"
         },
         "reader_promise": {
+          "default": "",
+          "title": "Reader Promise",
           "type": "string"
         },
         "key_points": {
-          "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "title": "Key Points",
+          "type": "array"
         },
         "learning_outcomes": {
-          "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "title": "Learning Outcomes",
+          "type": "array"
         }
-      }
-    },
-    "writing": {
+      },
+      "required": [
+        "id",
+        "title",
+        "type",
+        "primary_angle"
+      ],
+      "title": "CaseDetails",
       "type": "object"
     },
-    "visual": {
+    "WritingConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "default": "project-driven-structured-technical",
+          "title": "Profile",
+          "type": "string"
+        },
+        "technical_density": {
+          "default": "high",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Technical Density",
+          "type": "string"
+        },
+        "scan_friendly": {
+          "default": true,
+          "title": "Scan Friendly",
+          "type": "boolean"
+        }
+      },
+      "title": "WritingConfig",
       "type": "object"
     },
-    "implementation": {
+    "VisualConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "art_direction": {
+          "default": "",
+          "title": "Art Direction",
+          "type": "string"
+        },
+        "image_generation": {
+          "const": "disabled",
+          "default": "disabled",
+          "title": "Image Generation",
+          "type": "string"
+        }
+      },
+      "title": "VisualConfig",
       "type": "object"
     },
-    "publishing": {
+    "ImplementationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "scopes": {
+          "items": {
+            "$ref": "#/$defs/ImplementationScope"
+          },
+          "title": "Scopes",
+          "type": "array"
+        }
+      },
+      "title": "ImplementationConfig",
+      "type": "object"
+    },
+    "ImplementationScope": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "none"
+          ],
+          "title": "Level",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "level"
+      ],
+      "title": "ImplementationScope",
+      "type": "object"
+    },
+    "PublishingConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "markdown": {
+          "default": "required",
+          "enum": [
+            "required",
+            "optional"
+          ],
+          "title": "Markdown",
+          "type": "string"
+        },
+        "html": {
+          "default": "required",
+          "enum": [
+            "required",
+            "optional"
+          ],
+          "title": "Html",
+          "type": "string"
+        },
+        "pdf": {
+          "default": "required",
+          "enum": [
+            "required",
+            "optional"
+          ],
+          "title": "Pdf",
+          "type": "string"
+        },
+        "social_assets": {
+          "default": "optional",
+          "enum": [
+            "required",
+            "optional"
+          ],
+          "title": "Social Assets",
+          "type": "string"
+        }
+      },
+      "title": "PublishingConfig",
       "type": "object"
     }
   }

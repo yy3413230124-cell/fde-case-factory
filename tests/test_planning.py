@@ -269,7 +269,7 @@ def test_evidence_schema_rejects_invalid_sha256_hash() -> None:
 
 def test_validate_reports_non_mapping_yaml_without_traceback(tmp_path: Path) -> None:
     root = create_workspace(tmp_path / "case", "sample-case", "Sample", "technical")
-    (root / "evidence.yaml").write_text("- not a mapping\\n", encoding="utf-8")
+    (root / "evidence.yaml").write_text("- not a mapping\n", encoding="utf-8")
     errors = validate_workspace(root, REGISTRY)
     assert errors
     assert "evidence.yaml must contain a YAML mapping" in errors[0]
@@ -287,7 +287,7 @@ def test_validate_rejects_malformed_source_index_records(tmp_path: Path) -> None
 
 def test_task_packet_refuses_invalid_workspace_contracts(tmp_path: Path) -> None:
     root = create_workspace(tmp_path / "case", "sample-case", "Sample", "technical")
-    (root / "case.yaml").write_text("schema_version: 1\\ncase: {}\\n", encoding="utf-8")
+    (root / "case.yaml").write_text("schema_version: 1\ncase: {}\n", encoding="utf-8")
     try:
         build_task_packet(root, "editorial", registry_path=REGISTRY)
     except WorkspaceError as error:

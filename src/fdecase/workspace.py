@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import socket
 import tempfile
 import time
 from collections.abc import Iterator
@@ -51,21 +52,65 @@ def atomic_write(path: Path, content: str) -> None:
         raise
 
 
+def _lock_is_stale(lock_path: Path) -> bool:
+    """Return true only when a same-host owner process is demonstrably gone."""
+    try:
+        before = lock_path.stat()
+        payload = lock_path.read_text(encoding="utf-8")
+        after = lock_path.stat()
+    except FileNotFoundError:
+        return True
+    if (before.st_ino, before.st_mtime_ns) != (after.st_ino, after.st_mtime_ns):
+        return False
+    try:
+        import json
+
+        owner = json.loads(payload)
+        if owner.get("host") != socket.gethostname():
+            return False
+        pid = int(owner["pid"])
+        if pid <= 0:
+            return False
+    except (ValueError, KeyError, TypeError):
+        # A process may have died between creating the file and writing metadata.
+        return time.time() - after.st_mtime > 30
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        pass
+    except PermissionError:
+        return False
+    else:
+        return False
+    try:
+        current = lock_path.stat()
+        if (current.st_ino, current.st_mtime_ns) != (after.st_ino, after.st_mtime_ns):
+            return False
+        lock_path.unlink()
+        return True
+    except FileNotFoundError:
+        return True
+
+
 @contextlib.contextmanager
 def workspace_lock(root: Path, timeout: float = 5.0) -> Iterator[None]:
-    """Acquire an exclusive lock without platform-specific dependencies."""
+    """Acquire a single-writer lock and recover locks left by a dead local process."""
     lock_path = root / ".fdecase.lock"
     deadline = time.monotonic() + timeout
     descriptor: int | None = None
     while descriptor is None:
         try:
             descriptor = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-            os.write(descriptor, f"pid={os.getpid()}\n".encode())
+            import json
+
+            payload = json.dumps({"pid": os.getpid(), "host": socket.gethostname()})
+            os.write(descriptor, payload.encode("utf-8"))
+            os.fsync(descriptor)
         except FileExistsError:
+            _lock_is_stale(lock_path)
             if time.monotonic() >= deadline:
                 raise WorkspaceError(
-                    f"Workspace is locked ({lock_path}). Check for an interrupted writer "
-                    "before removing the lock file."
+                    f"Workspace is locked ({lock_path}). Another live process may be writing."
                 )
             time.sleep(0.05)
     try:
@@ -102,6 +147,15 @@ def load_state(root: Path) -> dict:
     stages = state.get("stages")
     if not isinstance(stages, dict) or tuple(stages.keys()) != STAGES:
         raise WorkspaceError("run-state.yaml must contain the six V1.0 stages in order")
+    if state.get("current_stage") not in STAGES:
+        raise WorkspaceError("run-state.yaml current_stage is not one of the six V1.0 stages")
+    if not isinstance(state.get("next_action"), list):
+        raise WorkspaceError("run-state.yaml next_action must be a list")
+    if not isinstance(state.get("blocked"), bool):
+        raise WorkspaceError("run-state.yaml blocked must be a boolean")
+    checkpoint = state.get("last_checkpoint")
+    if checkpoint is not None and not isinstance(checkpoint, dict):
+        raise WorkspaceError("run-state.yaml last_checkpoint must be a mapping or null")
     return state
 
 

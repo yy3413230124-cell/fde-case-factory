@@ -12,6 +12,7 @@ from markdown_it import MarkdownIt
 
 from fdecase.workspace import atomic_write, resolve_workspace
 
+
 @dataclass(frozen=True)
 class QAIssue:
     severity: str

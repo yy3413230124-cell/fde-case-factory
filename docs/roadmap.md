@@ -27,31 +27,36 @@ M0 的产品设计基线已经冻结。后续 Schema、CLI、目录与状态合�
 
 ## M1｜Workspace 与 CLI
 
-**状态：IN PROGRESS**
+<badge>COMPLETE</badge>
 
-依据：docs/product/FDE_CASE_FACTORY_PRD_V1.0.md 第九至第十三章及第十七章 M1。
+**状态：PASS（2026-12-15）**
 
-已交付的首批能力：
-- `fdecase init`：创建案例工作区。
-- `fdecase audit`：文件清单、来源索引和 SHA-256 审计。
-- `fdecase status`：查看六阶段生产状态。
-- `fdecase resume`：从持久化状态和检查点恢复。
-- 生成 `source-index.json`。
-- 按 V1.0 文件契约初始化核心资产和状态文件。
-- 原始工程默认只读；外部资料通过路径与哈希引用。
-- 原子文件写入、工作区单写者锁。
-- Windows 与 Ubuntu Python 3.12 CI 已通过（PR #7）。
+实现与验收依据：PR #6、#7、#8、#9；最终合并 Commit：`ccb84b997d79c3f2e18fb0dc53d4fd7e36c45ef4`。
 
-当前补强：
-- 进程异常退出后的本机陈旧锁自动恢复。
-- 阻止把包含工作区本身的上级目录误作为资料源。
-- 校验六阶段状态字段结构。
-- 重复审计、检查点递增、真实进程中断恢复和输入变化测试。
+已交付：
+- `fdecase init`：创建案例工作区，初始化六个核心资产、run-state 和 source-index。
+- `fdecase audit`：只读资料扫描、SHA-256、来源索引；检测扫描期间资料变化；拒绝包含工作区本身的上级目录。
+- `fdecase status`：读取六阶段持久化状态。
+- `fdecase resume`：跨进程读取检查点和下一步任务，不擅自推进阶段。
+- 原子文件写入、单写者锁、异常退出后的陈旧锁恢复。
+- Windows 进程状态使用原生 API 检查，避免 `os.kill(pid, 0)` 在 Windows 上的行为差异。
+- Windows CLI 输出统一使用 UTF-8。
+- run-state 的 schema_version、case_id、六阶段顺序、current_stage、next_action、blocked 和 checkpoint 结构校验。
 
-剩余验收：
-- Windows / Ubuntu 对最新恢复测试的 CI 全部通过。
-- 完成端到端 CLI 冒烟和 M1 独立验收记录。
-- 确认中断后可恢复，且重复执行不会破坏既有产物。
+自动化验收：
+- Python 3.12 / Ubuntu：PASS。
+- Python 3.12 / Windows：PASS。
+- pytest：23/23 通过（两个平台）。
+- Ruff：通过（两个平台）。
+- 历史资产审计验证工作流：通过。
+- 真实子进程强制终止后，下一进程成功回收陈旧锁并继续工作。
+- 独立进程端到端执行 init → audit → status → resume，磁盘状态、checkpoint revision 和 source-index 均核对通过。
+
+CI 证据：
+- [Windows / Ubuntu Python CI](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49567321979)
+- [资产审计与全量测试 CI](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49567321959)
+
+M1 的范围仅为 Workspace 与四个核心 CLI 命令；Skills Registry、Context Packer、Agent Task Packet 属于 M2，不提前混入本阶段。
 
 ## M2｜策划和视觉任务管理
 

@@ -125,7 +125,6 @@ def build_task_packet(
                 if not matches:
                     sections.append(f"- {skill_id}: unregistered; do not assume availability.")
                 else:
-                    skill = matches[0]
                     status, reason = router.availability(skill_id, host)
                     sections.append(f"- {skill_id}: {status} ({reason})")
     sections.extend(["", "## Stage-specific context", "", context])

@@ -21,6 +21,8 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 - [新旧规范冲突裁决](docs/audit/conflict-resolution.md)
 - [迁移决策与状态](docs/audit/migration-decisions.md)
 - [V1.0 设计基线来源缺口](docs/audit/baseline-source-gap.md)
+- [迁移资产来源与完整性清单](docs/audit/asset-manifest.json)
+- [历史参考资产使用边界](references/README.md)
 
 ## 开发原则
 

@@ -226,3 +226,25 @@ def test_json_schema_rejects_invalid_case_type() -> None:
         assert "not-a-case-type" in str(error)
     else:
         raise AssertionError("JSON Schema accepted an invalid case type")
+
+
+
+def test_json_schema_rejects_invalid_nested_case_configuration() -> None:
+    schema_dir = Path(__file__).resolve().parents[1] / "schemas"
+    schema = json.loads((schema_dir / "case.schema.json").read_text(encoding="utf-8"))
+    invalid_case = {
+        "schema_version": 1,
+        "case": {
+            "id": "nested-case",
+            "title": "Nested Case",
+            "type": "technical",
+            "primary_angle": "technical",
+        },
+        "writing": {"technical_density": "extreme"},
+    }
+    try:
+        validate_json_schema(instance=invalid_case, schema=schema)
+    except ValidationError:
+        pass
+    else:
+        raise AssertionError("JSON Schema accepted an invalid nested writing configuration")

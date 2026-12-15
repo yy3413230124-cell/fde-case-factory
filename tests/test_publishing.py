@@ -28,6 +28,11 @@ This article explains the system and its implementation.
 
 ## Architecture and data flow
 
+```python
+def answer():
+    return 42
+```
+
 ![System architecture](assets/diagrams/architecture.svg)
 
 | Layer | Responsibility |

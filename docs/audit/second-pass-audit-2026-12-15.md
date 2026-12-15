@@ -26,7 +26,7 @@
 
 | 仓库 | 分支数 | main Commit | 审计判断 |
 |---|---:|---|---|
-| fde-case-factory | 以本轮工作分支为准 | ff04f3f6be7327f4bd32a66fa7cadd53428c44eb | 唯一正式开发入口；M0 迁移已合并 |
+| fde-case-factory | 4（含本轮审计工作分支） | ff04f3f6be7327f4bd32a66fa7cadd53428c44eb | 唯一正式开发入口；M0 迁移已合并 |
 | fde-case-harness | 23 | 107f47ece694fbdfbf925c4898046b2bbb89bd43 | 历史 Harness；只读参考 |
 | fde-case-portfolio | 6 | a62c5ea0ac286c10daed75fae5ff367a0926faa5 | 历史项目索引与候选案例来源 |
 | fde-vehicle-review | 10 | e16a433a8210befb0ae7bc21fa039868fd72fde3 | 车辆审核案例来源；不同版本状态必须分开 |

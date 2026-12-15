@@ -60,26 +60,38 @@ M1 的范围仅为 Workspace 与四个核心 CLI 命令；Skills Registry、Cont
 
 ## M2｜策划和视觉任务管理
 
-**状态：IN PROGRESS**
+<badge>COMPLETE</badge>
 
-按 V1.0 实现：
-- Pydantic v2 合同：case、evidence、visual-plan、run-state。
-- JSON Schema 文件：schemas/。
-- editorial-plan 模板。
-- Skill Registry：区分项目内置 Skill 与外部 Skill，并按宿主记录安装和工具连接状态；unknown 不等于 ready。
-- Skill Router：按任务类型和宿主可用性匹配专业能力。
-- Context Packer：按六阶段选择必要文件，限制上下文体积；外部源文件必须先审计、按路径显式选择并复核 SHA-256。
-- Manual Agent Adapter：生成持久化 Agent Task Packet，不假设 Codex、Claude Code 与 ChatGPT 共享 Skills 或连接权限。
-- CLI：validate、context、task。
+**状态：PASS（2026-12-15）**
 
-当前已实现并待 CI 验收：
-- Pydantic 数据模型与跨文件引用校验。
-- Figma / Canva Skill Registry 初始条目；外部宿主能力均标记 unknown，不虚报安装或连接。
-- fde-case-editor 与 fde-visual-director 两个项目内置 Skill。
-- 阶段化 Context Packer 与 SHA-256 源文件引用检查。
-- Manual Agent Task Packet。
+实现与验收依据：PR #11、#12、#13、#14；最终合并 Commit：`2f0186b1ac8b560dd328b40d067204db1c724e52`。
 
-M2 验收：不同类型案例的 case/evidence/visual-plan 可以通过 Schema 校验；Skill 路由不把未知能力标为可用；不同阶段生成的上下文仅包含任务需要的资料；任务包可以交给外部 Agent 执行并把结果写回约定文件。
+已交付：
+- Pydantic v2 契约：case、evidence、visual-plan、run-state、Skill Registry。
+- JSON Schema：case、evidence、visual-plan、run-state；Draft 2020-12 实例校验。
+- 跨文件校验：case_id、evidence source IDs、source-index 路径与 SHA-256、visual claim IDs、Skill IDs。
+- Editorial Plan 模板，并由 `fdecase init` 初始化到每个新工作区。
+- Skill Registry：内置 FDE Skills、Figma / Canva 专业能力，区分项目内置与外部 Skill。
+- 宿主状态：当前 ChatGPT 中已确认安装且工具已连接的 Figma / Canva 能力标记为 installed/connected；Codex、Claude Code 未核验状态保持 unknown。
+- Skill Router：按任务类型、宿主安装/连接状态和前置 Skill 依赖进行路由；未知能力不标为 ready。
+- Context Packer：六阶段上下文裁剪；外部源文件必须先审计、显式选择并复核 SHA-256；单源 32 KiB、总包 512 KiB 限制。
+- Manual Agent Adapter：生成持久化任务包，嵌入项目内置编辑/视觉 Skill 和对应执行边界。
+- CLI：`fdecase validate`、`fdecase context`、`fdecase task`。
+
+自动化验收：
+- Python 3.12 / Ubuntu：PASS。
+- Python 3.12 / Windows：PASS。
+- pytest：39/39 通过（两个平台）。
+- Ruff：通过（两个平台）。
+- JSON Schema Draft 2020-12：四份 Schema 自身与工作区 YAML 样本校验通过。
+- 外部 Skill 未安装、未连接、前置 Skill 不可用等情况均不会被标记为 ready。
+- 上下文源文件被修改后，Context Packer 会拒绝使用旧哈希继续打包。
+
+CI 证据：
+- [Windows / Ubuntu Python CI](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49571854817)
+- [资产审计与全量测试 CI](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49571854823)
+
+M2 只完成策划、视觉规划、Skill 路由和 Agent 文件接口；没有建设自主 Agent 调度平台，也没有提前进入 HTML/PDF 出版实现。
 
 ## M3｜出版引擎
 

@@ -7,7 +7,7 @@
 
 | 仓库 | 分支 / Commit | 已核验内容 | 处理结论 |
 |---|---|---|---|
-| [fde-case-factory](https://github.com/yy3413230124-cell/fde-case-factory) | main @ 597d322a0c36c2111027e578558a1f8e7bbbac9f | Private；279 个 tree entries；PR #1 已 squash 合并；153 条 GitHub 资产、11 个 Library ZIP 内容审计、3 个负面案例摘要、7 个 INACTIVE 动效 Skill 候选索引 | 唯一正式开发入口；设计基线、核心 Schema 和 M1 仍 BLOCKED |
+| [fde-case-factory](https://github.com/yy3413230124-cell/fde-case-factory) | M0 merge commit 597d322a0c36c2111027e578558a1f8e7bbbac9f | Private；PR #1 已 squash 合并；153 条 GitHub 资产、11 个 Library ZIP 内容审计、3 个负面案例摘要、7 个 INACTIVE 动效 Skill 候选索引；M1 blocker Issue #2 | 唯一正式开发入口；设计基线、核心 Schema 和 M1 仍 BLOCKED |
 | [fde-case-harness](https://github.com/yy3413230124-cell/fde-case-harness) | main @ 107f47ece694fbdfbf925c4898046b2bbb89bd43 | 189 个 tree entries、130 个 blob、11 个 JSON Schema（schemas/ 下另有 README）、21 个 Skills、20 个默认任务、S0–S11 共 12 个阶段；版本文件为 0.1.0 | 核心历史 Harness。只读审计，不整体复制 |
 | [fde-case-portfolio](https://github.com/yy3413230124-cell/fde-case-portfolio) | main @ a62c5ea7dbd2dd5f... | 组合项目索引与车辆审核项目记录 | 历史 Portfolio。保留为来源，不作为新 Factory 的必需运行组件 |
 | [fde-case-portfolio](https://github.com/yy3413230124-cell/fde-case-portfolio) | backup/export-20261215 @ c6b34d98e9794c17460aeb7cc82db11dbcee8666 | 另含跨境物流智能装车外部资产，12 个文件 | 可追溯的案例来源分支 |

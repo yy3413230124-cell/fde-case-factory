@@ -184,7 +184,7 @@ def test_skill_router_respects_prerequisite_availability(tmp_path: Path) -> None
 
 def test_skill_registry_records_only_verified_chatgpt_connections() -> None:
     router = SkillRouter(REGISTRY)
-    matches = {item["id"]: item for item in router.route("product-ui", "chatgpt")}
+    matches = {item["id"]: item for item in router.route("visual_planning", "chatgpt")}
     assert matches["figma-generate-design"]["status"] == "ready"
     assert matches["figma-use"]["status"] == "ready"
     assert matches["figma-3d-transforms"]["status"] == "unverified"

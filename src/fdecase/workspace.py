@@ -243,6 +243,8 @@ def create_workspace(root: Path, case_id: str, title: str, case_type: str) -> Pa
     atomic_write(root / "case.yaml", dump_yaml(case))
     atomic_write(root / "evidence.yaml", dump_yaml(evidence))
     template_path = Path(__file__).resolve().parents[2] / "templates" / "article" / "editorial-plan.md"
+    if not template_path.is_file():
+        template_path = Path(__file__).resolve().parent / "templates" / "article" / "editorial-plan.md"
     if template_path.is_file():
         editorial_template = template_path.read_text(encoding="utf-8")
     else:

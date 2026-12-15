@@ -12,7 +12,7 @@ from fdecase.models import EvidenceFile, load_yaml_model
 from fdecase.skill_router import SkillRouter
 from fdecase.task_packets import build_task_packet
 from fdecase.validation import validate_workspace
-from fdecase.workspace import create_workspace
+from fdecase.workspace import WorkspaceError, create_workspace
 
 runner = CliRunner()
 REGISTRY = Path(__file__).resolve().parents[1] / "configs" / "skill-registry.yaml"
@@ -114,7 +114,7 @@ def test_context_packer_rejects_source_changed_after_audit(tmp_path: Path) -> No
     source.write_text("changed", encoding="utf-8")
     try:
         build_context(root, "editorial", ["business.md"])
-    except Exception as error:
+    except WorkspaceError as error:
         assert "Source changed since audit" in str(error)
     else:
         raise AssertionError("Context packer accepted a source changed after audit")

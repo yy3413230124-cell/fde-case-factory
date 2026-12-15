@@ -2,13 +2,14 @@
 
 - PR：[#21](https://github.com/yy3413230124-cell/fde-case-factory/pull/21)
 - 验收基线：FDE Case Factory PRD V1.0 §14.3、§14.4、§17 M4
-- 验收提交：`6b55d0244ccdcf527c1b2d35bfcc61b8b6deb611`
-- 验收结论：**PASS**
+- 最新代码提交：`4fe8769357922105dbe03a500923dee126bde888`
+- 最近一次完整双平台 CI 通过提交：`9df6f7ab6341b37579878664cd932a60d3832a72`
+- 当前验收结论：**PENDING — 最新提交尚未取得可执行的双平台 CI 证据**
 - 验收范围：M4 自动化质量引擎；不包含 M5 历史案例回归。
 
 ## 1. 独立验收结论
 
-对照 PRD 检查实现、测试和双平台 CI 日志后，M4 自动化质量引擎达到本阶段验收要求。质量门禁能够识别错误并使 CLI 返回非零退出码；通过时生成质量报告和浏览器 / PDF 视觉证据。
+已独立对照 PRD 检查实现与测试。提交 `9df6f7a` 的完整双平台 CI 通过；之后的独立复核又发现并修复了标题 slug 归一化差异，并将 Markdown 检查统一改为与 Renderer 一致的解析器，补充引用式链接 / 图片、Setext 标题及行内代码测试。最新代码提交 `4fe8769` 尚未取得可执行的双平台 CI 结果，因此本记录暂不签发最终 PASS。质量门禁的实现范围与行为已完成静态复核。
 
 ## 2. 自动化质量门禁
 
@@ -29,7 +30,7 @@
 
 ## 3. 专项回归测试
 
-`tests/test_qa.py` 共 12 项，覆盖：
+`tests/test_qa.py` 当前共 15 项，覆盖：
 
 1. 正常工作区通过并生成视觉证据。
 2. 缺失本地资源失败。
@@ -43,15 +44,27 @@
 10. 只有页码页脚的异常空白 PDF 页仍失败。
 11. 非 SVG 根元素失败。
 12. 图片预览交互损坏时失败。
+13. 标点连续组合标题的锚点与 Renderer 归一化规则一致。
+14. 引用式 Markdown 链接和图片能够检查到缺失资源。
+15. Setext 标题能够参与 H1 / 标题层级与锚点检查。
 
 ## 4. 双平台 CI 证据
 
-验收提交 `6b55d02` 的两个工作流均完成，Windows 与 Ubuntu 所有 Job 均为 SUCCESS。
+提交 `9df6f7a` 的两个工作流均完成，Windows 与 Ubuntu 所有 Job 均为 SUCCESS：
 
 | 工作流 | Windows | Ubuntu | 结果 |
 |---|---|---|---|
-| [Python tests · Run #94](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49585769285) | 63/63 pytest；Wheel smoke；Ruff PASS | 63/63 pytest；Wheel smoke；Ruff PASS | PASS |
-| [Validate assets and Python package · Run #121](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49585769211) | 资产记录核验；63/63 pytest；Ruff PASS | 资产记录核验；63/63 pytest；Ruff PASS | PASS |
+| [Python tests · Run #97](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49586729087) | pytest；Wheel smoke；Ruff PASS | pytest；Wheel smoke；Ruff PASS | PASS |
+| [Validate assets and Python package · Run #124](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49586729036) | 资产记录核验；pytest；Ruff PASS | 资产记录核验；pytest；Ruff PASS | PASS |
+
+最新提交 `4fe8769` 的复验尚未完成：
+
+| 工作流 | Run | Windows / Ubuntu | 观察结果 |
+|---|---:|---|---|
+| Python tests | [#101](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49588212520) | 两个 Job 均未启动步骤 | `runner_id=0`、steps 为空、无 job logs |
+| Validate assets and Python package | [#128](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49588212522) | 两个 Job 均未启动步骤 | `runner_id=0`、steps 为空、无 job logs |
+
+上述最新失败发生在 Runner 分配 / Job 启动阶段，pytest、Ruff、wheel smoke 和资产审计均未执行。因此不能将其解释为代码测试失败，也不能将其记作 CI 通过；必须在最新提交上重新获得 Windows / Ubuntu 的实际执行结果。
 
 Wheel smoke 在两个平台均确认：
 
@@ -70,6 +83,6 @@ M4 负责自动发现常见出版问题并生成证据，不替代最终人工�
 
 ## 6. 阶段状态
 
-- M4：**验收通过**。
-- PR #21：待合并。
-- M5：尚未启动；须在 PR #21 合并后进入历史案例回归验证。
+- M4：实现与静态复核完成；最新代码提交的双平台 CI **待重新执行**，最终 PASS 暂不签发。
+- PR #21：保持 OPEN，尚未批准 / 合并。
+- M5：尚未启动；必须在最新提交双平台 CI 通过、独立验收签收且 PR #21 合并后再启动。

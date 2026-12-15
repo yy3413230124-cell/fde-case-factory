@@ -1,0 +1,151 @@
+schema_version: "1.0.0"
+registry_version: "1.0.0"
+description: "FDE Case Harness 首批核心 Skills 注册表。Skill 是可复用能力包，不与 Agent 角色绑定。"
+skills:
+  - id: topic-intake
+    path: skills/topic-intake/SKILL.md
+    priority: P0
+    dependencies: []
+    triggers: ["project-topic", "user-constraints", "materials"]
+    outputs: ["ProjectBrief", "initial-task-plan"]
+    risk_level: LOW
+  - id: research
+    path: skills/research/SKILL.md
+    priority: P0
+    dependencies: ["topic-intake"]
+    triggers: ["ProjectBrief", "materials"]
+    outputs: ["ResearchPack", "SourceRegister"]
+    risk_level: LOW
+  - id: evidence-management
+    path: skills/evidence-management/SKILL.md
+    priority: P0
+    dependencies: []
+    triggers: ["claims", "sources", "runtime-artifacts"]
+    outputs: ["EvidenceRegister", "ClaimEvidenceMap"]
+    risk_level: MEDIUM
+  - id: requirement-analysis
+    path: skills/requirement-analysis/SKILL.md
+    priority: P0
+    dependencies: ["topic-intake", "research"]
+    triggers: ["ProjectBrief", "ResearchPack"]
+    outputs: ["RequirementSpec", "TraceabilityMatrix"]
+    risk_level: LOW
+  - id: solution-design
+    path: skills/solution-design/SKILL.md
+    priority: P0
+    dependencies: ["requirement-analysis"]
+    triggers: ["RequirementSpec", "ResearchPack"]
+    outputs: ["ProductSolution", "TechnicalArchitecture", "ImplementationPlan"]
+    risk_level: MEDIUM
+  - id: ui-ux-design
+    path: skills/ui-ux-design/SKILL.md
+    priority: P0
+    dependencies: ["requirement-analysis", "solution-design", "composition-layout"]
+    triggers: ["RequirementSpec", "ProductSolution", "CompositionSpec"]
+    outputs: ["UISpec", "DesignTokens", "InteractionStates"]
+    risk_level: LOW
+  - id: prototype-development
+    path: skills/prototype-development/SKILL.md
+    priority: P0
+    dependencies: ["solution-design", "ui-ux-design"]
+    triggers: ["RequirementSpec", "TechnicalArchitecture", "UISpec"]
+    outputs: ["RunnableProject", "Runbook", "ImplementationMap"]
+    risk_level: HIGH
+  - id: functional-testing
+    path: skills/functional-testing/SKILL.md
+    priority: P0
+    dependencies: ["prototype-development", "requirement-analysis"]
+    triggers: ["RunnableProject", "RequirementSpec"]
+    outputs: ["TestReport", "TestEvidence", "Findings"]
+    risk_level: MEDIUM
+  - id: browser-validation
+    path: skills/browser-validation/SKILL.md
+    priority: P0
+    dependencies: ["prototype-development"]
+    triggers: ["RunningProject", "CoreUserJourneys"]
+    outputs: ["BrowserEvidencePack", "Screenshots", "BrowserReport"]
+    risk_level: MEDIUM
+  - id: case-writing
+    path: skills/case-writing/SKILL.md
+    priority: P0
+    dependencies: ["evidence-management", "requirement-analysis", "prototype-development", "functional-testing", "browser-validation", "visual-qa"]
+    triggers: ["ProjectBrief", "ResearchPack", "RequirementSpec", "Implementation", "Tests", "EvidenceRegister"]
+    outputs: ["ArticleProductionPlan", "PrimaryArticle", "ArticleConsistencyReport"]
+    risk_level: LOW
+  - id: quality-review
+    path: skills/quality-review/SKILL.md
+    priority: P0
+    dependencies: ["case-writing", "functional-testing", "browser-validation", "visual-qa"]
+    triggers: ["AllProjectArtifacts", "AcceptanceBaseline"]
+    outputs: ["ReviewReport", "GateResults", "Findings"]
+    risk_level: MEDIUM
+  - id: delivery-packaging
+    path: skills/delivery-packaging/SKILL.md
+    priority: P0
+    dependencies: ["quality-review"]
+    triggers: ["PrimaryArticle", "SupportingArtifactPack", "GateResults"]
+    outputs: ["PrimaryArticle", "SupportingArtifactPack", "DeliveryManifest"]
+    risk_level: MEDIUM
+  - id: visual-art-direction
+    path: skills/visual-art-direction/SKILL.md
+    priority: P0
+    dependencies: ["requirement-analysis", "solution-design"]
+    triggers: ["RequirementSpec", "ProductSolution"]
+    outputs: ["VisualDirection", "VisualAcceptance"]
+    risk_level: LOW
+  - id: composition-layout
+    path: skills/composition-layout/SKILL.md
+    priority: P0
+    dependencies: ["visual-art-direction"]
+    triggers: ["VisualDirection", "BusinessContent"]
+    outputs: ["CompositionSpec"]
+    risk_level: LOW
+  - id: diagram-production
+    path: skills/diagram-production/SKILL.md
+    priority: P1
+    dependencies: ["solution-design", "composition-layout"]
+    triggers: ["system-architecture-diagram", "workflow-diagram", "technical-roadmap", "data-flow", "algorithm-mechanism", "GIS-or-industrial-diagram"]
+    outputs: ["DiagramSemanticSpec", "DiagramCompositionSpec", "EditableDiagramSource", "DiagramRender", "DiagramQA"]
+    risk_level: MEDIUM
+  - id: icon-asset-curation
+    path: skills/icon-asset-curation/SKILL.md
+    priority: P0
+    dependencies: ["composition-layout"]
+    triggers: ["V0Render", "CompositionSpec", "BusinessIcons"]
+    outputs: ["SVGAssets", "IconAudit"]
+    risk_level: MEDIUM
+  - id: domain-visualization
+    path: skills/domain-visualization/SKILL.md
+    priority: P1
+    dependencies: ["solution-design", "visual-art-direction"]
+    triggers: ["GIS-or-3D-or-CAD-or-technical-graphics"]
+    outputs: ["DomainVisualSpec", "RuntimeVisualization"]
+    risk_level: MEDIUM
+  - id: visual-iteration
+    path: skills/visual-iteration/SKILL.md
+    priority: P0
+    dependencies: ["prototype-development", "browser-validation", "icon-asset-curation"]
+    triggers: ["V0Render", "VisualDirection", "BrowserEvidence"]
+    outputs: ["VisualIterations", "V1Render"]
+    risk_level: MEDIUM
+  - id: high-resolution-render
+    path: skills/high-resolution-render/SKILL.md
+    priority: P0
+    dependencies: ["visual-iteration", "browser-validation"]
+    triggers: ["ApprovedVisualIteration", "CurrentRuntime"]
+    outputs: ["CleanHiResScreenshots", "RenderManifest"]
+    risk_level: MEDIUM
+  - id: visual-qa
+    path: skills/visual-qa/SKILL.md
+    priority: P0
+    dependencies: ["high-resolution-render", "composition-layout"]
+    triggers: ["FinalVisualAssets", "FinalDisplaySize"]
+    outputs: ["VisualQualityReport", "Findings"]
+    risk_level: MEDIUM
+  - id: asset-provenance
+    path: skills/asset-provenance/SKILL.md
+    priority: P0
+    dependencies: []
+    triggers: ["ImportedOrGeneratedAssets"]
+    outputs: ["AssetManifest", "LicenseRegister"]
+    risk_level: LOW

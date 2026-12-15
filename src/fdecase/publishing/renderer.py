@@ -11,6 +11,10 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markdown_it import MarkdownIt
+from pygments import highlight as pygments_highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import TextLexer, get_lexer_by_name
+from pygments.util import ClassNotFound
 
 from fdecase.workspace import WorkspaceError, atomic_write, load_yaml, resolve_workspace
 
@@ -24,8 +28,21 @@ def _slugify(value: str) -> str:
     return re.sub(r"-{2,}", "-", slug).strip("-") or "section"
 
 
+def _highlight_code(code: str, language: str, _attrs: str) -> str:
+    if not language:
+        return ""
+    try:
+        lexer = get_lexer_by_name(language)
+    except ClassNotFound:
+        lexer = TextLexer()
+    return pygments_highlight(code, lexer, HtmlFormatter(nowrap=True))
+
+
 def _markdown_parser() -> MarkdownIt:
-    parser = MarkdownIt("default", {"html": False, "typographer": True})
+    parser = MarkdownIt(
+        "default",
+        {"html": False, "typographer": True, "highlight": _highlight_code},
+    )
 
     def add_heading_ids(state) -> None:
         tokens = state.tokens
@@ -152,6 +169,11 @@ def render_html(workspace: Path) -> Path:
         if not source.is_file():
             raise WorkspaceError(f"Publication stylesheet is missing: {source}")
         shutil.copy2(source, output_dir / stylesheet)
+    style_path = output_dir / "style.css"
+    pygments_css = HtmlFormatter(style="default").get_style_defs(".article-body")
+    with style_path.open("a", encoding="utf-8") as stream:
+        stream.write("\n\n/* Pygments syntax highlighting */\n")
+        stream.write(pygments_css)
 
     environment = Environment(
         loader=FileSystemLoader(HTML_TEMPLATE_DIR),

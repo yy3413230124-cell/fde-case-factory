@@ -121,6 +121,7 @@ body {
 .article-body blockquote p:last-child { margin-bottom: 0; }
 .article-body hr { margin: 42px 0; border: 0; border-top: 1px solid var(--line); }
 .article-figure {
+  display: block;
   width: 100%;
   margin: 34px auto 38px;
   text-align: center;
@@ -134,7 +135,7 @@ body {
   border-radius: 7px;
   cursor: zoom-in;
 }
-.article-figure figcaption {
+.article-figure-caption {
   margin-top: 10px;
   color: #7c8796;
   font-size: 12px;

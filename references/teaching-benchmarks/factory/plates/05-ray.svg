@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 677" width="720" height="677" role="img"><title>点击平面，怎样选中立体的 B-05？</title>
+<defs>
+    <pattern id="stripe" width="10" height="10" patternTransform="rotate(38)" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#d86731"/><path d="M0 0V10" stroke="#fff4da" stroke-width="3"/></pattern>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#d2dfdc"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="#47688c"/></marker>
+    <clipPath id="art"><rect width="720" height="1000"/></clipPath>
+  </defs>
+<g font-family="Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="720" height="677" fill="#f5f8fc" rx="0" stroke="none" stroke-width="1" />
+<text x="28" y="47" text-anchor="start" font-size="28" font-weight="700" fill="#152f49" >点击平面，怎样选中立体的 B-05？</text>
+<text x="29" y="80" text-anchor="start" font-size="19" font-weight="400" fill="#4c657a" >上图画出点击在整个画布中的位置，下图放大 B 线的三个工位。</text>
+<rect x="32" y="111" width="345" height="180.6" fill="#ffffff" rx="7" stroke="#cbdbe6" stroke-width="1" />
+<rect x="93.05" y="134.41" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<rect x="93.05" y="184.43" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<rect x="93.05" y="234.45" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<rect x="131.23" y="134.41" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<rect x="131.23" y="184.43" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<rect x="131.23" y="234.45" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<rect x="169.41" y="134.41" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<rect x="169.41" y="184.43" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<rect x="169.41" y="234.45" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<rect x="207.59" y="134.41" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<rect x="207.59" y="184.43" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<rect x="207.59" y="234.45" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<rect x="245.77" y="134.41" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<rect x="245.77" y="184.43" width="32" height="20" fill="#1f5dbf" rx="3" stroke="none" stroke-width="1" />
+<rect x="245.77" y="234.45" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<rect x="283.95" y="134.41" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<rect x="283.95" y="184.43" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<rect x="283.95" y="234.45" width="32" height="20" fill="#dbe6ef" rx="3" stroke="none" stroke-width="1" />
+<path d="M32,194.43 261.77,194.43 261.77,111" fill="none" stroke="#bb4b20" stroke-width="1.7" stroke-dasharray="4 4"/>
+<circle cx="261.77" cy="194.43" r="6" fill="#bb4b20" stroke="#ffffff" stroke-width="2"/>
+<text x="396" y="135" text-anchor="start" font-size="21" font-weight="700" fill="#152f49" >画布内的位置</text>
+<text x="396" y="169" text-anchor="start" font-size="20" font-weight="400" fill="#4c657a" >横向 666.7 / 1001 像素</text>
+<text x="396" y="199" text-anchor="start" font-size="20" font-weight="400" fill="#4c657a" >纵向 242.1 / 524 像素</text>
+<text x="396" y="244" text-anchor="start" font-size="21" font-weight="700" fill="#152f49" >换成相机坐标系的输入</text>
+<text x="396" y="275" text-anchor="start" font-size="20" font-weight="700" fill="#1f5dbf" >约为（0.332，0.076）</text>
+<path d="M26,322 694,322" fill="none" stroke="#cbdbe6" stroke-width="1.4" />
+<path d="M277.13,468.77 215.5,498.25 215.5,408.25 277.13,378.77Z" fill="#c1d3e2" stroke="#8399ac" stroke-width="1.4" />
+<path d="M52.87,473.23 215.5,498.25 215.5,408.25 52.87,383.23Z" fill="#d6e3ef" stroke="#8399ac" stroke-width="1.4" />
+<path d="M114.5,353.75 277.13,378.77 215.5,408.25 52.87,383.23Z" fill="#f2f7fb" stroke="#8399ac" stroke-width="1.4" />
+<text x="134.18" y="521.74" text-anchor="middle" font-size="23" font-weight="700" fill="#8399ac" >B-04</text>
+<path d="M472.13,498.77 410.5,528.25 410.5,438.25 472.13,408.77Z" fill="#99c2ed" stroke="#1f5dbf" stroke-width="1.4" />
+<path d="M247.87,503.23 410.5,528.25 410.5,438.25 247.87,413.23Z" fill="#c0daf8" stroke="#1f5dbf" stroke-width="1.4" />
+<path d="M309.5,383.75 472.13,408.77 410.5,438.25 247.87,413.23Z" fill="#deebff" stroke="#1f5dbf" stroke-width="1.4" />
+<text x="329.18" y="551.74" text-anchor="middle" font-size="23" font-weight="700" fill="#1f5dbf" >B-05</text>
+<path d="M667.14,528.77 605.5,558.25 605.5,468.25 667.14,438.77Z" fill="#c1d3e2" stroke="#8399ac" stroke-width="1.4" />
+<path d="M442.87,533.23 605.5,558.25 605.5,468.25 442.87,443.23Z" fill="#d6e3ef" stroke="#8399ac" stroke-width="1.4" />
+<path d="M504.5,413.75 667.14,438.77 605.5,468.25 442.87,443.23Z" fill="#f2f7fb" stroke="#8399ac" stroke-width="1.4" />
+<text x="524.18" y="581.74" text-anchor="middle" font-size="23" font-weight="700" fill="#8399ac" >B-06</text>
+<circle cx="360" cy="350" r="7" fill="#bb4b20" stroke="none" stroke-width="1"/>
+<text x="379" y="357" text-anchor="start" font-size="19" font-weight="700" fill="#bb4b20" >从点击处沿视线发出射线</text>
+<path d="M360,351 360,411" fill="none" stroke="#bb4b20" stroke-width="3" />
+<circle cx="360" cy="411" r="6" fill="#bb4b20" stroke="#ffffff" stroke-width="1.7"/>
+<path d="M360,418 360,495" fill="none" stroke="#bb4b20" stroke-width="1.8" stroke-dasharray="4 5"/>
+<text x="28" y="619" text-anchor="start" font-size="22" font-weight="700" fill="#152f49" >每个盒子标出一个可点击的范围。</text>
+<text x="28" y="650" text-anchor="start" font-size="19" font-weight="400" fill="#4c657a" >若同一条射线穿过多个盒子，选距相机最近的交点。</text>
+</g></svg>

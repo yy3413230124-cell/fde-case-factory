@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" width="720" height="540" role="img"><title>两种判法，同一块 P-09</title>
+<defs>
+    <pattern id="stripe" width="10" height="10" patternTransform="rotate(38)" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#d86731"/><path d="M0 0V10" stroke="#fff4da" stroke-width="3"/></pattern>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#d2dfdc"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="#476969"/></marker>
+    <clipPath id="art"><rect width="720" height="1000"/></clipPath>
+  </defs>
+<g font-family="Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="720" height="540" fill="#f6f9f8" rx="0" stroke="none" stroke-width="1" />
+<text x="28" y="47" text-anchor="start" font-size="28" font-weight="700" fill="#17353d" >两种判法，同一块 P-09</text>
+<text x="29" y="80" text-anchor="start" font-size="19" font-weight="400" fill="#536c70" >定位点用于标记。边界围出的整个面，才是这次要检查的对象。</text>
+<rect x="26" y="105" width="326" height="315" fill="#ffffff" rx="9" stroke="#cddedc" stroke-width="1.3" />
+<clipPath id="ol0"><rect x="27" y="148" width="324" height="270" rx="10"/></clipPath><g clip-path="url(#ol0)">
+<path d="M119.84,401.97 292.43,567.34 395.26,486.16 331.52,393.55 243.12,275.69 119.84,401.97Z" fill="#f9dac7" stroke="#e27943" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M78.05,188.61 78.41,192.94 81.12,196.13 88.75,200.94 95.49,205.99 102.65,213.57 109.32,222.41 114.37,231.31 119.24,241.65 121.95,252 128.93,280.44 134.46,303.71 140.23,326.8 146.85,346.65 154.24,365.29 156.47,369.62 160.74,372.39 166.15,374.01 182.93,371.79 207.34,368.06 228.81,363.55 252.62,357.35 266.63,353.14 278.42,348.27 280.29,345.39 280.77,342.68 279.44,338.17 276.56,331.8 260.14,309.24 241.86,285.79 221.11,261.62 192.55,231.25 126.88,164.74 123.27,163.36 119.42,163.3 79.43,185.25 78.05,188.61Z" fill="#f2f7f6aa" stroke="#90a6a5" stroke-width="1.85" stroke-dasharray="5 4"/>
+<circle cx="177.88" cy="271" r="7" fill="#17353d" stroke="#ffffff" stroke-width="2.5"/>
+<text x="177.88" y="254" text-anchor="middle" font-size="18" font-weight="600" fill="#17353d" >定位点</text>
+</g>
+<text x="189" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#17353d" >只查一个点</text>
+<text x="189" y="459" text-anchor="middle" font-size="22" font-weight="700" fill="#536c70" >点在外面，会漏掉</text>
+<rect x="368" y="105" width="326" height="315" fill="#ffffff" rx="9" stroke="#cddedc" stroke-width="1.3" />
+<clipPath id="ol1"><rect x="369" y="148" width="324" height="270" rx="10"/></clipPath><g clip-path="url(#ol1)">
+<path d="M461.84,401.97 634.43,567.34 737.26,486.16 673.52,393.55 585.12,275.69 461.84,401.97Z" fill="#f9dac7" stroke="#e27943" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M420.05,188.61 420.41,192.94 423.12,196.13 430.75,200.94 437.49,205.99 444.65,213.57 451.32,222.41 456.37,231.31 461.24,241.65 463.95,252 470.93,280.44 476.46,303.71 482.23,326.8 488.85,346.65 496.24,365.29 498.47,369.62 502.74,372.39 508.15,374.01 524.93,371.79 549.34,368.06 570.81,363.55 594.62,357.35 608.63,353.14 620.42,348.27 622.29,345.39 622.77,342.68 621.44,338.17 618.56,331.8 602.14,309.24 583.86,285.79 563.11,261.62 534.55,231.25 468.88,164.74 465.27,163.36 461.42,163.3 421.43,185.25 420.05,188.61Z" fill="#ade2d4ac" stroke="#075047" stroke-width="2.5" />
+<path d="M496.73,366.24 498.47,369.62 502.74,372.39 508.15,374.01 524.93,371.79 549.34,368.06 570.81,363.55 594.62,357.35 608.63,353.14 620.42,348.27 622.29,345.39 622.77,342.68 621.44,338.17 618.56,331.8 602.14,309.24 583.86,285.79 579.84,281.1 496.73,366.24Z" fill="url(#stripe)" stroke="#b54e22" stroke-width="2.2" />
+<circle cx="519.88" cy="271" r="7" fill="#17353d" stroke="#ffffff" stroke-width="2.5"/>
+</g>
+<text x="531" y="138" text-anchor="middle" font-size="22" font-weight="700" fill="#17353d" >查整个范围</text>
+<text x="531" y="459" text-anchor="middle" font-size="22" font-weight="700" fill="#b54e22" >相交约 1.59 公顷</text>
+<rect x="28" y="480" width="16" height="14" fill="#f9dac7" rx="2" stroke="#e27943" stroke-width="1" />
+<text x="54" y="493" text-anchor="start" font-size="17" font-weight="400" fill="#536c70" >模拟生态范围</text>
+<rect x="209" y="480" width="16" height="14" fill="url(#stripe)" rx="2" stroke="none" stroke-width="1" />
+<text x="234" y="493" text-anchor="start" font-size="17" font-weight="400" fill="#536c70" >重叠部分</text>
+<text x="406" y="493" text-anchor="start" font-size="16" font-weight="400" fill="#536c70" >同尺度局部示意 · 北向上</text>
+<text x="28" y="523" text-anchor="start" font-size="14" font-weight="400" fill="#536c70" >© OpenStreetMap contributors · ODbL 1.0</text>
+</g></svg>

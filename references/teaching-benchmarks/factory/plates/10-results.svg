@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 664" width="720" height="664" role="img"><title>45 种看似可行的操作，实际放行 21 种</title>
+<defs>
+    <pattern id="stripe" width="10" height="10" patternTransform="rotate(38)" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#d86731"/><path d="M0 0V10" stroke="#fff4da" stroke-width="3"/></pattern>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#d2dfdc"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="#47688c"/></marker>
+    <clipPath id="art"><rect width="720" height="1000"/></clipPath>
+  </defs>
+<g font-family="Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="720" height="664" fill="#f5f8fc" rx="0" stroke="none" stroke-width="1" />
+<text x="28" y="47" text-anchor="start" font-size="28" font-weight="700" fill="#152f49" >45 种看似可行的操作，实际放行 21 种</text>
+<text x="29" y="80" text-anchor="start" font-size="19" font-weight="400" fill="#4c657a" >下表只取工单阶段允许的组合，数字为允许操作的设备台数。</text>
+<rect x="23" y="107" width="674" height="257" fill="#ffffff" rx="12" stroke="#cbdbe6" stroke-width="1" />
+<text x="227" y="148" text-anchor="middle" font-size="20" font-weight="700" fill="#4c657a" >新报修</text>
+<text x="310" y="148" text-anchor="middle" font-size="20" font-weight="700" fill="#4c657a" >接单</text>
+<text x="393" y="148" text-anchor="middle" font-size="20" font-weight="700" fill="#4c657a" >复测</text>
+<text x="476" y="148" text-anchor="middle" font-size="20" font-weight="700" fill="#4c657a" >退回</text>
+<text x="559" y="148" text-anchor="middle" font-size="20" font-weight="700" fill="#4c657a" >验收</text>
+<text x="646" y="148" text-anchor="middle" font-size="20" font-weight="700" fill="#4c657a" >合计</text>
+<text x="42" y="199" text-anchor="start" font-size="20" font-weight="700" fill="#152f49" >生产主管</text>
+<rect x="190" y="166" width="74" height="52" fill="#e1edff" rx="6" stroke="none" stroke-width="1" />
+<text x="227" y="200" text-anchor="middle" font-size="23" font-weight="700" fill="#1f5dbf" >3</text>
+<rect x="273" y="166" width="74" height="52" fill="#f5f8fc" rx="6" stroke="none" stroke-width="1" />
+<text x="310" y="200" text-anchor="middle" font-size="23" font-weight="700" fill="#4c657a" >0</text>
+<rect x="356" y="166" width="74" height="52" fill="#f5f8fc" rx="6" stroke="none" stroke-width="1" />
+<text x="393" y="200" text-anchor="middle" font-size="23" font-weight="700" fill="#4c657a" >0</text>
+<rect x="439" y="166" width="74" height="52" fill="#e1edff" rx="6" stroke="none" stroke-width="1" />
+<text x="476" y="200" text-anchor="middle" font-size="23" font-weight="700" fill="#1f5dbf" >3</text>
+<rect x="522" y="166" width="74" height="52" fill="#e1edff" rx="6" stroke="none" stroke-width="1" />
+<text x="559" y="200" text-anchor="middle" font-size="23" font-weight="700" fill="#1f5dbf" >3</text>
+<rect x="609" y="166" width="74" height="52" fill="#143f74" rx="6" stroke="none" stroke-width="1" />
+<text x="646" y="200" text-anchor="middle" font-size="23" font-weight="700" fill="#ffffff" >9</text>
+<text x="42" y="261" text-anchor="start" font-size="20" font-weight="700" fill="#152f49" >维修工程师</text>
+<rect x="190" y="228" width="74" height="52" fill="#e1edff" rx="6" stroke="none" stroke-width="1" />
+<text x="227" y="262" text-anchor="middle" font-size="23" font-weight="700" fill="#1f5dbf" >3</text>
+<rect x="273" y="228" width="74" height="52" fill="#e1edff" rx="6" stroke="none" stroke-width="1" />
+<text x="310" y="262" text-anchor="middle" font-size="23" font-weight="700" fill="#1f5dbf" >3</text>
+<rect x="356" y="228" width="74" height="52" fill="#e1edff" rx="6" stroke="none" stroke-width="1" />
+<text x="393" y="262" text-anchor="middle" font-size="23" font-weight="700" fill="#1f5dbf" >3</text>
+<rect x="439" y="228" width="74" height="52" fill="#f5f8fc" rx="6" stroke="none" stroke-width="1" />
+<text x="476" y="262" text-anchor="middle" font-size="23" font-weight="700" fill="#4c657a" >0</text>
+<rect x="522" y="228" width="74" height="52" fill="#f5f8fc" rx="6" stroke="none" stroke-width="1" />
+<text x="559" y="262" text-anchor="middle" font-size="23" font-weight="700" fill="#4c657a" >0</text>
+<rect x="609" y="228" width="74" height="52" fill="#143f74" rx="6" stroke="none" stroke-width="1" />
+<text x="646" y="262" text-anchor="middle" font-size="23" font-weight="700" fill="#ffffff" >9</text>
+<text x="42" y="323" text-anchor="start" font-size="20" font-weight="700" fill="#152f49" >A 线班组长</text>
+<rect x="190" y="290" width="74" height="52" fill="#ddf3ef" rx="6" stroke="none" stroke-width="1" />
+<text x="227" y="324" text-anchor="middle" font-size="23" font-weight="700" fill="#177b73" >1</text>
+<rect x="273" y="290" width="74" height="52" fill="#f5f8fc" rx="6" stroke="none" stroke-width="1" />
+<text x="310" y="324" text-anchor="middle" font-size="23" font-weight="700" fill="#4c657a" >0</text>
+<rect x="356" y="290" width="74" height="52" fill="#f5f8fc" rx="6" stroke="none" stroke-width="1" />
+<text x="393" y="324" text-anchor="middle" font-size="23" font-weight="700" fill="#4c657a" >0</text>
+<rect x="439" y="290" width="74" height="52" fill="#ddf3ef" rx="6" stroke="none" stroke-width="1" />
+<text x="476" y="324" text-anchor="middle" font-size="23" font-weight="700" fill="#177b73" >1</text>
+<rect x="522" y="290" width="74" height="52" fill="#ddf3ef" rx="6" stroke="none" stroke-width="1" />
+<text x="559" y="324" text-anchor="middle" font-size="23" font-weight="700" fill="#177b73" >1</text>
+<rect x="609" y="290" width="74" height="52" fill="#143f74" rx="6" stroke="none" stroke-width="1" />
+<text x="646" y="324" text-anchor="middle" font-size="23" font-weight="700" fill="#ffffff" >3</text>
+<text x="28" y="405" text-anchor="start" font-size="20" font-weight="700" fill="#152f49" >只看工单阶段</text>
+<text x="691" y="405" text-anchor="end" font-size="21" font-weight="700" fill="#152f49" >45 种</text>
+<rect x="29" y="423" width="660" height="46" fill="#e3eaf3" rx="5" stroke="none" stroke-width="1" />
+<rect x="29" y="423" width="219" height="46" fill="#143f74" rx="4" stroke="none" stroke-width="1" />
+<text x="139" y="454" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff" >15</text>
+<rect x="249" y="423" width="219" height="46" fill="#1f5dbf" rx="4" stroke="none" stroke-width="1" />
+<text x="359" y="454" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff" >15</text>
+<rect x="469" y="423" width="219" height="46" fill="#177b73" rx="4" stroke="none" stroke-width="1" />
+<text x="579" y="454" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff" >15</text>
+<rect x="29" y="525" width="660" height="46" fill="#e3eaf3" rx="5" stroke="none" stroke-width="1" />
+<rect x="29" y="525" width="131" height="46" fill="#143f74" rx="4" stroke="none" stroke-width="1" />
+<text x="95" y="556" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff" >9</text>
+<rect x="161" y="525" width="131" height="46" fill="#1f5dbf" rx="4" stroke="none" stroke-width="1" />
+<text x="227" y="556" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff" >9</text>
+<rect x="293" y="525" width="43" height="46" fill="#177b73" rx="4" stroke="none" stroke-width="1" />
+<text x="315" y="556" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff" >3</text>
+<text x="513" y="555" text-anchor="middle" font-size="20" font-weight="700" fill="#4c657a" >排除 24 种</text>
+<text x="28" y="509" text-anchor="start" font-size="20" font-weight="700" fill="#152f49" >再看岗位与产线</text>
+<text x="691" y="509" text-anchor="end" font-size="21" font-weight="700" fill="#152f49" >21 种</text>
+<rect x="49" y="608" width="19" height="19" fill="#143f74" rx="4" stroke="none" stroke-width="1" />
+<text x="80" y="625" text-anchor="start" font-size="19" font-weight="400" fill="#4c657a" >生产主管</text>
+<rect x="246" y="608" width="19" height="19" fill="#1f5dbf" rx="4" stroke="none" stroke-width="1" />
+<text x="277" y="625" text-anchor="start" font-size="19" font-weight="400" fill="#4c657a" >维修工程师</text>
+<rect x="464" y="608" width="19" height="19" fill="#177b73" rx="4" stroke="none" stroke-width="1" />
+<text x="495" y="625" text-anchor="start" font-size="19" font-weight="400" fill="#4c657a" >A 线班组长</text>
+</g></svg>

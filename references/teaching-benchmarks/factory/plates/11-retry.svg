@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 716" width="720" height="716" role="img"><title>没收到回执，我又点了一次</title>
+<defs>
+    <pattern id="stripe" width="10" height="10" patternTransform="rotate(38)" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#d86731"/><path d="M0 0V10" stroke="#fff4da" stroke-width="3"/></pattern>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#d2dfdc"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="#47688c"/></marker>
+    <clipPath id="art"><rect width="720" height="1000"/></clipPath>
+  </defs>
+<g font-family="Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="720" height="716" fill="#f5f8fc" rx="0" stroke="none" stroke-width="1" />
+<text x="28" y="47" text-anchor="start" font-size="28" font-weight="700" fill="#152f49" >没收到回执，我又点了一次</text>
+<text x="29" y="80" text-anchor="start" font-size="19" font-weight="400" fill="#4c657a" >同一份 A-02 报修，第二次发送时沿用第一次的请求编号。</text>
+<rect x="23" y="108" width="178" height="58" fill="#e1edff" rx="10" stroke="none" stroke-width="1.3" />
+<text x="112" y="144.48" text-anchor="middle" font-size="22" font-weight="700" fill="#143f74" >浏览器</text>
+<path d="M112,166 112,607" fill="none" stroke="#a6b7ce" stroke-width="2" stroke-dasharray="5 6"/>
+<rect x="271" y="108" width="178" height="58" fill="#e1edff" rx="10" stroke="none" stroke-width="1.3" />
+<text x="360" y="144.48" text-anchor="middle" font-size="22" font-weight="700" fill="#143f74" >本地服务</text>
+<path d="M360,166 360,607" fill="none" stroke="#a6b7ce" stroke-width="2" stroke-dasharray="5 6"/>
+<rect x="519" y="108" width="178" height="58" fill="#e1edff" rx="10" stroke="none" stroke-width="1.3" />
+<text x="608" y="144.48" text-anchor="middle" font-size="22" font-weight="700" fill="#143f74" >数据库</text>
+<path d="M608,166 608,607" fill="none" stroke="#a6b7ce" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="236" y="206" text-anchor="middle" font-size="19" font-weight="600" fill="#152f49" >提交报修</text>
+<path d="M112,219 360,219" fill="none" stroke="#47688c" stroke-width="2.4"  marker-end="url(#arrow)"/>
+<text x="484" y="274" text-anchor="middle" font-size="19" font-weight="600" fill="#152f49" >保存工单和回执</text>
+<path d="M360,287 608,287" fill="none" stroke="#47688c" stroke-width="2.4"  marker-end="url(#arrow)"/>
+<text x="484" y="331" text-anchor="middle" font-size="19" font-weight="600" fill="#152f49" >已存 WX-0005</text>
+<path d="M608,344 360,344" fill="none" stroke="#47688c" stroke-width="2.4"  marker-end="url(#arrow)"/>
+<text x="233" y="319" text-anchor="middle" font-size="20" font-weight="700" fill="#bb4b20" >回执丢失</text>
+<path d="M360,344 236,344" fill="none" stroke="#bb4b20" stroke-width="2.5" stroke-dasharray="6 5"/>
+<path d="M227,335 245,353" fill="none" stroke="#bb4b20" stroke-width="3.5" />
+<path d="M227,353 245,335" fill="none" stroke="#bb4b20" stroke-width="3.5" />
+<rect x="30" y="372" width="660" height="35" fill="#ffeadc" rx="5" stroke="none" stroke-width="1" />
+<text x="360" y="397" text-anchor="middle" font-size="19" font-weight="700" fill="#bb4b20" >此时浏览器无法确认结果，数据库已有一张新单。</text>
+<text x="236" y="446" text-anchor="middle" font-size="19" font-weight="600" fill="#152f49" >原内容再发一次</text>
+<path d="M112,459 360,459" fill="none" stroke="#47688c" stroke-width="2.4"  marker-end="url(#arrow)"/>
+<text x="484" y="499" text-anchor="middle" font-size="19" font-weight="600" fill="#152f49" >查同一编号的回执</text>
+<path d="M360,512 608,512" fill="none" stroke="#47688c" stroke-width="2.4"  marker-end="url(#arrow)"/>
+<text x="484" y="558" text-anchor="middle" font-size="19" font-weight="600" fill="#152f49" >找到 WX-0005</text>
+<path d="M608,571 360,571" fill="none" stroke="#47688c" stroke-width="2.4"  marker-end="url(#arrow)"/>
+<text x="236" y="558" text-anchor="middle" font-size="19" font-weight="600" fill="#152f49" >返回同一张工单</text>
+<path d="M360,571 112,571" fill="none" stroke="#47688c" stroke-width="2.4"  marker-end="url(#arrow)"/>
+<rect x="26" y="610" width="668" height="79" fill="#ddf3ef" rx="10" stroke="none" stroke-width="1.3" />
+<text x="360" y="645.5" text-anchor="middle" font-size="22" font-weight="700" fill="#177b73" >发送 2 次　 ·　 新增工单 1 张</text>
+<text x="360" y="672.5" text-anchor="middle" font-size="18" font-weight="400" fill="#4c657a" >这次重试没有再次创建工单。</text>
+</g></svg>

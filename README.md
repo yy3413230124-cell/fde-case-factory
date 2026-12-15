@@ -2,7 +2,7 @@
 
 FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统。本仓库是系统的唯一正式开发入口和规则维护入口。
 
-> 当前状态：M0 历史资产审计与 V1.0 产品设计基线已完成并合入 main。正式基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。M1 Workspace / CLI 正在实现；旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
+> 当前状态：M0 历史资产审计与 V1.0 产品设计基线已完成并合入 main。正式基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。M1 Workspace / CLI 首批实现已合并；Windows 与 Ubuntu CI 均已通过，正在完成恢复与状态校验边界；旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
 
 ## 已确认的项目边界
 

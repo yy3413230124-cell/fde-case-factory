@@ -84,7 +84,7 @@ M2 的 `validate`、`context` 和 `task` 已通过跨平台验收。
 安装开发依赖并准备 Chromium：
 
 ```bash
-python -m pip install -e ".[dev,qa]"
+python -m pip install -e ".[dev]"
 python -m playwright install chromium  # Linux 可使用 --with-deps
 ```
 
@@ -105,9 +105,11 @@ HTML 和 PDF 均由 `article.md` 生成；本地图片会复制到出版目录�
 安装质量检查依赖并准备 Chromium：
 
 ```bash
-python -m pip install -e ".[dev,qa]"
+python -m pip install -e ".[qa]"
 python -m playwright install chromium
 ```
+
+开发和测试环境如需同时安装 pytest / Ruff，请使用 `python -m pip install -e ".[dev,qa]"`。
 
 执行出版质量检查：
 

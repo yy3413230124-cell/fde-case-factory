@@ -111,9 +111,11 @@ def save_state(root: Path, state: dict) -> None:
 
 def create_workspace(root: Path, case_id: str, title: str, case_type: str) -> Path:
     root = root.expanduser().resolve()
-    if root.exists() and any(root.iterdir()):
-        raise WorkspaceError(f"Target directory is not empty: {root}")
-    root.mkdir(parents=True, exist_ok=True)
+    root.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        root.mkdir()
+    except FileExistsError as error:
+        raise WorkspaceError(f"Target directory already exists: {root}") from error
     (root / "source").mkdir(exist_ok=True)
     (root / "assets" / "cover").mkdir(parents=True, exist_ok=True)
     (root / "assets" / "product").mkdir(parents=True, exist_ok=True)

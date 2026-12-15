@@ -28,7 +28,8 @@
       "source_commit": "107f47ece694fbdfbf925c4898046b2bbb89bd43",
       "destination_repository": "yy3413230124-cell/fde-case-factory",
       "destination_branch": "audit/first-asset-migration-2026-12-15",
-      "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution."
+      "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution.",
+      "migration_batch": "2026-12-15-001"
     },
     {
       "asset_id": "hist-adr-010-iterative-visual-creation",
@@ -49,7 +50,8 @@
       "source_commit": "107f47ece694fbdfbf925c4898046b2bbb89bd43",
       "destination_repository": "yy3413230124-cell/fde-case-factory",
       "destination_branch": "audit/first-asset-migration-2026-12-15",
-      "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution."
+      "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution.",
+      "migration_batch": "2026-12-15-001"
     },
     {
       "asset_id": "hist-adr-011-responsive-layout",
@@ -70,7 +72,8 @@
       "source_commit": "107f47ece694fbdfbf925c4898046b2bbb89bd43",
       "destination_repository": "yy3413230124-cell/fde-case-factory",
       "destination_branch": "audit/first-asset-migration-2026-12-15",
-      "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution."
+      "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution.",
+      "migration_batch": "2026-12-15-001"
     },
     {
       "asset_id": "hist-adr-013-article-primary-deliverable",
@@ -91,7 +94,8 @@
       "source_commit": "107f47ece694fbdfbf925c4898046b2bbb89bd43",
       "destination_repository": "yy3413230124-cell/fde-case-factory",
       "destination_branch": "audit/first-asset-migration-2026-12-15",
-      "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution."
+      "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution.",
+      "migration_batch": "2026-12-15-001"
     },
     {
       "asset_id": "neg-visual-acceptance-bypass-rca",
@@ -112,7 +116,8 @@
       "source_commit": "107f47ece694fbdfbf925c4898046b2bbb89bd43",
       "destination_repository": "yy3413230124-cell/fde-case-factory",
       "destination_branch": "audit/first-asset-migration-2026-12-15",
-      "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution."
+      "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution.",
+      "migration_batch": "2026-12-15-001"
     },
     {
       "asset_id": "neg-vehicle-review-v0-visual-fail",
@@ -133,7 +138,8 @@
       "source_commit": "107f47ece694fbdfbf925c4898046b2bbb89bd43",
       "destination_repository": "yy3413230124-cell/fde-case-factory",
       "destination_branch": "audit/first-asset-migration-2026-12-15",
-      "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution."
+      "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution.",
+      "migration_batch": "2026-12-15-001"
     },
     {
       "asset_id": "cb-loading-source-readme",
@@ -153,7 +159,10 @@
       "quality_status": "candidate_reference_not_independently_signed; synthetic teaching data; article has non-portable visualize references; no production outcome evidence",
       "migration_status": "verified",
       "migration_commit": "5251c37f587396c7de4c960fad30c7ddb3145651",
-      "source_license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
+      "destination_repository": "yy3413230124-cell/fde-case-factory",
+      "destination_branch": "audit/first-asset-migration-2026-12-15",
+      "migration_batch": "2026-12-15-002",
+      "license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
     },
     {
       "asset_id": "cb-loading-article-rendered",
@@ -173,7 +182,10 @@
       "quality_status": "candidate_reference_not_independently_signed; synthetic teaching data; article has non-portable visualize references; no production outcome evidence",
       "migration_status": "verified",
       "migration_commit": "aeded8cc21ddcffbd87d0755c1b0f8c7920728a0",
-      "source_license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
+      "destination_repository": "yy3413230124-cell/fde-case-factory",
+      "destination_branch": "audit/first-asset-migration-2026-12-15",
+      "migration_batch": "2026-12-15-002",
+      "license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
     },
     {
       "asset_id": "cb-loading-article-source",
@@ -193,7 +205,10 @@
       "quality_status": "candidate_reference_not_independently_signed; synthetic teaching data; article has non-portable visualize references; no production outcome evidence",
       "migration_status": "verified",
       "migration_commit": "f46678031c8a44b23ec7922cd16905325b307950",
-      "source_license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
+      "destination_repository": "yy3413230124-cell/fde-case-factory",
+      "destination_branch": "audit/first-asset-migration-2026-12-15",
+      "migration_batch": "2026-12-15-002",
+      "license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
     },
     {
       "asset_id": "cb-loading-reproduction",
@@ -213,7 +228,10 @@
       "quality_status": "candidate_reference_not_independently_signed; synthetic teaching data; article has non-portable visualize references; no production outcome evidence",
       "migration_status": "verified",
       "migration_commit": "6d7e1d900a135ac458aab59b1fb23a0fae9504ee",
-      "source_license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
+      "destination_repository": "yy3413230124-cell/fde-case-factory",
+      "destination_branch": "audit/first-asset-migration-2026-12-15",
+      "migration_batch": "2026-12-15-002",
+      "license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
     },
     {
       "asset_id": "cb-loading-source-pages",
@@ -233,7 +251,10 @@
       "quality_status": "candidate_reference_not_independently_signed; synthetic teaching data; article has non-portable visualize references; no production outcome evidence",
       "migration_status": "verified",
       "migration_commit": "1dff856bcdd24b2fe501bad88894cfb420a9611b",
-      "source_license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
+      "destination_repository": "yy3413230124-cell/fde-case-factory",
+      "destination_branch": "audit/first-asset-migration-2026-12-15",
+      "migration_batch": "2026-12-15-002",
+      "license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
     },
     {
       "asset_id": "cb-loading-main-workbench",
@@ -253,7 +274,10 @@
       "quality_status": "candidate_reference_not_independently_signed; synthetic teaching data; article has non-portable visualize references; no production outcome evidence",
       "migration_status": "verified",
       "migration_commit": "8c14a07358f3879ac659d5305d0c8a4846470cec",
-      "source_license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
+      "destination_repository": "yy3413230124-cell/fde-case-factory",
+      "destination_branch": "audit/first-asset-migration-2026-12-15",
+      "migration_batch": "2026-12-15-002",
+      "license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
     },
     {
       "asset_id": "cb-loading-fleet-summary",
@@ -273,7 +297,10 @@
       "quality_status": "candidate_reference_not_independently_signed; synthetic teaching data; article has non-portable visualize references; no production outcome evidence",
       "migration_status": "verified",
       "migration_commit": "bc1a1272993d1917b6f7b5c73c7626883f5a7b39",
-      "source_license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
+      "destination_repository": "yy3413230124-cell/fde-case-factory",
+      "destination_branch": "audit/first-asset-migration-2026-12-15",
+      "migration_batch": "2026-12-15-002",
+      "license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
     },
     {
       "asset_id": "cb-loading-orientation",
@@ -293,7 +320,10 @@
       "quality_status": "candidate_reference_not_independently_signed; synthetic teaching data; article has non-portable visualize references; no production outcome evidence",
       "migration_status": "verified",
       "migration_commit": "a9af9a293367d8005666c66334e55b968aecd573",
-      "source_license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
+      "destination_repository": "yy3413230124-cell/fde-case-factory",
+      "destination_branch": "audit/first-asset-migration-2026-12-15",
+      "migration_batch": "2026-12-15-002",
+      "license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
     },
     {
       "asset_id": "cb-loading-sequence",
@@ -313,7 +343,10 @@
       "quality_status": "candidate_reference_not_independently_signed; synthetic teaching data; article has non-portable visualize references; no production outcome evidence",
       "migration_status": "verified",
       "migration_commit": "f5c076ce3ba9d2d62275ca92cd1602bd5262b5da",
-      "source_license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
+      "destination_repository": "yy3413230124-cell/fde-case-factory",
+      "destination_branch": "audit/first-asset-migration-2026-12-15",
+      "migration_batch": "2026-12-15-002",
+      "license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
     },
     {
       "asset_id": "cb-loading-repricing",
@@ -333,7 +366,10 @@
       "quality_status": "candidate_reference_not_independently_signed; synthetic teaching data; article has non-portable visualize references; no production outcome evidence",
       "migration_status": "verified",
       "migration_commit": "e99b8aaf71b72ecc7f9ea77a647125561bd11901",
-      "source_license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
+      "destination_repository": "yy3413230124-cell/fde-case-factory",
+      "destination_branch": "audit/first-asset-migration-2026-12-15",
+      "migration_batch": "2026-12-15-002",
+      "license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
     },
     {
       "asset_id": "cb-loading-source",
@@ -353,7 +389,26 @@
       "quality_status": "candidate_reference_not_independently_signed; synthetic teaching data; article has non-portable visualize references; no production outcome evidence",
       "migration_status": "verified",
       "migration_commit": "667f10b901968f039386063756501df03377d371",
-      "source_license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
+      "destination_repository": "yy3413230124-cell/fde-case-factory",
+      "destination_branch": "audit/first-asset-migration-2026-12-15",
+      "migration_batch": "2026-12-15-002",
+      "license_status": "No explicit redistribution license identified in the source export; internal migration authorized by repository owner; not cleared for external redistribution."
+    }
+  ],
+  "batches": [
+    {
+      "batch_id": "2026-12-15-001",
+      "source_repository": "yy3413230124-cell/fde-case-harness",
+      "source_commit": "107f47ece694fbdfbf925c4898046b2bbb89bd43",
+      "asset_count": 6,
+      "status": "verified"
+    },
+    {
+      "batch_id": "2026-12-15-002",
+      "source_repository": "yy3413230124-cell/fde-case-portfolio",
+      "source_commit": "c6b34d98e9794c17460aeb7cc82db11dbcee8666",
+      "asset_count": 11,
+      "status": "verified"
     }
   ]
 }

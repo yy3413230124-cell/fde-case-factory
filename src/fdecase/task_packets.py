@@ -7,6 +7,7 @@ from pathlib import Path
 from fdecase.context import build_context
 from fdecase.models import VisualPlanFile, load_yaml_model
 from fdecase.skill_router import SkillRouter
+from fdecase.validation import validate_workspace
 from fdecase.workspace import WorkspaceError
 
 TASKS = {
@@ -52,6 +53,12 @@ def build_task_packet(
 ) -> str:
     if stage not in TASKS:
         raise WorkspaceError(f"Unsupported task stage: {stage}")
+    effective_registry = registry_path or (
+        Path(__file__).resolve().parents[2] / "configs" / "skill-registry.yaml"
+    )
+    errors = validate_workspace(workspace, effective_registry)
+    if errors:
+        raise WorkspaceError("Task packet contract validation failed: " + "; ".join(errors))
     context = build_context(workspace, stage, selected_sources)
     task = TASKS[stage]
     sections = [

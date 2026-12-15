@@ -292,3 +292,32 @@ def test_visual_task_packet_reports_prerequisite_aware_skill_status(tmp_path: Pa
     assert "fde-visual-director: ready" in packet
     assert "figma-generate-diagram: unverified" in packet
     assert "Installation status: unknown" in packet
+
+
+def test_validate_reports_non_mapping_yaml_without_traceback(tmp_path: Path) -> None:
+    root = create_workspace(tmp_path / "case", "sample-case", "Sample", "technical")
+    (root / "evidence.yaml").write_text("- not a mapping\\n", encoding="utf-8")
+    errors = validate_workspace(root, REGISTRY)
+    assert errors
+    assert "evidence.yaml must contain a YAML mapping" in errors[0]
+
+
+def test_validate_rejects_malformed_source_index_records(tmp_path: Path) -> None:
+    root = create_workspace(tmp_path / "case", "sample-case", "Sample", "technical")
+    (root / "source-index.json").write_text(
+        json.dumps({"schema_version": 1, "case_id": "sample-case", "roots": [], "files": [None]}),
+        encoding="utf-8",
+    )
+    errors = validate_workspace(root, REGISTRY)
+    assert any("non-object file record" in error for error in errors)
+
+
+def test_task_packet_refuses_invalid_workspace_contracts(tmp_path: Path) -> None:
+    root = create_workspace(tmp_path / "case", "sample-case", "Sample", "technical")
+    (root / "case.yaml").write_text("schema_version: 1\\ncase: {}\\n", encoding="utf-8")
+    try:
+        build_task_packet(root, "editorial", registry_path=REGISTRY)
+    except WorkspaceError as error:
+        assert "contract validation failed" in str(error)
+    else:
+        raise AssertionError("Task packet was generated from an invalid workspace")

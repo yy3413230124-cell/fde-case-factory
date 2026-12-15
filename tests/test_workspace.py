@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -7,7 +8,6 @@ import pytest
 from typer.testing import CliRunner
 
 from fdecase.cli import app
-from fdecase.intake import audit_sources
 from fdecase.workspace import STAGES, WorkspaceError, create_workspace, load_state, workspace_lock
 
 runner = CliRunner()

@@ -22,7 +22,7 @@
 | PDF 出版 | PASS：Playwright Chromium 实际渲染 |
 | PDF 分页 | PASS：独立 A4 print CSS、封面、页码、避免不合理拆分 |
 | CLI | PASS：render html、render pdf |
-| 安装包模板 | PASS：HTML / CSS 模板包含在 Python wheel 中 |
+| 安装包资源 | PASS：HTML / CSS、Editorial Plan、Skill Registry、JSON Schema 和项目内置 Skills 包含在 Python wheel 中，并提供安装包资源路径回退 |
 
 ## 自动化验证
 

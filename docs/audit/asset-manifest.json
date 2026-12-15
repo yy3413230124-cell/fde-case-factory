@@ -3631,9 +3631,9 @@
       "source_branch": "acceptance/v5.1-r2",
       "source_commit": "a29726a8a17dd3bf337d2a5c7cd4afd6224e501c",
       "destination_directory": "references/ui-benchmarks/vehicle-review-v5.1-r2/",
-      "asset_count": 11,
+      "asset_count": 41,
       "status": "verified",
-      "note": "Curated V5.1 R2 G9/G10 reports, version identity and 3 representative Chromium screenshots; only 3 of 17 G9 screenshots mirrored."
+      "note": "41 assets: V5.1 R2 G9 and V5.2 candidate stored separately; 5 V5.1 and 4 V5.2 full browser screenshots, 2 detail crops and 3 SVGs; large V5.2 desktop/article render images remain in source repo."
     },
     {
       "batch_id": "2026-12-15-008",

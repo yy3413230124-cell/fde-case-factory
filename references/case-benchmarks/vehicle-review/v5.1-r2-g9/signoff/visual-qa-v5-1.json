@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0.0",
+  "rubric_id": "fde-visual-quality-v1",
+  "reviewer": "Independent reviewer",
+  "reviewer_role": "FDE product visual QA",
+  "reviewed_at": "2026-12-11T18:59:19+08:00",
+  "source_commit": "2d869ced99608ef3374272002c822e2708d47b80",
+  "evidence_commit": "7eb64752a18c3f3b0cecd74dad3c781644048634",
+  "source_fingerprint": "2c655b98209055d5d2c026f326ef4068c98f4ae279e9d47f92a4d49f06ca3ce9",
+  "evidence_manifest": "evidence/v5.1-r2-g9/direct-chromium/manifest.json",
+  "score": 92,
+  "dimension_scores": {
+    "theme-and-focal-point": {
+      "score": 19,
+      "weight": 20,
+      "note": "曜石黑轿车、单件办件与 VIN 冲突构成明确视觉中心；车辆为自制矢量表现，不应描述成实拍照片。"
+    },
+    "composition-hierarchy": {
+      "score": 18,
+      "weight": 20,
+      "note": "桌面双列、900px 单列和 390px 移动布局层级清楚；审核决策区集中，状态变化可辨。"
+    },
+    "domain-visual-quality": {
+      "score": 17,
+      "weight": 18,
+      "note": "车辆 SVG、字段对照和材料 PDF 阅读区与审核任务匹配；专业对象细节清楚。"
+    },
+    "icon-system": {
+      "score": 11,
+      "weight": 12,
+      "note": "线性图标风格统一，业务操作语义清楚。"
+    },
+    "typography-legibility": {
+      "score": 10,
+      "weight": 12,
+      "note": "桌面关键字段可读；手机 PDF 通过 200% 放大和双轴平移核对 VIN。少量次级说明在窄屏显得紧凑。"
+    },
+    "palette-and-details": {
+      "score": 9,
+      "weight": 10,
+      "note": "深蓝工作区、浅灰背景与暖色异常提示协调，待复核与已批准状态区分明确。"
+    },
+    "export-fidelity": {
+      "score": 8,
+      "weight": 8,
+      "note": "原始 Chromium PNG 使用 DPR 3，视口覆盖 1600/1280/900/390 CSS px，哈希清单完整。"
+    }
+  },
+  "hard_failures": {
+    "no_added_annotations": false,
+    "unreadable_main_view": false,
+    "incorrect_core_subject": false,
+    "fake_runtime_proof": false,
+    "unreviewed_final_output": false
+  },
+  "findings": [
+    {
+      "id": "G9-VIS-01",
+      "severity": "P2",
+      "status": "ACCEPTED_WITH_NOTE",
+      "finding": "车辆主视觉是项目自制矢量插画，不是实拍车辆照片。",
+      "disposition": "当前 Project Brief 明确允许自制多层 SVG 且不要求摄影级真实感；文章中应称为矢量主视觉，不得称为车辆实拍照片。"
+    },
+    {
+      "id": "G9-VIS-02",
+      "severity": "P2",
+      "status": "ACCEPTED_WITH_NOTE",
+      "finding": "390px 视口的 PDF 阅读需要放大并双轴平移。",
+      "disposition": "当前交互自动定位 VIN 并支持 200% 阅读；原图显示锚点进入可视区域，横纵向触控位移均有记录。"
+    }
+  ],
+  "decision": "PASS",
+  "open_p0": 0,
+  "open_p1": 0,
+  "review_scope": [
+    "01-desktop-1600-case.png",
+    "02-responsive-1280.png",
+    "02-responsive-900.png",
+    "03-mobile-390-case.png",
+    "04-mobile-pdf-200-panned.png",
+    "05-mobile-pdf-expanded.png",
+    "05b-mobile-vin-located.png",
+    "06-desktop-pdf-page-2.png",
+    "07-vin-located.png",
+    "08-return-dialog.png",
+    "09-returned.png",
+    "10-correction-dialog.png",
+    "11-resubmitted.png",
+    "12-rechecked.png",
+    "13-approved.png",
+    "14-audit-log-newest.png",
+    "15-audit-log-earliest.png"
+  ]
+}

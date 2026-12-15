@@ -1,0 +1,36 @@
+{
+  "pages": 31,
+  "selectedPages": [
+    1,
+    3,
+    10,
+    17,
+    22,
+    25,
+    28
+  ],
+  "sourceZipSha256": "6e93fa1952fff6c4f60b304218b8cdb68f5d0aca712c96de79b152486b9b0f4c",
+  "sourcePdfSha256": "d84523d39f6f09973ac712699f4002c3813368101a940707ae98482073d81925",
+  "derivedPagePreview": "PDF native rendering at 1.4\u00d7, compressed JPEG, not original evidence",
+  "fileSha256": {
+    "article.md": "f689c3f3199cb4d9efa24a3cbff6bcfedb9acc5d68d57623baaa1ff9b141a01e",
+    "guide/figure-plan.md": "59c9563885d8fa3cd89e756d27838db192efee8d50e6edb951dd79550939587e",
+    "guide/editorial.md": "445c8eb895a2ad99b5cbfc0f99ef247e81f98cfed7d17bcab1393a92fe237b86",
+    "lab/shift-check.mjs": "b3e7752b7d2a88907c7299bcc8fa01378041bf5f92e76addd7fe497ad3718766",
+    "proof/README.md": "f5a2918f77ffab4566e0cf50a77032280c7965209e61ecb0f7b7482f23418595",
+    "proof/http.json": "20804d037a2dde8b3f19f842a473f2b32c14526a03b9c64ede8532af193471d1",
+    "proof/pdf.json": "0757dfe236283c6f0969557cb36409c8c32dcfabe7cd12fe1e0e35e53c932e57",
+    "proof/reader.json": "52704fb6ba7e9b61ab5c5628293f37627e75e3f8dd36b1f16dea9b9dfa6c28cf",
+    "proof/repeat.json": "7a13a2524ab1520218e0d53dd8e2467ad2a17acc767fb2ece49b9904e2ac76db",
+    "plates/05-ray.svg": "2a74f604fd5403d701846b61fec0c28118c40bcea68013079e257d867908ba4c",
+    "plates/10-results.svg": "cf6c01bc839c394c32779973bbfaec973a42125c613d2597fa51d8bef9819a22",
+    "plates/11-retry.svg": "1f9c4fc804096f5cead000dee8d4abc7393b446693d27d6392904f22f609d551",
+    "pdf-page-01.jpg": "fad2445199cb442ba0fb081148ed357782d04a0a0bea78ec74d3ff8cf2bf7e29",
+    "pdf-page-03.jpg": "daaeb86b6929cf879c51c5ddcbd438b548ae015e2889272532286029835e2dd5",
+    "pdf-page-10.jpg": "91f1aafba71b434fe3ff08f2729c84f02c866998136bc691ed7509e22c109a4b",
+    "pdf-page-17.jpg": "44e38adc4bfcc75bf0ac6dd571648b44d9b4a98579b1e5ccd57befcfabd632fa",
+    "pdf-page-22.jpg": "da41524bf93ac7ab7dbb6a26ff240e3facc1d76f2337b889c170a3d570aed983",
+    "pdf-page-25.jpg": "c977f93d4c1af1509ed0af5d7faac2a2683039d3fe34a0bf96df6317948b8933",
+    "pdf-page-28.jpg": "1ca78481b39aed1f685508e3cfea9bdf479a9f11612463209de242500e36fe08"
+  }
+}

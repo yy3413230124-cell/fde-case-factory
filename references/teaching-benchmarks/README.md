@@ -31,6 +31,8 @@
 本包的全部文件来源、Git blob SHA、SHA-256、字节数、目标路径、迁移 Commit 与许可状态，统一记录在 `docs/audit/asset-manifest.json`。
 
 
-## 来源完整性复核
+## 来源完整性复核（已修正）
 
-`city/provenance.json` 与 `factory/provenance.json` 中 34 条 `fileSha256` 声明全部与当前 Git 分支中的文件字节不一致（0/34 匹配）。本次没有改写源 provenance 文件。每个迁移文件都重新计算了 SHA-256，并与目标文件进行对照；源/目标 Git blob SHA 和 SHA-256 均一致。逐文件对照见仓库 `docs/audit/provenance-integrity-report.json`，当前有效值见 `docs/audit/asset-manifest.json`。
+`city/provenance.json` 与 `factory/provenance.json` 中 34 条 `fileSha256` 声明，经完整 SHA-256 算法按原始字节复算后，34/34 与当前来源文件匹配。此前记录的 0/34 结论来自 SHA-256 实现缺少 round constants，属于审计工具错误，不是源文件损坏；修正后的实现已通过 `abc` 与 `The quick brown fox jumps over the lazy dog` 标准测试向量。原始 provenance 文件未修改。
+
+全部 153 条迁移记录的源/目标 Git Blob SHA 与字节数一致，修正后的 SHA-256 均一致；79 条旧 Manifest 中的 SHA-256 元数据错误已更正。逐项证据见 `docs/audit/provenance-integrity-report.json`、`docs/audit/asset-sha256-audit.json` 和 `docs/audit/asset-manifest.json`。

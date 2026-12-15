@@ -18,8 +18,7 @@ from pygments.util import ClassNotFound
 
 from fdecase.workspace import WorkspaceError, atomic_write, load_yaml, resolve_workspace
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-HTML_TEMPLATE_DIR = REPO_ROOT / "templates" / "html"
+HTML_TEMPLATE_DIR = Path(__file__).resolve().parents[1] / "templates" / "html"
 MAX_ARTICLE_BYTES = 8 * 1024 * 1024
 
 

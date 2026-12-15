@@ -113,7 +113,7 @@ def _check_links_and_images(root: Path, source: str, anchors: set[str], issues: 
         raw = match.group(1).strip("<>")
         image_count += 1
         parts = urlsplit(raw)
-        if parts.scheme in {"http", "https", "data"}:
+        if parts.scheme in {"http", "https"}:
             continue
         if parts.scheme or parts.netloc:
             issues.append(QAIssue("ERROR", "IMAGE_SCHEME", f"Unsupported image URL: {raw}"))

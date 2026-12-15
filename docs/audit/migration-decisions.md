@@ -8,7 +8,7 @@
 |---|---|---|---|
 | Portfolio PR #4 城市规划/工厂三维基准 | references/visual-benchmarks/ | 选择文章策划、provenance、proof、代表性 SVG 与 PDF 页面预览 | 保留 PR 分支 Commit；标记为 candidate，不标为 Gold |
 | Vehicle V5.1 R2 G9 报告与真实 Chromium 截图 | references/ui-benchmarks/vehicle-review-v5.1-r2/ | 选择报告、桌面/移动截图、版本锁定记录 | 仅作为产品/UI 与验收参考；文章图注写法不作为模板 |
-| Vehicle V5.2 候选门禁与文章策划 | references/negative-cases/vehicle-review-v5.2/ | 迁移策划、门禁矩阵、一致性报告 | 必须标记 G9/G10 BLOCKED |
+| Vehicle V5.2 候选门禁与文章策划 | references/case-benchmarks/vehicle-review/v5.2-candidate/ | 30 项候选文章、需求矩阵、评审、交付与视觉证据；另有 6 项选定文档镜像到 negative-cases/ | 必须标记 G9/G10 BLOCKED；候选目录与负面案例索引分开，不重复计入唯一源资产 |
 | 跨境物流智能装车 | references/case-benchmarks/cross-border-loading/ | 11 项文章、复现、来源元数据、HTML 与 Node 源码已迁移并复验 | candidate；保留非便携 visualize: 引用、合成数据和未现场验证边界 |
 | Work 城市选址 / 工厂三维样板 | references/teaching-benchmarks/ | 41 项文章、写作方法、逐图策划、SVG、PDF 页面预览、实验与证据资产已迁移 | candidate；源 PR #4 仍为 Draft；34/34 来源哈希声明匹配当前文件，文章引用的部分图片仍未随源 PR 同步 |
 | 旧 Harness Skills | references/legacy-skills/ | 21 个本地 Skills + 4 项注册/外部来源说明已迁移 | 历史参考；旧路径/Schema/门禁需映射，新系统未激活 |

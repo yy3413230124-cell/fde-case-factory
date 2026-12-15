@@ -122,3 +122,15 @@ Library 中的 Infographic Design Harness / Style Harness 属于独立科研绘�
 - 城市样板的 P-13 生态/文保标签不一致已在图文策划中记录，不能作为无缺陷 Gold。
 - 工厂样板的 180 种组合、12 个边界案例和 45/21 结果属于源项目记录；本次迁移未重新执行。
 - `pilot/COLD-START-RESULT.md` 明确记录冷启动样板未通过 G7、G8–G10；作为负面案例保留，不得写成成功交付。
+
+
+## 9. 旧 FDE Case Harness 产品与架构设计（2026-12-15）
+
+从 `fde-case-harness main@107f47ece694fbdfbf925c4898046b2bbb89bd43` 迁移 5 项历史设计文件：旧 Harness PRD、总体架构、2+N 仓库治理提案、Greenfield 试生产基线和 ADR-012。
+
+这些文件与新 Factory 设计存在可复用原则（本地优先、Agent 无关、主 Agent、按需 Skills、文章中心、证据驱动），但它们的产品身份是 FDE Case Harness，阶段、状态目录、任务 DAG、门禁、Schema 和仓库治理合同属于旧产品。
+
+- PRD 与总体架构作为历史参考保留。
+- 多项目治理文档和 ADR-012 明确为 PROPOSED，不作为已批准决策。
+- 这些文件不构成新《FDE Case Factory 产品需求与系统总体设计 V1.0》的原件。
+- 迁移 SHA-256 与源/目标 Git blob SHA 记录在资产清单中；源仓库保持不变。

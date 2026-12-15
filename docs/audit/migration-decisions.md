@@ -1,6 +1,6 @@
 # 历史资产迁移决策
 
-**当前物理迁移状态：** 六批共 95 项历史资产已迁移到 `references/`，并完成源/目标 Git blob SHA、SHA-256、字节数和内容对照。历史来源仓库未修改。Work 样板旧 provenance 的 34 条 SHA 声明全部不匹配当前文件，已单独记录，不用旧声明充当迁移验收。
+**当前物理迁移状态：** 六批共 95 项历史资产已迁移到 `references/`，并完成源/目标 Git blob SHA、SHA-256、字节数和内容对照。历史来源仓库未修改。Work 样板的 34 条原始 provenance SHA 声明经重新核验全部匹配当前文件。
 
 ## 1. 已批准进入迁移候选队列
 
@@ -10,7 +10,7 @@
 | Vehicle V5.1 R2 G9 报告与真实 Chromium 截图 | references/ui-benchmarks/vehicle-review-v5.1-r2/ | 选择报告、桌面/移动截图、版本锁定记录 | 仅作为产品/UI 与验收参考；文章图注写法不作为模板 |
 | Vehicle V5.2 候选门禁与文章策划 | references/negative-cases/vehicle-review-v5.2/ | 迁移策划、门禁矩阵、一致性报告 | 必须标记 G9/G10 BLOCKED |
 | 跨境物流智能装车 | references/case-benchmarks/cross-border-loading/ | 11 项文章、复现、来源元数据、HTML 与 Node 源码已迁移并复验 | candidate；保留非便携 visualize: 引用、合成数据和未现场验证边界 |
-| Work 城市选址 / 工厂三维样板 | references/teaching-benchmarks/ | 41 项文章、写作方法、逐图策划、SVG、PDF 页面预览、实验与证据资产已迁移 | candidate；源 PR #4 仍为 Draft，34 条来源哈希声明不匹配当前文件，原文保留并单独报告 |
+| Work 城市选址 / 工厂三维样板 | references/teaching-benchmarks/ | 41 项文章、写作方法、逐图策划、SVG、PDF 页面预览、实验与证据资产已迁移 | candidate；源 PR #4 仍为 Draft；34/34 来源哈希声明匹配当前文件，文章引用的部分图片仍未随源 PR 同步 |
 | 旧 Harness Skills | references/legacy-skills/ | 21 个本地 Skills + 4 项注册/外部来源说明已迁移 | 历史参考；旧路径/Schema/门禁需映射，新系统未激活 |
 | 旧 Harness 规范与操作手册 | references/legacy-standards/ | 7 项真实性/执行/安全/历史规范/操作手册已迁移 | 历史参考；原则可复用，旧运行合同不继承 |
 | 旧 Harness 视觉决策与负面 RCA | references/legacy-decisions/、references/negative-cases/ | 第一批 6 项已完成物理迁移；清单记录源/目标 SHA-256 与迁移 Commit | 已迁移文件仅作历史参考，不直接成为 V1.0 活动规范 |
@@ -51,7 +51,7 @@
 - [ ] 设计基线原件找回与冻结。
 - [x] 第一批 6 项历史视觉决策与负面 RCA 已逐项迁移并复验。
 - [x] 第二批 11 项跨境物流智能装车候选资产已迁移并复验。
-- [x] 第三批 41 项 Work 教学样板、SVG 与 PDF 页面预览已迁移；发现并登记 34 条旧 provenance 哈希不匹配。
+- [x] 第三批 41 项 Work 教学样板、SVG 与 PDF 页面预览已迁移；重新核验 34 条旧 provenance 哈希声明全部匹配。
 - [x] 第四批 5 项旧 Harness PRD / 架构 / 治理参考已迁移，不作为新基线。
 - [x] 第五批 25 项旧 Skills 与外部来源元数据已迁移，21 个 Skill 完成能力审计。
 - [x] 第六批 7 项旧规范与操作手册已迁移并标注合同边界。

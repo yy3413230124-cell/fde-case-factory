@@ -81,11 +81,13 @@ M1 的范围仅为 Workspace 与四个核心 CLI 命令；Skills Registry、Cont
 自动化验收：
 - Python 3.12 / Ubuntu：PASS。
 - Python 3.12 / Windows：PASS。
-- pytest：39/39 通过（两个平台）。
+- pytest：45/45 通过（两个平台）。
 - Ruff：通过（两个平台）。
 - JSON Schema Draft 2020-12：四份 Schema 自身与工作区 YAML 样本校验通过。
 - 外部 Skill 未安装、未连接、前置 Skill 不可用等情况均不会被标记为 ready。
 - 上下文源文件被修改后，Context Packer 会拒绝使用旧哈希继续打包。
+- 六种 case type、六阶段 Context Packer 和六阶段 Agent Task Packet 矩阵均通过。
+- 畸形 YAML / source-index 被 fail-closed 拒绝；无效工作区无法生成 Task Packet。
 
 CI 证据：
 - [Windows / Ubuntu Python CI](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49571854817)
@@ -97,17 +99,17 @@ M2 只完成策划、视觉规划、Skill 路由和 Agent 文件接口；没有�
 
 **状态：IN PROGRESS**
 
-按 V1.0 实现：
-- Markdown-it-py：解析唯一正文源 article.md。
+按 PRD 第八章与第十七章实现：
+- Markdown-it-py：解析唯一正文源 `article.md`，默认禁用原始 HTML。
 - Jinja2：独立 HTML 出版模板。
 - CSS：桌面/移动阅读样式与独立 print CSS。
-- 图片资产：校验本地路径、拒绝路径穿越和符号链接、复制到 HTML 出版目录。
-- HTML：单栏文档式阅读、标题锚点、图片放大、代码/表格样式、响应式布局。
+- 图片资产：校验本地路径，拒绝路径穿越和符号链接，复制到 HTML 出版目录；外部 HTTP(S) 图片保留。
+- HTML：单栏文档式阅读、标题锚点、图片放大、代码/表格样式、响应式布局、外链安全属性。
 - Playwright Chromium：实际浏览器渲染并导出 A4 PDF。
 - PDF：独立封面、分页样式、图文尽量保持、页码。
 - CLI：`fdecase render html`、`fdecase render pdf`。
 
-当前实现已进入 CI 验证；M3 不负责 M4 的完整浏览器 QA、PDF 逐页检查和最终交付门禁。
+当前实现进入 Windows / Ubuntu CI 与真实 Chromium 集成验收。M3 不提前承担 M4 的完整浏览器 QA、移动端视觉门禁、PDF 逐页检查和最终交付包。
 
 ## M4｜质量引擎
 

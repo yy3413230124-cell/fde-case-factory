@@ -118,9 +118,11 @@ def test_workspace_lock_keeps_live_owner_lock(tmp_path: Path) -> None:
         json.dumps({"pid": os.getpid(), "host": socket.gethostname()}),
         encoding="utf-8",
     )
-    with pytest.raises(WorkspaceError, match="live process"):
-        with workspace_lock(root, timeout=0.01):
-            pass
+    with (
+        pytest.raises(WorkspaceError, match="live process"),
+        workspace_lock(root, timeout=0.01),
+    ):
+        pass
     assert lock_path.exists()
 
 

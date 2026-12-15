@@ -52,6 +52,30 @@ def atomic_write(path: Path, content: str) -> None:
         raise
 
 
+def _process_is_alive(pid: int) -> bool:
+    """Check process existence without using os.kill(pid, 0) on Windows."""
+    if os.name == "nt":
+        import ctypes
+        from ctypes import wintypes
+
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        kernel32.OpenProcess.restype = wintypes.HANDLE
+        kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+        handle = kernel32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if handle:
+            kernel32.CloseHandle(handle)
+            return True
+        return ctypes.get_last_error() != 87  # ERROR_INVALID_PARAMETER means no such PID
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
 def _lock_is_stale(lock_path: Path) -> bool:
     """Return true only when a same-host owner process is demonstrably gone."""
     try:
@@ -74,13 +98,7 @@ def _lock_is_stale(lock_path: Path) -> bool:
     except (ValueError, KeyError, TypeError):
         # A process may have died between creating the file and writing metadata.
         return time.time() - after.st_mtime > 30
-    try:
-        os.kill(pid, 0)
-    except ProcessLookupError:
-        pass
-    except PermissionError:
-        return False
-    else:
+    if _process_is_alive(pid):
         return False
     try:
         current = lock_path.stat()

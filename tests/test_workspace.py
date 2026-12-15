@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
+import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -156,3 +159,52 @@ def test_load_state_rejects_unknown_current_stage(tmp_path: Path) -> None:
     state_path.write_text(state, encoding="utf-8")
     with pytest.raises(WorkspaceError, match="current_stage"):
         load_state(root)
+
+
+
+def test_workspace_lock_recovers_after_real_process_termination(tmp_path: Path) -> None:
+    root = create_workspace(tmp_path / "case", "sample-case", "Sample", "technical")
+    script = (
+        "import time; from pathlib import Path; "
+        "from fdecase.workspace import workspace_lock; "
+        "root = Path(" + repr(str(root)) + "); "
+        "ctx = workspace_lock(root); ctx.__enter__(); "
+        "print('LOCKED', flush=True); time.sleep(60)"
+    )
+    process = subprocess.Popen(
+        [sys.executable, "-c", script],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    try:
+        assert process.stdout is not None
+        assert process.stdout.readline().strip() == "LOCKED"
+        assert (root / ".fdecase.lock").exists()
+        process.terminate()
+        process.wait(timeout=10)
+        with workspace_lock(root, timeout=1):
+            assert not process.poll() is None
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait(timeout=10)
+
+
+def test_audit_rejects_source_modified_during_hashing(tmp_path: Path, monkeypatch) -> None:
+    from fdecase import intake
+
+    root = create_workspace(tmp_path / "case", "sample-case", "Sample", "technical")
+    source = root / "source" / "input.txt"
+    source.write_text("before", encoding="utf-8")
+    original_hash = intake.sha256_file
+
+    def mutate_after_hash(path: Path) -> str:
+        digest = original_hash(path)
+        path.write_text("changed", encoding="utf-8")
+        return digest
+
+    monkeypatch.setattr(intake, "sha256_file", mutate_after_hash)
+    result = runner.invoke(app, ["audit", str(root)])
+    assert result.exit_code == 2
+    assert "Source changed while being audited" in result.output

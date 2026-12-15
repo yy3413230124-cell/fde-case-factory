@@ -159,33 +159,47 @@ def _check_browser(root: Path, issues: list[QAIssue], checks: list[str], screens
     qa_dir = root / "publication" / "qa"
     qa_dir.mkdir(parents=True, exist_ok=True)
     runtime_errors: list[str] = []
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
-        try:
-            for name, width, height in (("desktop", 1440, 1000), ("mobile", 390, 844)):
-                page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
-                page.on("pageerror", lambda error: runtime_errors.append(str(error)))
-                page.goto(html_path.as_uri(), wait_until="networkidle", timeout=60_000)
-                page.evaluate("document.fonts.ready")
-                overflow = page.evaluate(
-                    "() => document.documentElement.scrollWidth > window.innerWidth + 1"
-                )
-                if overflow:
-                    issues.append(QAIssue("ERROR", "HTML_OVERFLOW", f"{name} viewport has horizontal page overflow."))
-                broken_images = page.locator("img").evaluate_all(
-                    "(images) => images.filter(img => new URL(img.src).protocol === 'file:' "
-                    "&& (!img.complete || img.naturalWidth === 0)).map(img => img.src)"
-                )
-                for image in broken_images:
-                    issues.append(QAIssue("ERROR", "HTML_IMAGE_BROKEN", f"{name} viewport has a broken image: {image}"))
-                if not page.title().strip():
-                    issues.append(QAIssue("ERROR", "HTML_TITLE_EMPTY", f"{name} viewport has an empty document title."))
-                screenshot = qa_dir / f"{name}.png"
-                page.screenshot(path=str(screenshot), full_page=True)
-                screenshots.append(screenshot)
-                page.close()
-        finally:
-            browser.close()
+    try:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            try:
+                for name, width, height in (("desktop", 1440, 1000), ("mobile", 390, 844)):
+                    page = browser.new_page(
+                        viewport={"width": width, "height": height},
+                        device_scale_factor=1,
+                    )
+                    page.on("pageerror", lambda error: runtime_errors.append(str(error)))
+                    page.goto(html_path.as_uri(), wait_until="networkidle", timeout=60_000)
+                    page.evaluate("document.fonts.ready")
+                    overflow = page.evaluate(
+                        "() => document.documentElement.scrollWidth > window.innerWidth + 1"
+                    )
+                    if overflow:
+                        issues.append(
+                            QAIssue("ERROR", "HTML_OVERFLOW", f"{name} viewport has horizontal page overflow.")
+                        )
+                    broken_images = page.locator("img").evaluate_all(
+                        "(images) => images.filter(img => new URL(img.src).protocol === 'file:' "
+                        "&& (!img.complete || img.naturalWidth === 0)).map(img => img.src)"
+                    )
+                    for image in broken_images:
+                        issues.append(
+                            QAIssue("ERROR", "HTML_IMAGE_BROKEN", f"{name} viewport has a broken image: {image}")
+                        )
+                    if not page.title().strip():
+                        issues.append(
+                            QAIssue("ERROR", "HTML_TITLE_EMPTY", f"{name} viewport has an empty document title.")
+                        )
+                    screenshot = qa_dir / f"{name}.png"
+                    page.screenshot(path=str(screenshot), full_page=True)
+                    screenshots.append(screenshot)
+                    page.close()
+            finally:
+                browser.close()
+    except Exception as error:
+        issues.append(QAIssue("ERROR", "BROWSER_RUN_FAILED", f"Chromium browser QA failed: {error}"))
+        checks.append("Browser QA: FAIL")
+        return
     for error in runtime_errors:
         issues.append(QAIssue("ERROR", "HTML_RUNTIME_ERROR", error))
     checks.append("Browser QA: desktop 1440px and mobile 390px rendered")

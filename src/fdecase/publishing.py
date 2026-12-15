@@ -97,7 +97,7 @@ def render_html(workspace: Path) -> Path:
     output_dir = root / "publication" / "html"
     output_dir.mkdir(parents=True, exist_ok=True)
     body, headings = _markdown_renderer(root, output_dir)
-    title_match = re.search(r"^#\\s+(.+?)\\s*$", article_path.read_text(encoding="utf-8"), re.MULTILINE)
+    title_match = re.search(r"^#\s+(.+?)\s*$", article_path.read_text(encoding="utf-8"), re.MULTILINE)
     title = title_match.group(1).strip() if title_match else case.case.title
     toc = [item for item in headings if item["level"] in {"h2", "h3"}]
 

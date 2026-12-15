@@ -207,3 +207,55 @@ def test_audit_rejects_source_modified_during_hashing(tmp_path: Path, monkeypatc
     result = runner.invoke(app, ["audit", str(root)])
     assert result.exit_code == 2
     assert "Source changed while being audited" in result.output
+
+
+
+def test_cli_end_to_end_across_process_boundaries(tmp_path: Path) -> None:
+    workspace_parent = tmp_path / "workspaces"
+    init = subprocess.run(
+        [
+            sys.executable, "-m", "fdecase.cli", "init", "e2e-case",
+            "--root", str(workspace_parent), "--title", "E2E Case",
+        ],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    assert init.returncode == 0, init.stdout + init.stderr
+
+    root = workspace_parent / "e2e-case"
+    source = root / "source" / "README.md"
+    source.write_text("# End-to-end source", encoding="utf-8")
+
+    audit = subprocess.run(
+        [sys.executable, "-m", "fdecase.cli", "audit", str(root)],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    assert audit.returncode == 0, audit.stdout + audit.stderr
+
+    status = subprocess.run(
+        [sys.executable, "-m", "fdecase.cli", "status", str(root), "--json"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    resume = subprocess.run(
+        [sys.executable, "-m", "fdecase.cli", "resume", str(root), "--json"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=False,
+    )
+    assert status.returncode == resume.returncode == 0
+    persisted = json.loads(status.stdout)
+    recovered = json.loads(resume.stdout)
+    assert persisted["case_id"] == recovered["case_id"] == "e2e-case"
+    assert persisted["last_checkpoint"]["artifact"] == "source-index.json"
+    assert persisted["last_checkpoint"]["revision"] == 1
+    assert recovered["next_action"] == persisted["next_action"]
+    assert json.loads((root / "source-index.json").read_text(encoding="utf-8"))["file_count"] == 1

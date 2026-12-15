@@ -23,6 +23,8 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 - [新旧规范冲突裁决](docs/audit/conflict-resolution.md)
 - [迁移决策与状态](docs/audit/migration-decisions.md)
 - [FDE Case Factory V1.0 正式产品基线](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)
+- [M3 数字出版与安装包验收记录](docs/qa/M3-ACCEPTANCE.md)
+- [M4 出版质量引擎独立验收记录](docs/qa/M4-ACCEPTANCE.md)
 - [迁移资产来源与完整性清单](docs/audit/asset-manifest.json)
 - [迁移资产 SHA-256 独立复核报告](docs/audit/asset-sha256-audit.json)
 - [历史参考资产使用边界](references/README.md)

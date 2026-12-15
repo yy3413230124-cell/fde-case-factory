@@ -95,3 +95,14 @@ fdecase render pdf ./workspaces/my-case
 - PDF：`publication/pdf/article.pdf`
 
 HTML 和 PDF 均由 `article.md` 生成；本地图片会复制到出版目录，缺失或越界引用会被拒绝。
+
+
+## 质量检查（M4）
+
+在生成 HTML 和 PDF 后运行：
+
+```bash
+fdecase qa ./workspaces/my-case
+```
+
+报告写入 `qa-report.md`；桌面/移动端截图和 PDF 逐页渲染证据保存在 `.fdecase/qa/`。任何硬门禁失败都会返回非零退出码。

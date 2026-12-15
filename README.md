@@ -84,7 +84,7 @@ M2 的 `validate`、`context` 和 `task` 已通过跨平台验收。
 安装开发依赖并准备 Chromium：
 
 ```bash
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,qa]"
 python -m playwright install chromium  # Linux 可使用 --with-deps
 ```
 
@@ -99,3 +99,20 @@ fdecase render pdf ./workspaces/my-case
 - PDF：`publication/pdf/article.pdf`
 
 HTML 和 PDF 均由 `article.md` 生成；本地图片会复制到出版目录，缺失或越界引用会被拒绝。
+
+## 出版质量检查（M4）
+
+安装质量检查依赖并准备 Chromium：
+
+```bash
+python -m pip install -e ".[dev,qa]"
+python -m playwright install chromium
+```
+
+执行出版质量检查：
+
+```bash
+fdecase qa ./workspaces/my-case
+```
+
+质量引擎会检查正文结构、本地链接与图片、SVG 和栅格图片、桌面端与移动端 Chromium 渲染、PDF 页面及交付文件，并生成 `qa-report.md` 和浏览器 / PDF 截图证据。

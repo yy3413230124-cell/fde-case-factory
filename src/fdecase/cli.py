@@ -13,6 +13,7 @@ import typer
 from fdecase.context import build_context
 from fdecase.intake import audit_sources
 from fdecase.publishing.renderer import render_html, render_pdf
+from fdecase.qa import run_quality_checks
 from fdecase.task_packets import build_task_packet
 from fdecase.validation import validate_workspace
 from fdecase.workspace import (
@@ -286,6 +287,29 @@ def render_pdf_command(
         typer.secho(f"PDF publication: {output}", fg=typer.colors.GREEN)
     except (WorkspaceError, OSError, ValueError) as error:
         _handle_error(error)
+
+
+@app.command("qa")
+def quality_assurance(
+    workspace: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True),
+) -> None:
+    """Run content, asset, desktop/mobile browser, PDF and delivery checks."""
+    try:
+        result = run_quality_checks(workspace)
+        typer.secho(
+            f"Publication QA: {'PASS' if result.passed else 'FAIL'}",
+            fg=typer.colors.GREEN if result.passed else typer.colors.RED,
+        )
+        for check in result.checks:
+            typer.echo(f"- {check}")
+        for issue in result.issues:
+            typer.echo(f"{issue.severity} · {issue.code}: {issue.message}")
+        typer.echo(f"Report: {result.workspace / 'qa-report.md'}")
+        if not result.passed:
+            raise typer.Exit(code=1)
+    except (WorkspaceError, OSError, ValueError) as error:
+        _handle_error(error)
+
 
 
 if __name__ == "__main__":

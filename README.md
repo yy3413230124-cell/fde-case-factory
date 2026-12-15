@@ -73,3 +73,13 @@ fdecase task ./workspaces/smart-logistics-loading editorial --host manual
 ```
 
 M2 的 `validate`、`context` 和 `task` 正在实现与验收；以 GitHub main 的合并状态为准。
+
+
+## 数字出版（M3 实现中）
+
+```bash
+fdecase render html ./workspaces/my-case
+fdecase render pdf ./workspaces/my-case
+```
+
+HTML 与 PDF 均从 `article.md` 生成；HTML 使用独立阅读模板，PDF 使用 Chromium 和 print CSS。

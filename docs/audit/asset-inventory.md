@@ -105,15 +105,15 @@ Library 中的 Infographic Design Harness / Style Harness 属于独立科研绘�
 
 **样板状态：candidate，不是 Gold。** 原文章仍引用未迁移的 `shots/`、`rendered/` 图片；JPEG 是 PDF 页面预览而非浏览器原始截图；源 PR 仍为 Draft，源证明文件没有在本次迁移中重新执行。
 
-### 发现的来源完整性问题
+### 来源完整性复核
 
 `city/provenance.json` 与 `factory/provenance.json` 中共 34 条 `fileSha256` 声明，经按当前 Git blob 原始字节重新计算后：
 
-- 声明匹配：0/34。
-- 声明不匹配：34/34。
+- 声明匹配：34/34。
+- 声明不匹配：0/34。
 - 源文件和迁移目标的 Git blob SHA、重算 SHA-256、字节数仍全部一致。
 
-因此，**迁移本身完整，但旧 provenance 清单不能证明当前版本文件的哈希**。原始 provenance 文件按原文保留；实际 SHA-256 以 `docs/audit/asset-manifest.json` 为准，逐项差异见 `docs/audit/provenance-integrity-report.json`。不回写旧文件，以免掩盖历史状态。
+因此，**源 provenance 声明与当前文件一致，迁移完整性也通过独立复验**。原始 provenance 文件按原文保留；实际 SHA-256 同时登记在 `docs/audit/asset-manifest.json` 和 `docs/audit/provenance-integrity-report.json`。不回写旧文件，避免改变历史来源。
 
 ### 复用边界
 

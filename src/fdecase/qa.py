@@ -37,6 +37,35 @@ def _slug(value: str) -> str:
     return re.sub(r"[^\w-]+", "-", value.strip().lower(), flags=re.UNICODE).strip("-") or "section"
 
 
+def _without_code_fences(source: str) -> str:
+    """Remove fenced code blocks before checking Markdown prose and references."""
+    lines = source.splitlines()
+    output: list[str] = []
+    fence_char: str | None = None
+    fence_length = 0
+    for line in lines:
+        if fence_char is None:
+            opening = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+            if opening:
+                marker = opening.group(1)
+                fence_char = marker[0]
+                fence_length = len(marker)
+                output.append("")
+                continue
+            output.append(line)
+            continue
+
+        closing = re.match(
+            rf"^ {{0,3}}{re.escape(fence_char)}{{{fence_length},}}[ \t]*$",
+            line,
+        )
+        output.append("")
+        if closing:
+            fence_char = None
+            fence_length = 0
+    return "\n".join(output)
+
+
 def _check_content(root: Path, issues: list[QAIssue], checks: list[str]) -> set[str]:
     article = root / "article.md"
     if not article.is_file():
@@ -53,12 +82,13 @@ def _check_content(root: Path, issues: list[QAIssue], checks: list[str]) -> set[
         issues.append(QAIssue("ERROR", "CONTENT_EMPTY", "article.md is missing or empty."))
         checks.append("Content structure: FAIL")
         return set()
-    content_without_fences = re.sub(r"```.*?```|~~~.*?~~~", "", source, flags=re.DOTALL)
+    content_without_fences = _without_code_fences(source)
     headings = re.findall(r"^(#{1,6})\s+(.+?)\s*$", content_without_fences, re.MULTILINE)
     if not headings or len(headings) == 0 or len([item for item in headings if len(item[0]) == 1]) != 1:
         issues.append(QAIssue("ERROR", "CONTENT_H1", "Article must contain exactly one H1 title."))
     previous = 0
     anchors: set[str] = set()
+    seen_anchors: dict[str, int] = {}
     for marks, label in headings:
         level = len(marks)
         if previous and level > previous + 1:
@@ -66,7 +96,10 @@ def _check_content(root: Path, issues: list[QAIssue], checks: list[str]) -> set[
                 QAIssue("WARNING", "HEADING_SKIP", f"Heading level jumps from H{previous} to H{level}: {label}")
             )
         previous = level
-        anchors.add(_slug(label))
+        base_anchor = _slug(label)
+        seen_anchors[base_anchor] = seen_anchors.get(base_anchor, 0) + 1
+        occurrence = seen_anchors[base_anchor]
+        anchors.add(base_anchor if occurrence == 1 else f"{base_anchor}-{occurrence}")
     if re.search(r"章节标题|待补充|TODO|Lorem ipsum", content_without_fences, re.IGNORECASE):
         issues.append(QAIssue("WARNING", "CONTENT_PLACEHOLDER", "Article contains an editorial placeholder."))
     checks.append(f"Content structure: {len(headings)} headings checked")
@@ -74,6 +107,7 @@ def _check_content(root: Path, issues: list[QAIssue], checks: list[str]) -> set[
 
 
 def _check_links_and_images(root: Path, source: str, anchors: set[str], issues: list[QAIssue], checks: list[str]) -> None:
+    source = _without_code_fences(source)
     image_count = 0
     for match in IMAGE_RE.finditer(source):
         raw = match.group(1).strip("<>")
@@ -168,6 +202,12 @@ def _check_browser(root: Path, issues: list[QAIssue], checks: list[str], screens
     qa_dir = root / "publication" / "qa"
     qa_dir.mkdir(parents=True, exist_ok=True)
     runtime_errors: list[str] = []
+    console_errors: list[str] = []
+
+    def record_console_message(message) -> None:
+        if message.type == "error":
+            console_errors.append(message.text)
+
     try:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch()
@@ -178,6 +218,7 @@ def _check_browser(root: Path, issues: list[QAIssue], checks: list[str], screens
                         device_scale_factor=1,
                     )
                     page.on("pageerror", lambda error: runtime_errors.append(str(error)))
+                    page.on("console", record_console_message)
                     page.goto(html_path.as_uri(), wait_until="networkidle", timeout=60_000)
                     page.evaluate("document.fonts.ready")
                     overflow = page.evaluate(
@@ -211,6 +252,8 @@ def _check_browser(root: Path, issues: list[QAIssue], checks: list[str], screens
         return
     for error in runtime_errors:
         issues.append(QAIssue("ERROR", "HTML_RUNTIME_ERROR", error))
+    for error in console_errors:
+        issues.append(QAIssue("ERROR", "HTML_CONSOLE_ERROR", error))
     checks.append("Browser QA: desktop 1440px and mobile 390px rendered")
 
 
@@ -236,7 +279,7 @@ def _check_pdf(root: Path, issues: list[QAIssue], checks: list[str], screenshots
                 if page.rect.width <= 0 or page.rect.height <= 0:
                     issues.append(QAIssue("ERROR", "PDF_PAGE_SIZE", f"PDF page {index} has invalid dimensions."))
                 if not page.get_text().strip() and not page.get_images():
-                    issues.append(QAIssue("WARNING", "PDF_BLANK_PAGE", f"PDF page {index} appears blank."))
+                    issues.append(QAIssue("ERROR", "PDF_BLANK_PAGE", f"PDF page {index} appears blank."))
                 pixmap = page.get_pixmap(matrix=fitz.Matrix(1.1, 1.1), alpha=False)
                 screenshot = page_dir / f"page-{index:03d}.png"
                 pixmap.save(screenshot)

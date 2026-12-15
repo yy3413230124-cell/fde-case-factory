@@ -34,7 +34,7 @@
   }
   .article-figure { margin: 7mm auto; }
   .article-figure img { max-height: 220mm; border-radius: 0; }
-  .article-figure figcaption { font-size: 8.5pt; }
+  .article-figure-caption { font-size: 8.5pt; }
   .article-body table { font-size: 8.5pt; }
   .article-body th, .article-body td { padding: 2.2mm; }
   .article-body pre {

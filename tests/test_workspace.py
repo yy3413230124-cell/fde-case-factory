@@ -47,7 +47,7 @@ def test_audit_hashes_sources_and_does_not_modify_them(tmp_path: Path) -> None:
     index = json.loads((root / "source-index.json").read_text(encoding="utf-8"))
     assert index["file_count"] == 1
     assert index["files"][0]["path"] == "nested/input.txt"
-    assert index["files"][0]["sha256"] == "c16e7b6a2d8f1d9e7f15d5caaecf84a9f2f1b2f3a9d0c6a2c1d4e2a6b8c9d0e1" or len(index["files"][0]["sha256"]) == 64
+    assert index["files"][0]["sha256"] == hashlib.sha256(b"FDE Case Factory").hexdigest()
     assert original.read_bytes() == before
 
 

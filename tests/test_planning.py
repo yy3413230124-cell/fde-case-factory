@@ -248,3 +248,20 @@ def test_json_schema_rejects_invalid_nested_case_configuration() -> None:
         pass
     else:
         raise AssertionError("JSON Schema accepted an invalid nested writing configuration")
+
+
+
+def test_evidence_schema_rejects_invalid_sha256_hash() -> None:
+    schema_dir = Path(__file__).resolve().parents[1] / "schemas"
+    schema = json.loads((schema_dir / "evidence.schema.json").read_text(encoding="utf-8"))
+    invalid_evidence = {
+        "schema_version": 1,
+        "sources": [{"id": "SRC-1", "path": "README.md", "type": "project", "hash": "not-a-sha256"}],
+        "claims": [],
+    }
+    try:
+        validate_json_schema(instance=invalid_evidence, schema=schema)
+    except ValidationError:
+        pass
+    else:
+        raise AssertionError("JSON Schema accepted an invalid SHA-256 digest")

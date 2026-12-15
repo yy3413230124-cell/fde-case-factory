@@ -113,3 +113,11 @@ def test_cli_render_html_and_pdf_commands(tmp_path: Path) -> None:
     pdf_result = runner.invoke(app, ["render", "pdf", str(workspace)])
     assert pdf_result.exit_code == 0, pdf_result.output
     assert (workspace / "publication" / "pdf" / "article.pdf").is_file()
+
+
+def test_publication_templates_are_packaged_with_python_module() -> None:
+    from fdecase.publishing.renderer import HTML_TEMPLATE_DIR
+
+    assert (HTML_TEMPLATE_DIR / "article.html.j2").is_file()
+    assert (HTML_TEMPLATE_DIR / "style.css").is_file()
+    assert (HTML_TEMPLATE_DIR / "print.css").is_file()

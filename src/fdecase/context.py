@@ -54,11 +54,12 @@ def _source_excerpt(workspace: Path, source_index: dict, selected: list[str]) ->
         record = matches[0]
         root_info = next(item for item in source_index["roots"] if item["id"] == record["root"])
         source_root = Path(root_info["path"]).resolve()
-        source_path = (source_root / record["path"]).resolve()
+        raw_source_path = source_root / record["path"]
+        if raw_source_path.is_symlink():
+            raise WorkspaceError(f"Symbolic-link sources are not included: {selector}")
+        source_path = raw_source_path.resolve()
         if source_root not in source_path.parents or not source_path.is_file():
             raise WorkspaceError(f"Indexed source path is missing or unsafe: {selector}")
-        if source_path.is_symlink():
-            raise WorkspaceError(f"Symbolic-link sources are not included: {selector}")
         data = source_path.read_bytes()
         if len(data) > MAX_SOURCE_BYTES:
             raise WorkspaceError(f"Selected source exceeds {MAX_SOURCE_BYTES} bytes: {selector}")

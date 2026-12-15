@@ -92,6 +92,9 @@
 
 其他包的适用边界、许可说明和选择性迁移建议见 JSON 审计记录。Library ZIP 仍不整体导入；只提取通过逐文件来源、许可和质量检查的必要内容。
 
+补充内容审计（2026-12-15）：11 个 Library ZIP 已完成逐包内容检查，逐项裁决见 `docs/audit/library-content-audit.md`。消防缺图、报价模拟标记冲突和 P1-1B 仅有任务书三个问题已形成负面案例摘要；7 个动效 Skill 仅登记为 INACTIVE 候选。原 ZIP 保留在 Personal Library，不整包复制。
+
+
 ## 5. 独立视觉引擎资料
 
 Library 中的 Infographic Design Harness / Style Harness 属于独立科研绘图工程，不是 Case Factory 本体。

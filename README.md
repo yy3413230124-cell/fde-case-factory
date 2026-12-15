@@ -58,3 +58,18 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 | M0-B V1.0 设计基线、正式 Schema 与活动 Skill Registry | BLOCKED：[Issue #2](https://github.com/yy3413230124-cell/fde-case-factory/issues/2)；等待原始设计文档 |
 | M1 Workspace / CLI / 文件审计 / 状态与恢复 | BLOCKED：Issue #2 解阻后再按基线实现，不自行定义核心契约 |
 
+
+
+## CLI（当前已实现）
+
+```bash
+fdecase init smart-logistics-loading --type technical
+fdecase audit ./workspaces/smart-logistics-loading
+fdecase status ./workspaces/smart-logistics-loading
+fdecase resume ./workspaces/smart-logistics-loading
+fdecase validate ./workspaces/smart-logistics-loading
+fdecase context ./workspaces/smart-logistics-loading editorial
+fdecase task ./workspaces/smart-logistics-loading editorial --host manual
+```
+
+M2 的 `validate`、`context` 和 `task` 正在实现与验收；以 GitHub main 的合并状态为准。

@@ -83,7 +83,11 @@ def test_quality_engine_reports_heading_and_anchor_problems(tmp_path: Path) -> N
     )
     result = run_quality_checks(root)
     assert any(issue.code == "HEADING_SKIP" for issue in result.issues)
-    assert any(issue.code == "ANCHOR_MISSING" for issue in result.issues)
+    assert any(
+        issue.code == "ANCHOR_MISSING" and issue.severity == "ERROR"
+        for issue in result.issues
+    )
+    assert not result.passed
 
 
 def test_cli_qa_command_returns_pass_and_fail_exit_codes(tmp_path: Path) -> None:

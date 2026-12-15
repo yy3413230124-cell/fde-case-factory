@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html">FDE CASE FACTORY</a>
+    <span class="header-caption">{{ case_title }}</span>
+  </header>
+  <main class="page-shell">
+    <article class="article">
+      <header class="article-header">
+        <p class="eyebrow">PROJECT STORY · ENGINEERING</p>
+        <h1>{{ title }}</h1>
+      </header>
+      {% if toc %}
+      <nav class="contents" aria-label="文章目录">
+        <p class="contents-title">本文内容</p>
+        <ol>
+          {% for item in toc %}
+          <li class="toc-{{ item.level }}"><a href="#{{ item.id }}">{{ item.title }}</a></li>
+          {% endfor %}
+        </ol>
+      </nav>
+      {% endif %}
+      <div class="article-body">{{ body | safe }}</div>
+      <footer class="article-footer">FDE Case Factory</footer>
+    </article>
+  </main>
+  <dialog class="image-viewer" aria-label="图片预览">
+    <button class="viewer-close" type="button" aria-label="关闭">×</button>
+    <img alt="">
+  </dialog>
+  <script>
+    const viewer = document.querySelector(".image-viewer");
+    const viewerImage = viewer.querySelector("img");
+    document.querySelectorAll(".article-image-link").forEach(link => {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        viewerImage.src = link.href;
+        viewerImage.alt = link.querySelector("img")?.alt || "";
+        viewer.showModal();
+      });
+    });
+    viewer.querySelector(".viewer-close").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", event => {
+      if (event.target === viewer) viewer.close();
+    });
+  </script>
+</body>
+</html>

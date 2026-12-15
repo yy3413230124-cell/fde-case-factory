@@ -188,7 +188,7 @@ def _check_browser(root: Path, issues: list[QAIssue], checks: list[str], screens
                             QAIssue("ERROR", "HTML_OVERFLOW", f"{name} viewport has horizontal page overflow.")
                         )
                     broken_images = page.locator("img").evaluate_all(
-                        "(images) => images.filter(img => new URL(img.src).protocol === 'file:' "
+                        "(images) => images.filter(img => img.src.startsWith('file:') "
                         "&& (!img.complete || img.naturalWidth === 0)).map(img => img.src)"
                     )
                     for image in broken_images:
@@ -221,7 +221,7 @@ def _check_pdf(root: Path, issues: list[QAIssue], checks: list[str], screenshots
         checks.append("PDF QA: SKIPPED")
         return
     try:
-        import fitz
+        import pymupdf as fitz
     except ImportError:
         issues.append(QAIssue("ERROR", "PYMUPDF_MISSING", "PyMuPDF is required for PDF page inspection."))
         return

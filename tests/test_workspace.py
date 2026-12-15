@@ -77,7 +77,6 @@ def test_status_and_resume_read_persisted_state_without_advancing(tmp_path: Path
 
 def test_workspace_lock_rejects_second_writer(tmp_path: Path) -> None:
     root = create_workspace(tmp_path / "case", "sample-case", "Sample", "technical")
-    with workspace_lock(root):
-        with pytest.raises(WorkspaceError, match="locked"):
-            with workspace_lock(root, timeout=0.01):
-                pass
+    with workspace_lock(root), pytest.raises(WorkspaceError, match="locked"):
+        with workspace_lock(root, timeout=0.01):
+            pass

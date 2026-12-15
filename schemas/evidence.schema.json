@@ -1,85 +1,114 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "FDE Case Factory Evidence",
+  "title": "EvidenceFile",
   "type": "object",
-  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/EvidenceSource"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/EvidenceClaim"
+      },
+      "title": "Claims",
+      "type": "array"
+    }
+  },
   "required": [
     "schema_version",
     "sources",
     "claims"
   ],
-  "properties": {
-    "schema_version": {
-      "const": 1
-    },
-    "sources": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "id",
-          "path",
-          "type"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "path": {
-            "type": "string",
-            "minLength": 1
-          },
-          "type": {
-            "type": "string",
-            "minLength": 1
-          },
-          "hash": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "pattern": "^[a-f0-9]{64}$"
-          }
-        }
-      }
-    },
-    "claims": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "id",
-          "statement",
-          "sources",
-          "status"
-        ],
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "statement": {
-            "type": "string"
-          },
-          "sources": {
-            "type": "array",
-            "items": {
+  "additionalProperties": false,
+  "$defs": {
+    "EvidenceSource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "type": {
+          "minLength": 1,
+          "title": "Type",
+          "type": "string"
+        },
+        "hash": {
+          "anyOf": [
+            {
               "type": "string"
+            },
+            {
+              "type": "null"
             }
-          },
-          "status": {
-            "enum": [
-              "verified",
-              "partially_verified",
-              "inferred",
-              "unverified",
-              "contradicted"
-            ]
-          }
+          ],
+          "default": null,
+          "title": "Hash"
         }
-      }
+      },
+      "required": [
+        "id",
+        "path",
+        "type"
+      ],
+      "title": "EvidenceSource",
+      "type": "object"
+    },
+    "EvidenceClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "partially_verified",
+            "inferred",
+            "unverified",
+            "contradicted"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "statement",
+        "sources",
+        "status"
+      ],
+      "title": "EvidenceClaim",
+      "type": "object"
     }
   }
 }

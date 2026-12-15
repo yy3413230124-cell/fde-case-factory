@@ -52,6 +52,27 @@ CI：
 - `publication/html/assets/`
 - `publication/pdf/article.pdf`
 
+## M3 安装包资源复验（PR #22）
+
+- 复验日期：2026-12-15
+- 复验提交：`2ba186742c2f9bf5001b66684bbd40af4e11c2ea`
+- 复验结论：PASS
+
+本次补充验证不是仅检查 wheel 文件清单，而是在临时目录安装构建产物，并断言导入的 `fdecase`、HTML 模板和默认 Skill Registry 均来自安装目标目录。随后实际创建工作区、生成 Editorial 任务包并渲染 HTML。
+
+| 验证项 | Ubuntu | Windows |
+|---|---|---|
+| Wheel 构建 | PASS | PASS |
+| 临时目标目录安装 | PASS | PASS |
+| 安装路径隔离断言 | PASS | PASS |
+| 工作区初始化与 Editorial Plan 读取 | PASS | PASS |
+| 默认 Skill Registry 与 Skill 读取 | PASS | PASS |
+| HTML 模板读取与实际渲染 | PASS | PASS |
+
+CI：
+- 双平台 Python / wheel 资源复验：[49582361682](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49582361682)
+- 资产审计与全量测试：[49582361660](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49582361660)
+
 ## M3 边界
 
 M3 只负责从 Markdown 生成 HTML 与 PDF。以下能力属于 M4，不在本阶段提前宣称完成：

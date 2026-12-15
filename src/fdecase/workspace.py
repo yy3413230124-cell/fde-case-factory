@@ -7,8 +7,8 @@ import json
 import os
 import tempfile
 import time
-from pathlib import Path
 from collections.abc import Iterator
+from pathlib import Path
 
 WORKSPACE_FILES = (
     "case.yaml",

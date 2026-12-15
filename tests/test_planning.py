@@ -150,15 +150,21 @@ def test_cli_validate_context_and_task_commands(tmp_path: Path) -> None:
 
 def test_checked_in_json_schemas_are_valid_json() -> None:
     schema_dir = Path(__file__).resolve().parents[1] / "schemas"
-    for name in (
-        "case.schema.json",
-        "evidence.schema.json",
-        "visual-plan.schema.json",
-        "run-state.schema.json",
-    ):
+    from fdecase.models import CaseFile, EvidenceFile, RunStateFile, VisualPlanFile
+
+    models = {
+        "case.schema.json": CaseFile,
+        "evidence.schema.json": EvidenceFile,
+        "visual-plan.schema.json": VisualPlanFile,
+        "run-state.schema.json": RunStateFile,
+    }
+    for name, model in models.items():
         schema = json.loads((schema_dir / name).read_text(encoding="utf-8"))
-        assert schema["$schema"].endswith("2020-12/schema")
-        assert schema["type"] == "object"
+        expected = {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            **model.model_json_schema(),
+        }
+        assert schema == expected, f"{name} is out of sync; run python scripts/generate_schemas.py"
 
 def test_validate_reports_non_mapping_yaml_without_traceback(tmp_path: Path) -> None:
     root = create_workspace(tmp_path / "case", "sample-case", "Sample", "technical")

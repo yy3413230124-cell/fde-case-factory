@@ -13,6 +13,7 @@ import typer
 from fdecase.context import build_context
 from fdecase.intake import audit_sources
 from fdecase.publishing.renderer import render_html, render_pdf
+from fdecase.qa import run_quality_checks
 from fdecase.task_packets import build_task_packet
 from fdecase.validation import validate_workspace
 from fdecase.workspace import (
@@ -281,6 +282,25 @@ def render_pdf_command(
     try:
         output = render_pdf(workspace)
         typer.secho(f"PDF publication: {output}", fg=typer.colors.GREEN)
+    except (WorkspaceError, OSError, ValueError) as error:
+        _handle_error(error)
+
+
+@app.command()
+def qa(
+    workspace: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True),
+) -> None:
+    """Run independent content, asset, browser and PDF quality gates."""
+    try:
+        report, checks = run_quality_checks(workspace)
+        failed = [check for check in checks if check.status == "FAIL"]
+        typer.echo(f"Quality report: {report}")
+        typer.echo(f"Checks: {len(checks) - len(failed)} passed, {len(failed)} failed.")
+        for check in failed:
+            typer.secho(f"- {check.name}: {check.detail}", fg=typer.colors.RED)
+        if failed:
+            raise typer.Exit(code=1)
+        typer.secho("Quality gates: PASS", fg=typer.colors.GREEN)
     except (WorkspaceError, OSError, ValueError) as error:
         _handle_error(error)
 

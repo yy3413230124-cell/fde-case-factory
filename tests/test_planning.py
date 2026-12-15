@@ -9,8 +9,8 @@ from jsonschema import validate as validate_json_schema
 from typer.testing import CliRunner
 
 from fdecase.cli import app
-from fdecase.context import build_context
-from fdecase.models import EvidenceFile, load_yaml_model
+from fdecase.context import STAGE_FILES, build_context
+from fdecase.models import CaseFile, EvidenceFile, load_yaml_model
 from fdecase.skill_router import SkillRouter
 from fdecase.task_packets import build_task_packet
 from fdecase.validation import validate_workspace
@@ -321,3 +321,35 @@ def test_task_packet_refuses_invalid_workspace_contracts(tmp_path: Path) -> None
         assert "contract validation failed" in str(error)
     else:
         raise AssertionError("Task packet was generated from an invalid workspace")
+
+
+def test_all_six_stage_contexts_use_only_the_declared_files(tmp_path: Path) -> None:
+    root = create_workspace(tmp_path / "case", "six-stage-case", "Six Stage Case", "technical")
+    for stage, expected_files in STAGE_FILES.items():
+        packed = build_context(root, stage)
+        for filename in expected_files:
+            assert f"## {filename}" in packed, (stage, filename)
+        for filename in {"case.yaml", "evidence.yaml", "visual-plan.yaml", "article.md", "qa-report.md"} - set(expected_files):
+            assert f"## {filename}" not in packed, (stage, filename)
+
+
+def test_case_contract_accepts_all_six_declared_case_types(tmp_path: Path) -> None:
+    root = create_workspace(tmp_path / "case", "type-matrix", "Type Matrix", "technical")
+    case_path = root / "case.yaml"
+    payload = yaml.safe_load(case_path.read_text(encoding="utf-8"))
+    schema = json.loads(
+        (Path(__file__).resolve().parents[1] / "schemas" / "case.schema.json").read_text(encoding="utf-8")
+    )
+    for case_type in ("product", "technical", "business", "system", "agent", "comprehensive"):
+        payload["case"]["type"] = case_type
+        CaseFile.model_validate(payload)
+        validate_json_schema(instance=payload, schema=schema)
+
+
+def test_task_packet_can_be_built_for_each_of_the_six_stages(tmp_path: Path) -> None:
+    root = create_workspace(tmp_path / "case", "six-stage-task", "Six Stage Task", "technical")
+    for stage in STAGE_FILES:
+        packet = build_task_packet(root, stage, host="codex", registry_path=REGISTRY)
+        assert f"Agent Task Packet｜{stage}" in packet
+        assert "Required outputs" in packet
+        assert "Stage-specific context" in packet

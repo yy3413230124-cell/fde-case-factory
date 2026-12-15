@@ -37,6 +37,8 @@ class SkillRouter:
                     return "unverified", f"Prerequisite {prerequisite} is not ready: {reason}"
             return "ready", "Skill, prerequisites and tool connection are confirmed for this host."
 
+        return check(skill_id)
+
     def route(self, task_type: str, host: str) -> list[dict]:
         matches = []
 

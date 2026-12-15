@@ -68,3 +68,10 @@ Library 中的 02_交付方法论.pdf 是 FDE 岗位交付方法论资料，包�
 旧 Harness 的 PRD、总体架构、Greenfield 试生产文档、2+N 治理提案和 ADR-012 已迁移至 `references/legacy-design/fde-case-harness/`，并登记在 `docs/audit/asset-manifest.json`。这只是为了保留可审计的历史设计依据，不改变它们的产品身份和批准状态。
 
 尤其是旧 PRD/总体架构的部分原则与新方向相似，但不构成新 Factory 设计原件；旧 2+N 治理仍为 PROPOSED。新基线缺口继续保持 BLOCKED。
+
+
+## Skills 与规范迁移状态
+
+旧 Harness 的 21 个本地 Skills、注册表、外部 Skill 来源清单、真实性/执行/安全政策和历史制作规范已迁移到 `references/legacy-skills/` 与 `references/legacy-standards/`。能力审计见 `docs/audit/skills-inventory.md`。
+
+这些资产已经保留，但**新 Factory 活动 Skill 注册表尚未建立**。在 V1.0 设计原件找到之前，不把旧 Skill 路径、Schema、依赖、P0/P1 优先级、G0–G10、20-task DAG 或旧 CLI 路径复制为新合同。

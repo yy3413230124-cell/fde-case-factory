@@ -27,7 +27,7 @@ M0 的产品设计基线已经冻结。后续 Schema、CLI、目录与状态合�
 
 ## M1｜Workspace 与 CLI
 
-**状态：READY TO START**
+**状态：IN PROGRESS**
 
 依据：docs/product/FDE_CASE_FACTORY_PRD_V1.0.md 第九至第十三章及第十七章 M1。
 
@@ -41,7 +41,7 @@ M0 的产品设计基线已经冻结。后续 Schema、CLI、目录与状态合�
 - 原始工程默认只读；大体积原始资料通过路径与哈希引用。
 - 阶段状态写入、检查点保存和可选 Git commit。
 
-M1 验收：创建案例后，能够审计资料、保存阶段状态，并在进程或对话中断后从本地工作区恢复。
+已交付首个实现切片：PR #6 已合并，包含 init、audit、status、resume、SHA-256 索引、原子写入、工作区单写者锁和 Linux CI。\n\n剩余验收：Windows / Linux 跨平台回归、恢复边界与重复执行测试、端到端 CLI 手工冒烟，以及完整 M1 验收记录。
 
 ## M2｜策划和视觉任务管理
 

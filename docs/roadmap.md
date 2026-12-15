@@ -7,7 +7,7 @@
 | 新建 Private 仓库 | PASS |
 | README / AGENTS 跨 Agent 入口 | PASS |
 | GitHub 历史仓库与分支审计 | PASS |
-| Library 代表性资产包级哈希核验 | PASS |
+| Library 11 个历史 ZIP 包级复验 | PASS：11/11 SHA-256 与 CRC；613 个成员、0 危险路径；内部文件筛选待完成 |
 | 新旧规范冲突清单 | PASS（基于当前可见来源） |
 | V1.0 设计基线来源全范围复核 | PASS：相关 GitHub 仓库与分支、Library、Project/Space 已复核；原件仍 BLOCKED |
 | V1.0 产品需求与总体设计原件入库 | BLOCKED：9 个 GitHub 仓库、相关分支、177 条 Library 记录及 Project/Space 索引复核后仍未找到 Factory 原件；仅找到旧 Harness PRD |

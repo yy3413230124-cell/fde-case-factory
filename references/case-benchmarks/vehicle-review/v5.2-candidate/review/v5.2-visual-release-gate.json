@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "review_id": "V52-G7-VISUAL-REVIEW-2026-12-12",
+  "reviewer": "ChatGPT GPT-6.2 (OpenAI; AI visual reviewer, not a human reviewer)",
+  "review_method": "DIRECT_VISUAL_INSPECTION",
+  "iteration_reviewed": true,
+  "iteration_notes": "Compared V0 browser capture Run 48832387497 with the final V5.2 capture Run 48837118890. The final hero crop is larger and more legible while the VIN comparison, PDF source panel and workflow layout remain stable. Desktop and mobile screenshots and the VIN-location detail were opened and inspected directly.",
+  "annotations_absent": true,
+  "review_notes": "No reviewer-added annotations, arrows, callouts, watermarks or source stickers were added to the inspected screenshots. The small vehicle-photo attribution badge is native product UI content retained for the licensed reference image; it is not a review overlay. The three P2 findings are accepted with explicit scope notes.",
+  "source_commit": "d8263164d82a19a9fe48beab7ca566731dc615f1",
+  "dimension_scores": {
+    "theme-and-focal-point": 19,
+    "composition-hierarchy": 18,
+    "domain-visual-quality": 18,
+    "icon-system": 11,
+    "typography-legibility": 10,
+    "palette-and-details": 9,
+    "export-fidelity": 8
+  },
+  "total_score": 93,
+  "hard_fail_results": {
+    "no-added-annotations": false,
+    "unreadable-main-view": false,
+    "incorrect-core-subject": false,
+    "fake-runtime-proof": false,
+    "unreviewed-final-output": false
+  },
+  "open_visual_findings": [
+    {
+      "id": "V52-VIS-01",
+      "severity": "P2",
+      "status": "ACCEPTED_WITH_NOTE",
+      "finding": "车辆主视觉是车型外观参考照片，不是合成办件申请人的真实车辆。"
+    },
+    {
+      "id": "V52-VIS-02",
+      "severity": "P2",
+      "status": "ACCEPTED_WITH_NOTE",
+      "finding": "手机 PDF 200% 阅读需要双轴平移；VIN 原文可以被定位并进入可视区域。"
+    },
+    {
+      "id": "V52-VIS-03",
+      "severity": "P2",
+      "status": "ACCEPTED_WITH_NOTE",
+      "finding": "390px 页面较长，次级说明偏紧凑；核心审核任务仍清楚。"
+    }
+  ],
+  "final_display": {
+    "width_px": 1600,
+    "height_px": 1000
+  },
+  "browser_e2e": {
+    "status": "PASS",
+    "navigation_mode": "DIRECT_URL",
+    "source_commit": "d8263164d82a19a9fe48beab7ca566731dc615f1",
+    "screenshot": {
+      "path": "evidence/v5.2-photo-candidate/run-48837118890/01-desktop-1600-case.png",
+      "sha256": "3210453ee17f8497ba9af095af9ec5c8a9eec469424decc7b773c6d8028e2742"
+    },
+    "run_log": {
+      "path": "evidence/v5.2-photo-candidate/run-48837118890/browser-events.jsonl",
+      "sha256": "f21670b24e3dff1b62afdbd4b9dda1ed9eae118a7f3cdd55192056a56ba3a3a0"
+    }
+  },
+  "reviewed_visual_assets": [
+    {
+      "path": "evidence/v5.2-photo-candidate/run-48837118890/01-desktop-1600-case.png",
+      "sha256": "3210453ee17f8497ba9af095af9ec5c8a9eec469424decc7b773c6d8028e2742",
+      "source_commit": "d8263164d82a19a9fe48beab7ca566731dc615f1",
+      "format": "PNG"
+    },
+    {
+      "path": "evidence/v5.2-photo-candidate/run-48837118890/03-mobile-390-case.png",
+      "sha256": "74e91e644d7e595e768ea14b99778139ccf021b0bcf4da286470be8d40a8486b",
+      "source_commit": "d8263164d82a19a9fe48beab7ca566731dc615f1",
+      "format": "PNG"
+    },
+    {
+      "path": "evidence/v5.2-photo-candidate/run-48837118890/07-vin-located.png",
+      "sha256": "6f0491a2f006ff83f1bd264f148d8215b325f81879ba5253de9fe257d8bf16c7",
+      "source_commit": "d8263164d82a19a9fe48beab7ca566731dc615f1",
+      "format": "PNG"
+    }
+  ],
+  "decision": "PASS",
+  "reviewer_identity_note": "AI visual review only. This report does not represent independent human editorial review or formal product release approval."
+}

@@ -12,6 +12,7 @@
 | 跨境物流智能装车 | references/case-benchmarks/cross-border-loading/ | 11 项文章、复现、来源元数据、HTML 与 Node 源码已迁移并复验 | candidate；保留非便携 visualize: 引用、合成数据和未现场验证边界 |
 | Work 城市选址 / 工厂三维样板 | references/teaching-benchmarks/ | 41 项文章、写作方法、逐图策划、SVG、PDF 页面预览、实验与证据资产已迁移 | candidate；源 PR #4 仍为 Draft，34 条来源哈希声明不匹配当前文件，原文保留并单独报告 |
 | 旧 Harness 视觉决策与负面 RCA | references/legacy-decisions/、references/negative-cases/ | 第一批 6 项已完成物理迁移；清单记录源/目标 SHA-256 与迁移 Commit | 已迁移文件仅作历史参考，不直接成为 V1.0 活动规范 |
+| 旧 Harness PRD / 总体架构 / 治理提案 | references/legacy-design/fde-case-harness/ | 第四批 5 项历史设计文件已迁移并复验 | 产品身份和实现合同属于旧 Harness；PROPOSED 文档不升格为批准决策 |
 | Library 案例 ZIP | references/library-index/ | 先迁移包级 manifest 与 SHA-256，不复制整包 | 原件仍在 Library；只有通过逐项审计的内容才可提取 |
 | 外部动画 Skills | skills/external/ | 注册 upstream、commit、license 和用途，不默认复制代码 | 11 项 Skills 来自外部锁定包，按 MIT 许可与依赖边界逐项处理 |
 
@@ -49,5 +50,6 @@
 - [x] 第一批 6 项历史视觉决策与负面 RCA 已逐项迁移并复验。
 - [x] 第二批 11 项跨境物流智能装车候选资产已迁移并复验。
 - [x] 第三批 41 项 Work 教学样板、SVG 与 PDF 页面预览已迁移；发现并登记 34 条旧 provenance 哈希不匹配。
+- [x] 第四批 5 项旧 Harness PRD / 架构 / 治理参考已迁移，不作为新基线。
 - [ ] 其他视觉基准、Skills 和代码原语继续逐项审批与迁移。
 - [ ] Schema、Skills 活动注册表和目录结构按基线初始化。

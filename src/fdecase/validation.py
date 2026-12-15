@@ -13,7 +13,6 @@ from fdecase.models import (
     VisualPlanFile,
     load_yaml_model,
 )
-from fdecase.workspace import WorkspaceError
 
 
 def validate_workspace(workspace: Path, registry_path: Path) -> list[str]:

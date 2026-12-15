@@ -39,11 +39,20 @@ def _slug(value: str) -> str:
 
 def _check_content(root: Path, issues: list[QAIssue], checks: list[str]) -> set[str]:
     article = root / "article.md"
-    if not article.is_file() or not article.read_text(encoding="utf-8").strip():
+    if not article.is_file():
         issues.append(QAIssue("ERROR", "CONTENT_EMPTY", "article.md is missing or empty."))
         checks.append("Content structure: FAIL")
         return set()
-    source = article.read_text(encoding="utf-8")
+    try:
+        source = article.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as error:
+        issues.append(QAIssue("ERROR", "ARTICLE_UNREADABLE", f"article.md cannot be read: {error}"))
+        checks.append("Content structure: FAIL")
+        return set()
+    if not source.strip():
+        issues.append(QAIssue("ERROR", "CONTENT_EMPTY", "article.md is missing or empty."))
+        checks.append("Content structure: FAIL")
+        return set()
     content_without_fences = re.sub(r"```.*?```|~~~.*?~~~", "", source, flags=re.DOTALL)
     headings = re.findall(r"^(#{1,6})\s+(.+?)\s*$", content_without_fences, re.MULTILINE)
     if not headings or len(headings) == 0 or len([item for item in headings if len(item[0]) == 1]) != 1:
@@ -58,7 +67,7 @@ def _check_content(root: Path, issues: list[QAIssue], checks: list[str]) -> set[
             )
         previous = level
         anchors.add(_slug(label))
-    if re.search(r"章节标题|待补充|TODO|Lorem ipsum", source, re.IGNORECASE):
+    if re.search(r"章节标题|待补充|TODO|Lorem ipsum", content_without_fences, re.IGNORECASE):
         issues.append(QAIssue("WARNING", "CONTENT_PLACEHOLDER", "Article contains an editorial placeholder."))
     checks.append(f"Content structure: {len(headings)} headings checked")
     return anchors
@@ -244,7 +253,6 @@ def _check_deliverables(root: Path, issues: list[QAIssue], checks: list[str]) ->
         "editorial-plan.md",
         "visual-plan.yaml",
         "article.md",
-        "qa-report.md",
         "publication/html/index.html",
         "publication/pdf/article.pdf",
     )

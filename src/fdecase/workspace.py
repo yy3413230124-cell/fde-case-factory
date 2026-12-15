@@ -246,7 +246,7 @@ def create_workspace(root: Path, case_id: str, title: str, case_type: str) -> Pa
     if template_path.is_file():
         editorial_template = template_path.read_text(encoding="utf-8")
     else:
-        editorial_template = "# 文章策划\\n\\n> 待完成阶段 02：文章策划与内容架构。\\n"
+        editorial_template = "# 文章策划\n\n> 待完成阶段 02：文章策划与内容架构。\n"
     atomic_write(root / "editorial-plan.md", editorial_template)
     atomic_write(root / "visual-plan.yaml", dump_yaml(visual_plan))
     atomic_write(root / "article.md", f"# {title}\n\n> 正文待生产。\n")

@@ -1,0 +1,74 @@
+@page {
+  size: A4;
+  margin: 18mm 18mm 20mm;
+}
+@media print {
+  :root { color-scheme: light; }
+  html, body { background: #fff !important; }
+  body { color: #172334; font-size: 10.5pt; line-height: 1.62; }
+  .site-header { height: auto; padding: 0 0 8mm; border-bottom: 1px solid #dce2e9; }
+  .header-context { display: inline; }
+  .page-shell { padding: 0; }
+  .article {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .article-header { margin: 0 0 8mm; padding: 0 0 5mm; }
+  .article-body h1 { font-size: 25pt; }
+  .article-body h2 {
+    margin: 13mm 0 5mm;
+    padding-top: 0;
+    font-size: 17pt;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .article-body h3, .article-body h4 { break-after: avoid; page-break-after: avoid; }
+  .article-body p, .article-body li { orphans: 3; widows: 3; }
+  .article-figure, .article-body blockquote, .article-body table, .article-body pre {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .article-figure { margin: 7mm auto; }
+  .article-figure img { max-height: 220mm; border-radius: 0; }
+  .article-figure figcaption { font-size: 8.5pt; }
+  .article-body table { font-size: 8.5pt; }
+  .article-body th, .article-body td { padding: 2.2mm; }
+  .article-body pre {
+    padding: 4mm;
+    color: #172334;
+    background: #f2f4f7 !important;
+    font-size: 8pt;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .article-body pre code { color: #172334; }
+  .article-body a { color: inherit; text-decoration: none; }
+  .article-footer { margin-top: 12mm; }
+  .print-cover {
+    display: flex;
+    min-height: 245mm;
+    flex-direction: column;
+    justify-content: center;
+    padding: 22mm 16mm;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-kicker { color: #315c91; font-size: 9pt; font-weight: 800; letter-spacing: .2em; }
+  .print-cover h1 {
+    max-width: 155mm;
+    margin: 20mm 0 8mm;
+    color: #172334;
+    font-size: 34pt;
+    line-height: 1.2;
+    letter-spacing: -.03em;
+  }
+  .cover-subtitle { max-width: 140mm; color: #596a80; font-size: 14pt; line-height: 1.6; }
+  .cover-rule { width: 35mm; height: 1.2mm; margin: 22mm 0 8mm; background: #315c91; }
+  .cover-footer { color: #8a95a4; font-size: 9pt; letter-spacing: .12em; }
+  .image-viewer { display: none !important; }
+  .article-body img { max-width: 100% !important; }
+}

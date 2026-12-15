@@ -84,14 +84,14 @@ class EvidenceSource(ContractModel):
 class EvidenceClaim(ContractModel):
     id: str = Field(min_length=1)
     statement: str = Field(min_length=1)
-    sources: list[str] = Field(default_factory=list)
+    sources: list[str]
     status: FactStatus
 
 
 class EvidenceFile(ContractModel):
     schema_version: Literal[1]
-    sources: list[EvidenceSource] = Field(default_factory=list)
-    claims: list[EvidenceClaim] = Field(default_factory=list)
+    sources: list[EvidenceSource]
+    claims: list[EvidenceClaim]
 
     @model_validator(mode='after')
     def unique_ids(self) -> EvidenceFile:
@@ -115,8 +115,8 @@ class VisualItem(ContractModel):
     section: str = Field(min_length=1)
     type: VisualType
     purpose: str = Field(min_length=1)
-    source_claims: list[str] = Field(default_factory=list)
-    skill_route: list[str] = Field(default_factory=list)
+    source_claims: list[str]
+    skill_route: list[str]
     tool: str = Field(min_length=1)
     outputs: list[str] = Field(min_length=1)
     acceptance: list[str] = Field(min_length=1)
@@ -124,7 +124,7 @@ class VisualItem(ContractModel):
 
 class VisualPlanFile(ContractModel):
     schema_version: Literal[1]
-    visuals: list[VisualItem] = Field(default_factory=list)
+    visuals: list[VisualItem]
 
     @model_validator(mode='after')
     def unique_visual_ids(self) -> VisualPlanFile:
@@ -135,12 +135,12 @@ class VisualPlanFile(ContractModel):
 
 
 class StageState(ContractModel):
-    intake: str = 'not_started'
-    editorial: str = 'not_started'
-    visual_planning: str = 'not_started'
-    production: str = 'not_started'
-    publishing: str = 'not_started'
-    quality: str = 'not_started'
+    intake: str
+    editorial: str
+    visual_planning: str
+    production: str
+    publishing: str
+    quality: str
 
 
 class Checkpoint(ContractModel):

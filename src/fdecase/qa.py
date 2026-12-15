@@ -34,7 +34,8 @@ class QAResult:
 
 
 def _slug(value: str) -> str:
-    return re.sub(r"[^\w-]+", "-", value.strip().lower(), flags=re.UNICODE).strip("-") or "section"
+    slug = re.sub(r"[^\w-]+", "-", value.strip().lower(), flags=re.UNICODE)
+    return re.sub(r"-{2,}", "-", slug).strip("-") or "section"
 
 
 def _without_code_fences(source: str) -> str:

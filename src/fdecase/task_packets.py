@@ -56,6 +56,10 @@ def build_task_packet(
     effective_registry = registry_path or (
         Path(__file__).resolve().parents[2] / "configs" / "skill-registry.yaml"
     )
+    if not effective_registry.is_file():
+        effective_registry = (
+            Path(__file__).resolve().parent / "resources" / "configs" / "skill-registry.yaml"
+        )
     errors = validate_workspace(workspace, effective_registry)
     if errors:
         raise WorkspaceError("Task packet contract validation failed: " + "; ".join(errors))
@@ -87,11 +91,14 @@ def build_task_packet(
     sections.extend(f"- {item}" for item in task["outputs"])
 
     project_root = Path(__file__).resolve().parents[2]
+    skill_root = project_root / "skills"
+    if not skill_root.is_dir():
+        skill_root = Path(__file__).resolve().parent / "resources" / "skills"
     bundled_skills = []
     if stage in {"editorial", "production"}:
-        bundled_skills.append(project_root / "skills" / "fde-case-editor" / "SKILL.md")
+        bundled_skills.append(skill_root / "fde-case-editor" / "SKILL.md")
     if stage in {"visual_planning", "production"}:
-        bundled_skills.append(project_root / "skills" / "fde-visual-director" / "SKILL.md")
+        bundled_skills.append(skill_root / "fde-visual-director" / "SKILL.md")
     for skill_path in bundled_skills:
         if not skill_path.is_file():
             raise WorkspaceError(f"Bundled project Skill is missing: {skill_path}")

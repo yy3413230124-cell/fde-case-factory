@@ -81,7 +81,7 @@ def _markdown_renderer(workspace: Path, output_dir: Path) -> tuple[str, list[dic
     if default_image is not None:
         markdown.renderer.rules["image"] = render_image
     source = (workspace / "article.md").read_text(encoding="utf-8")
-    source = re.sub(r"^#\\s+.+?(?:\\n|$)", "", source, count=1)
+    source = re.sub(r"^#\s+.+?(?:\n|$)", "", source, count=1)
     return markdown.render(source), headings
 
 

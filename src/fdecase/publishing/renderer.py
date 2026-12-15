@@ -27,7 +27,8 @@ def _slugify(value: str) -> str:
 def _markdown_parser() -> MarkdownIt:
     parser = MarkdownIt("default", {"html": False, "typographer": True})
 
-    def add_heading_ids(tokens, _options, _env) -> None:
+    def add_heading_ids(state) -> None:
+        tokens = state.tokens
         seen: dict[str, int] = {}
         for index, token in enumerate(tokens):
             if token.type != "heading_open" or index + 1 >= len(tokens):

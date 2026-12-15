@@ -19,14 +19,38 @@ FDE Case Factory 产品需求与系统总体设计 V1.0
 
 Library 中的 02_交付方法论.pdf 是 FDE 岗位交付方法论资料，包含 Discover → Design → Deploy → Review 及客户成果相关主题；它不是 Case Factory 产品设计文档，也没有定义新系统的六阶段生产流程。
 
-## 本轮已检查的来源范围
+## 2026-12-15 全范围来源复核
 
-- GitHub 账号当前可访问的 9 个仓库及相关分支。
-- fde-case-harness 的 main、重要功能分支、备份分支和开放 PR。
-- fde-case-portfolio 的 main、backup/export 分支及 PR #4。
-- fde-vehicle-review 的 main、V5.1 R2 acceptance 分支及 V5.2 候选分支。
-- 当前 Project/Library 对产品需求、总体架构、六阶段流程、V2.1、V3 的检索。
-- 当前 ChatGPT Space 可列出的页面；未发现对应设计原件。
+本轮按可访问账号与项目资源重新执行来源检索，结果如下：
+
+### GitHub 仓库与分支
+
+账号当前可访问 9 个仓库。逐项检查了与 Factory 设计最相关的三个历史仓库的全部分支，并检查了新仓库的全部分支：
+
+- `fde-case-factory`：`main@a05dfa5166622b1485a914b6cfd527a589a975d6` 与 `audit/first-asset-migration-2026-12-15@0d0a5f134426fb63c3ae0942d8a447007b8016c3`。main 仅有 9 个文件，无 Factory PRD/总体设计原件；审计分支保存资产与审计资料，没有原始设计基线。
+- `fde-case-harness`：23 个可访问分支全部检查。各分支中能定位到的产品 PRD 均为 `docs/product/prd-v1.0.md`，没有发现名为或内容指向新 Factory 产品设计的另一份原件。
+- `fde-case-portfolio`：6 个可访问分支全部检查，没有产品需求或 Factory 总体设计原件。
+- `fde-vehicle-review`：10 个可访问分支全部检查，没有 Factory 产品需求或总体设计原件。
+- 其余 5 个仓库 `desktop-tutorial`、`123`、`agent_learning`、`liangguangnian-site`、`ai-pm-interview` 的默认分支均检查，没有发现匹配的设计文档路径。
+
+### Project / Library / Space
+
+- Library 当前可列出 177 条记录；对指定标题、PRD、总体设计、六阶段、Workspace/WorkflowRun Schema、CLI 等进行标题与内容检索，未发现 Factory V1.0 原件。
+- 当前 Project conversation 文件索引未提供对应原件；对 conversation 与 Library 的语义检索也未命中。
+- 当前账号可访问的 ChatGPT Space 列表为空，没有可继续检索的 Space 页面。
+
+### 唯一命中的旧 PRD 与架构
+
+在 `fde-case-harness main@107f47ece694fbdfbf925c4898046b2bbb89bd43` 中直接读取到：
+
+- `docs/product/prd-v1.0.md`，Git blob SHA `ddfb77ac5755d2ebf39d0547fb0dda5f9a7c13c0`，标题《FDE Case Harness 产品需求文档（PRD）》，产品名称和仓库均指向旧 Harness。
+- `docs/architecture/overall-architecture.md`，Git blob SHA `669ec20227505bab343a18639eb5cfa77ca018e4`，标题《FDE Case Harness 总体技术架构设计》，配套的是旧 Harness PRD。
+
+这两份原件已在 Batch 004 迁移为 `references/legacy-design/fde-case-harness/` 历史参考。它们不是《FDE Case Factory 产品需求与系统总体设计 V1.0》，不能通过改名、抽取相似原则或压缩旧阶段来冒充新基线。
+
+### 检索结论
+
+在当前可访问的 9 个 GitHub 仓库、相关历史仓库全部分支、其余仓库默认分支、177 条 Library 记录、Project 文件索引和可访问 Space 范围内，**仍未找到用户已确认的 Factory V1.0 原始设计文档**。这是一项明确的来源缺口，不是允许我们自行补写的设计空白。
 
 ## 对工程的影响
 
@@ -40,3 +64,38 @@ Library 中的 02_交付方法论.pdf 是 FDE 岗位交付方法论资料，包�
 ## 待补来源
 
 请将已确认的《FDE Case Factory 产品需求与系统总体设计 V1.0》原文件上传到本项目，或提供其 GitHub/Project 文件链接。收到后将按原件逐条核验、形成基线 Commit，并记录文档 SHA-256；不需要重新讨论已经确认的决策。
+
+
+## 进一步核验：旧 Harness V1.0 文件的身份
+
+已直接读取旧仓库 `fde-case-harness` 的 `main@107f47ece694fbdfbf925c4898046b2bbb89bd43` 中两份原件：
+
+- `docs/product/prd-v1.0.md`：标题为《FDE Case Harness 产品需求文档》，产品名称和仓库均指向 FDE Case Harness，更新时间 2026-12-11。
+- `docs/architecture/overall-architecture.md`：标题为《FDE Case Harness 总体技术架构设计》，文档状态为“架构基线 / 待实施评审”，关联旧 Harness PRD。
+
+这两份文件与新 Factory 方向存在可复用的共同原则，例如本地优先、Agent 无关、主 Agent 负责、Skills 按需调用、真实项目和浏览器证据、文章中心交付。但它们仍是旧 Harness 的设计原件，包含旧任务 DAG、旧状态目录、旧阶段/门禁和旧 Harness 产品边界。
+
+**裁决：它们是重要的历史设计参考，不是新《FDE Case Factory 产品需求与系统总体设计 V1.0》的等价原件。** 不得仅因名称相近或部分原则一致，就把它们重命名后作为新设计基线。
+
+此外，旧 `docs/architecture/multi-project-repository-governance-v1.md` 和 ADR-012 明确标记为 PROPOSED，不得当作已批准的 Factory 事实。
+
+## 基线恢复策略
+
+- 保留当前缺口，不生成一份“推测版 V1.0”来填空。
+- 可审计、可迁移历史资产继续推进。
+- 新系统目录、六阶段、Workspace/Run 状态模型和 CLI 命令合同，在原件找到并形成基线 Commit 前保持 BLOCKED。
+- 找到原件后，先做版本、来源、SHA-256 和决策一致性核验；只有原件确认为用户已批准版本，才允许冻结为新仓库的正式设计基线。
+
+
+## 历史设计参考的迁移状态
+
+旧 Harness 的 PRD、总体架构、Greenfield 试生产文档、2+N 治理提案和 ADR-012 已迁移至 `references/legacy-design/fde-case-harness/`，并登记在 `docs/audit/asset-manifest.json`。这只是为了保留可审计的历史设计依据，不改变它们的产品身份和批准状态。
+
+尤其是旧 PRD/总体架构的部分原则与新方向相似，但不构成新 Factory 设计原件；旧 2+N 治理仍为 PROPOSED。新基线缺口继续保持 BLOCKED。
+
+
+## Skills 与规范迁移状态
+
+旧 Harness 的 21 个本地 Skills、注册表、外部 Skill 来源清单、真实性/执行/安全政策和历史制作规范已迁移到 `references/legacy-skills/` 与 `references/legacy-standards/`。能力审计见 `docs/audit/skills-inventory.md`。
+
+这些资产已经保留，但**新 Factory 活动 Skill 注册表尚未建立**。在 V1.0 设计原件找到之前，不把旧 Skill 路径、Schema、依赖、P0/P1 优先级、G0–G10、20-task DAG 或旧 CLI 路径复制为新合同。

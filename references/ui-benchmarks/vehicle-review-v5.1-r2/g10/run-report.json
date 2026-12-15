@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0.0",
+  "gate": "Vehicle Review G10 SQLite Persistence",
+  "started_at": "2026-12-11T11:50:07+00:00",
+  "status": "PASS",
+  "source_commit": "2d869ced99608ef3374272002c822e2708d47b80",
+  "expected_source_fingerprint": "2c655b98209055d5d2c026f326ef4068c98f4ae279e9d47f92a4d49f06ca3ce9",
+  "errors": [],
+  "checks": {
+    "source_fingerprint_matches_g9": true,
+    "process_a_started_and_stopped": true,
+    "sqlite_and_api_match_before_restart": true,
+    "process_b_restarted_and_stopped": true,
+    "same_sqlite_path_reused": true,
+    "distinct_process_ids": true,
+    "approved_case_persisted": true,
+    "both_vin_values_persisted": true,
+    "exactly_five_audit_events_persisted": true,
+    "no_duplicate_intake_event": true,
+    "sqlite_integrity_ok_before_and_after": true,
+    "api_matches_sqlite_after_restart": true,
+    "logical_state_unchanged_across_restart": true
+  },
+  "evidence": {
+    "database": "evidence/v5.1-r2-g10/gha-48776689524-1/vehicle_review.sqlite3",
+    "server_logs": [
+      "server-before-restart.log",
+      "server-after-restart.log"
+    ],
+    "report": "evidence/v5.1-r2-g10/gha-48776689524-1/run-report.json"
+  },
+  "actual_source_fingerprint": "2c655b98209055d5d2c026f326ef4068c98f4ae279e9d47f92a4d49f06ca3ce9",
+  "process_a": {
+    "pid": 2291,
+    "url": "http://127.0.0.1:49477",
+    "database_path": "/home/runner/work/fde-vehicle-review/fde-vehicle-review/evidence/v5.1-r2-g10/gha-48776689524-1/vehicle_review.sqlite3",
+    "health": {
+      "status": "ok",
+      "service": "vehicle-review",
+      "storage": "sqlite"
+    },
+    "stop_signal": "SIGTERM",
+    "exit_code": -15
+  },
+  "api_before_restart": {
+    "case": {
+      "id": "REG-2026-1209-0842",
+      "vehicle_vin": "LVRH6P9Y6R0008421",
+      "certificate_vin": "LVRH6P9Y6R0008421",
+      "status": "approved"
+    },
+    "events": [
+      {
+        "id": 1,
+        "case_id": "REG-2026-1209-0842",
+        "action": "intake",
+        "actor": "受理系统",
+        "description": "已接收车辆登记材料，共 4 项，待人工审核。",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      },
+      {
+        "id": 2,
+        "case_id": "REG-2026-1209-0842",
+        "action": "return",
+        "actor": "审核专员",
+        "description": "审核退回补正：G10 persistence acceptance: verify VIN mismatch and request correction",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      },
+      {
+        "id": 3,
+        "case_id": "REG-2026-1209-0842",
+        "action": "resubmit",
+        "actor": "申请人",
+        "description": "申请人已提交补正材料：G10 persistence acceptance: corrected certificate VIN to match vehicle record",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      },
+      {
+        "id": 4,
+        "case_id": "REG-2026-1209-0842",
+        "action": "recheck",
+        "actor": "审核专员",
+        "description": "已复核：登记证书 VIN 与车辆识别代号一致。",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      },
+      {
+        "id": 5,
+        "case_id": "REG-2026-1209-0842",
+        "action": "approve",
+        "actor": "审核专员",
+        "description": "已通过全部材料一致性审核。",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      }
+    ]
+  },
+  "sqlite_before_restart": {
+    "integrity_check": "ok",
+    "case": {
+      "id": "REG-2026-1209-0842",
+      "vehicle_vin": "LVRH6P9Y6R0008421",
+      "certificate_vin": "LVRH6P9Y6R0008421",
+      "status": "approved"
+    },
+    "events": [
+      {
+        "id": 1,
+        "case_id": "REG-2026-1209-0842",
+        "action": "intake",
+        "actor": "受理系统",
+        "description": "已接收车辆登记材料，共 4 项，待人工审核。",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      },
+      {
+        "id": 2,
+        "case_id": "REG-2026-1209-0842",
+        "action": "return",
+        "actor": "审核专员",
+        "description": "审核退回补正：G10 persistence acceptance: verify VIN mismatch and request correction",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      },
+      {
+        "id": 3,
+        "case_id": "REG-2026-1209-0842",
+        "action": "resubmit",
+        "actor": "申请人",
+        "description": "申请人已提交补正材料：G10 persistence acceptance: corrected certificate VIN to match vehicle record",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      },
+      {
+        "id": 4,
+        "case_id": "REG-2026-1209-0842",
+        "action": "recheck",
+        "actor": "审核专员",
+        "description": "已复核：登记证书 VIN 与车辆识别代号一致。",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      },
+      {
+        "id": 5,
+        "case_id": "REG-2026-1209-0842",
+        "action": "approve",
+        "actor": "审核专员",
+        "description": "已通过全部材料一致性审核。",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      }
+    ],
+    "case_count": 1,
+    "event_count": 5
+  },
+  "sha256_before_restart": "d7851e08991c53f32fa86fcf58b18466a1eb25121112b06d7e6bb6d5688b052b",
+  "process_b": {
+    "pid": 2293,
+    "url": "http://127.0.0.1:46135",
+    "database_path": "/home/runner/work/fde-vehicle-review/fde-vehicle-review/evidence/v5.1-r2-g10/gha-48776689524-1/vehicle_review.sqlite3",
+    "health": {
+      "status": "ok",
+      "service": "vehicle-review",
+      "storage": "sqlite"
+    },
+    "stop_signal": "SIGTERM",
+    "exit_code": -15
+  },
+  "api_after_restart": {
+    "case": {
+      "id": "REG-2026-1209-0842",
+      "vehicle_vin": "LVRH6P9Y6R0008421",
+      "certificate_vin": "LVRH6P9Y6R0008421",
+      "status": "approved"
+    },
+    "events": [
+      {
+        "id": 1,
+        "case_id": "REG-2026-1209-0842",
+        "action": "intake",
+        "actor": "受理系统",
+        "description": "已接收车辆登记材料，共 4 项，待人工审核。",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      },
+      {
+        "id": 2,
+        "case_id": "REG-2026-1209-0842",
+        "action": "return",
+        "actor": "审核专员",
+        "description": "审核退回补正：G10 persistence acceptance: verify VIN mismatch and request correction",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      },
+      {
+        "id": 3,
+        "case_id": "REG-2026-1209-0842",
+        "action": "resubmit",
+        "actor": "申请人",
+        "description": "申请人已提交补正材料：G10 persistence acceptance: corrected certificate VIN to match vehicle record",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      },
+      {
+        "id": 4,
+        "case_id": "REG-2026-1209-0842",
+        "action": "recheck",
+        "actor": "审核专员",
+        "description": "已复核：登记证书 VIN 与车辆识别代号一致。",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      },
+      {
+        "id": 5,
+        "case_id": "REG-2026-1209-0842",
+        "action": "approve",
+        "actor": "审核专员",
+        "description": "已通过全部材料一致性审核。",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      }
+    ]
+  },
+  "sqlite_after_restart": {
+    "integrity_check": "ok",
+    "case": {
+      "id": "REG-2026-1209-0842",
+      "vehicle_vin": "LVRH6P9Y6R0008421",
+      "certificate_vin": "LVRH6P9Y6R0008421",
+      "status": "approved"
+    },
+    "events": [
+      {
+        "id": 1,
+        "case_id": "REG-2026-1209-0842",
+        "action": "intake",
+        "actor": "受理系统",
+        "description": "已接收车辆登记材料，共 4 项，待人工审核。",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      },
+      {
+        "id": 2,
+        "case_id": "REG-2026-1209-0842",
+        "action": "return",
+        "actor": "审核专员",
+        "description": "审核退回补正：G10 persistence acceptance: verify VIN mismatch and request correction",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      },
+      {
+        "id": 3,
+        "case_id": "REG-2026-1209-0842",
+        "action": "resubmit",
+        "actor": "申请人",
+        "description": "申请人已提交补正材料：G10 persistence acceptance: corrected certificate VIN to match vehicle record",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      },
+      {
+        "id": 4,
+        "case_id": "REG-2026-1209-0842",
+        "action": "recheck",
+        "actor": "审核专员",
+        "description": "已复核：登记证书 VIN 与车辆识别代号一致。",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      },
+      {
+        "id": 5,
+        "case_id": "REG-2026-1209-0842",
+        "action": "approve",
+        "actor": "审核专员",
+        "description": "已通过全部材料一致性审核。",
+        "created_at": "2026-12-11T11:50:08+00:00"
+      }
+    ],
+    "case_count": 1,
+    "event_count": 5
+  },
+  "sha256_after_restart": "d7851e08991c53f32fa86fcf58b18466a1eb25121112b06d7e6bb6d5688b052b",
+  "finished_at": "2026-12-11T11:50:09+00:00"
+}

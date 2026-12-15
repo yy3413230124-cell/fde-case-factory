@@ -1,0 +1,81 @@
+{
+  "article_inputs_sha256": {
+    "case/case-study.md": "7884db6390eb17c675485fa5f2077a2aa93754707ca79e2862b5581ad517f36d",
+    "case/index.html": "30b2e4cffc873964efa81b5d54c9cd72140f1ef55e5cc2d8da48c0f0d9b52691",
+    "evidence/v5.2-photo-candidate/run-48837118890/01-desktop-1600-case.png": "3210453ee17f8497ba9af095af9ec5c8a9eec469424decc7b773c6d8028e2742",
+    "evidence/v5.2-photo-candidate/run-48837118890/07-vin-located.png": "6f0491a2f006ff83f1bd264f148d8215b325f81879ba5253de9fe257d8bf16c7",
+    "case/assets/screenshots/detail-vin-compare.png": "9a1c63c768b2a271b1872c9138250fe044afc6b2931d2112b2edbd06ee9bb853",
+    "evidence/v5.2-photo-candidate/run-48837118890/05b-mobile-vin-located.png": "69758ef146b8a12f3dac0f17ad330d6bd998c3c6cf7cd37aefee6c9f5725b4a9",
+    "case/assets/02-vin-source-location.svg": "e792531d9ccb30fde54e548accddb2afa207389eeadbd7f6da573b63fb95a9e3",
+    "case/assets/01-review-workflow.svg": "8a3740233e4ffdfeb63b9d4e06fe13f392254e994f4b3e5056fc100ab82146b9",
+    "evidence/v5.2-photo-candidate/run-48837118890/09-returned.png": "80d874291ae7100def46e51e7418ea9af4a427a93e4666eaefd5ff6a3fda9dbf",
+    "evidence/v5.2-photo-candidate/run-48837118890/12-rechecked.png": "202822c14f73b224ed52311cca76f0f2bc5d33973499da80c3d9fa862c08f52a",
+    "evidence/v5.2-photo-candidate/run-48837118890/13-approved.png": "dbc75dd455dd93e138bc8507f244f47f2bd19d071cc66c5032be21bd7a3ea320",
+    "evidence/v5.2-photo-candidate/run-48837118890/14-audit-log-newest.png": "93765efab3a210b784e2241520a7d337efc22f97a1524dda680f0b9d5ce388a9",
+    "case/assets/03-system-architecture.svg": "3904a4b6588e989fc86d04a28a6dcc97ab137eeb678ad64aef174fcb68ae81f6"
+  },
+  "schema_version": "1.0.0",
+  "check_type": "automated_article_render_integrity",
+  "status": "PASS",
+  "scope_note": "Automated rendering and path integrity only; not an independent editorial or visual-quality sign-off.",
+  "branch": "work/v5.2-fde-article-20261212",
+  "commit": "48e579b58add1c4dd68b9f6d1ce5b3e6efe48564",
+  "browser": {
+    "chromium_version": "160.0.8195.19"
+  },
+  "article": "case/index.html",
+  "markdown_primary_article": "case/case-study.md",
+  "image_count": 11,
+  "figure_count": 11,
+  "svg_count": 3,
+  "checks": {
+    "exactly_one_h1": true,
+    "article_has_figures": true,
+    "article_has_images": true,
+    "all_images_have_alt": true,
+    "no_figure_captions": true,
+    "ten_fde_capabilities_mapped": true,
+    "article_fde_role_is_primary": true,
+    "no_reader_facing_image_credits": true,
+    "markdown_has_no_placeholder_code_delimiters": true,
+    "markdown_inline_code_is_balanced": true,
+    "markdown_image_count_matches_html": true,
+    "local_html_references_exist": true,
+    "manifest_primary_article_matches": true,
+    "manifest_artifacts_exist": true,
+    "svg_xml_parses": true,
+    "detail_crop_provenance_matches": true,
+    "desktop-1440_http_200": true,
+    "desktop-1440_all_images_loaded": true,
+    "desktop-1440_no_document_horizontal_overflow": true,
+    "desktop_h1_visible": true,
+    "mobile-390_http_200": true,
+    "mobile-390_all_images_loaded": true,
+    "mobile-390_no_document_horizontal_overflow": true,
+    "mobile_h1_visible": true,
+    "no_browser_console_errors": true
+  },
+  "screenshots": [
+    {
+      "path": "evidence/article-render/run-48963756240/desktop-1440.png",
+      "sha256": "c3f64f11a5f206170f8841958e07af814771830cd4917a55e8834f6a1c8774a1",
+      "bytes": 6772275,
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "device_scale_factor": 2
+      }
+    },
+    {
+      "path": "evidence/article-render/run-48963756240/mobile-390.png",
+      "sha256": "62c082c64d0798aeff487d2f8a49f941f78f8fae0eaec8991aad3ae010f6460c",
+      "bytes": 6419342,
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "device_scale_factor": 3
+      }
+    }
+  ],
+  "errors": []
+}

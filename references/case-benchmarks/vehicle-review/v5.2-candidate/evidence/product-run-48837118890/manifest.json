@@ -1,0 +1,383 @@
+{
+  "started_at": "2026-12-11T17:31:52.445291+00:00",
+  "revision": "V5.2 real-photo hero candidate",
+  "source_commit": "d8263164d82a19a9fe48beab7ca566731dc615f1",
+  "source_fingerprint": "fe708788630d9b3bb2da33764f880a6dea8f6ab24f278580dd6a8fec8c410fd0",
+  "navigation_mode": "DIRECT_URL",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "python": "3.12.16",
+  "playwright": "1.66.0",
+  "screenshots": [
+    {
+      "path": "01-desktop-1600-case.png",
+      "step": "open_case_and_detect_conflict",
+      "captured_at": "2026-12-11T17:31:55.242082+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        5034
+      ],
+      "full_page": true,
+      "sha256": "3210453ee17f8497ba9af095af9ec5c8a9eec469424decc7b773c6d8028e2742"
+    },
+    {
+      "path": "01a-vehicle-hero-1600.png",
+      "step": "vehicle_hero_real_photo",
+      "captured_at": "2026-12-11T17:31:56.227357+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "8685ba261217820352c6cf507133b3fbe22673ca63dd2fe17dd0190e89865127"
+    },
+    {
+      "path": "02-responsive-1280.png",
+      "step": "responsive_initial",
+      "captured_at": "2026-12-11T17:31:58.167977+00:00",
+      "width_css": 1280,
+      "height_css": 900,
+      "dpr": 3,
+      "pixels": [
+        3840,
+        5565
+      ],
+      "full_page": true,
+      "sha256": "cff26842f66f25df3daaf011d871192e7734206a23b2a62a9a5eae67e2c3df6d"
+    },
+    {
+      "path": "02-responsive-900.png",
+      "step": "responsive_initial",
+      "captured_at": "2026-12-11T17:31:59.857938+00:00",
+      "width_css": 900,
+      "height_css": 900,
+      "dpr": 3,
+      "pixels": [
+        2700,
+        7908
+      ],
+      "full_page": true,
+      "sha256": "1590c570d6cab037f1093112f5e4a3c8dd2b0faefa3bf5a78e739808f7ba4711"
+    },
+    {
+      "path": "03-mobile-390-case.png",
+      "step": "responsive_initial",
+      "captured_at": "2026-12-11T17:32:01.134785+00:00",
+      "width_css": 390,
+      "height_css": 844,
+      "dpr": 3,
+      "pixels": [
+        1170,
+        7608
+      ],
+      "full_page": true,
+      "sha256": "74e91e644d7e595e768ea14b99778139ccf021b0bcf4da286470be8d40a8486b"
+    },
+    {
+      "path": "04-mobile-pdf-200-panned.png",
+      "step": "mobile_pdf_independent_pan",
+      "captured_at": "2026-12-11T17:32:02.818897+00:00",
+      "width_css": 390,
+      "height_css": 844,
+      "dpr": 3,
+      "pixels": [
+        1170,
+        2532
+      ],
+      "full_page": false,
+      "sha256": "0fb3711216ac4f55042a34143071851f609a508b13321d1592b612891a209eb3"
+    },
+    {
+      "path": "05-mobile-pdf-expanded.png",
+      "step": "mobile_pdf_expanded",
+      "captured_at": "2026-12-11T17:32:03.059814+00:00",
+      "width_css": 390,
+      "height_css": 844,
+      "dpr": 3,
+      "pixels": [
+        1170,
+        2532
+      ],
+      "full_page": false,
+      "sha256": "dccf83749c40b79aacf7a9551bfe4b983f19b8c1280074b711d88d7a5105c477"
+    },
+    {
+      "path": "05b-mobile-vin-located.png",
+      "step": "mobile_locate_source",
+      "captured_at": "2026-12-11T17:32:03.506061+00:00",
+      "width_css": 390,
+      "height_css": 844,
+      "dpr": 3,
+      "pixels": [
+        1170,
+        2532
+      ],
+      "full_page": false,
+      "sha256": "69758ef146b8a12f3dac0f17ad330d6bd998c3c6cf7cd37aefee6c9f5725b4a9"
+    },
+    {
+      "path": "06-desktop-pdf-page-2.png",
+      "step": "registration_pdf_next_page",
+      "captured_at": "2026-12-11T17:32:04.301795+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "67f6c0e3d141e3745751a119526be2a7e7d2e570dd3567f66663a6f74d3bc9c3"
+    },
+    {
+      "path": "07-vin-located.png",
+      "step": "locate_source",
+      "captured_at": "2026-12-11T17:32:05.465304+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "6f0491a2f006ff83f1bd264f148d8215b325f81879ba5253de9fe257d8bf16c7"
+    },
+    {
+      "path": "08-return-dialog.png",
+      "step": "enter_correction_reason",
+      "captured_at": "2026-12-11T17:32:06.974793+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "1f1aed17a0b0299fc6ad9027d3ca599660b2bbe3059d54a4f7e7be15f64cc49c"
+    },
+    {
+      "path": "09-returned.png",
+      "step": "return_for_correction",
+      "captured_at": "2026-12-11T17:32:07.804053+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "80d874291ae7100def46e51e7418ea9af4a427a93e4666eaefd5ff6a3fda9dbf"
+    },
+    {
+      "path": "10-correction-dialog.png",
+      "step": "fill_corrected_vin",
+      "captured_at": "2026-12-11T17:32:09.213960+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "0337c65238a8c9bedd7d152807c28e520503995366a0e28d086086339d02cf08"
+    },
+    {
+      "path": "11-resubmitted.png",
+      "step": "resubmit_correction",
+      "captured_at": "2026-12-11T17:32:10.100798+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "a0f8df97f5da85ffd72563341ec911c636eeb7e55527ec727e64567fed6a0c9e"
+    },
+    {
+      "path": "12-rechecked.png",
+      "step": "recheck",
+      "captured_at": "2026-12-11T17:32:10.768443+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "202822c14f73b224ed52311cca76f0f2bc5d33973499da80c3d9fa862c08f52a"
+    },
+    {
+      "path": "13-approved.png",
+      "step": "approve",
+      "captured_at": "2026-12-11T17:32:11.391893+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "dbc75dd455dd93e138bc8507f244f47f2bd19d071cc66c5032be21bd7a3ea320"
+    },
+    {
+      "path": "14-audit-log-newest.png",
+      "step": "review_latest_audit_events",
+      "captured_at": "2026-12-11T17:32:14.854137+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "93765efab3a210b784e2241520a7d337efc22f97a1524dda680f0b9d5ce388a9"
+    },
+    {
+      "path": "15-audit-log-earliest.png",
+      "step": "review_earliest_audit_events",
+      "captured_at": "2026-12-11T17:32:15.294682+00:00",
+      "width_css": 1600,
+      "height_css": 1000,
+      "dpr": 3,
+      "pixels": [
+        4800,
+        3000
+      ],
+      "full_page": false,
+      "sha256": "8aeafe23f1a31b6e86fbf9f4bbb89af5bdeab89e911bb46f23263d273468f344"
+    }
+  ],
+  "url": "http://127.0.0.1:50895/",
+  "health": {
+    "status": "ok",
+    "service": "vehicle-review",
+    "storage": "sqlite"
+  },
+  "cjk_font": "WenQuanYi Zen Hei,文泉驛正黑,文泉驿正黑",
+  "browser": "Chromium",
+  "browser_version": "160.0.8195.19",
+  "hero_photo": {
+    "asset": "/static/assets/vehicle-onyx-photo.jpg",
+    "natural_width": 3918,
+    "natural_height": 2939,
+    "alt": "黑色 Genesis Electrified G80 纯电动轿车外观参考照片",
+    "attribution_visible": true,
+    "license": "CC BY-SA 4.0",
+    "desktop_object_fit": "cover",
+    "mobile_object_fit": "contain"
+  },
+  "mobile_200_percent": {
+    "before": {
+      "x": 75,
+      "y": 0,
+      "scrollWidth": 704,
+      "scrollHeight": 989,
+      "clientWidth": 364,
+      "clientHeight": 591,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    "after_horizontal_input": {
+      "x": 250,
+      "y": 0,
+      "scrollWidth": 704,
+      "scrollHeight": 989,
+      "clientWidth": 364,
+      "clientHeight": 591,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    "after_vertical_input": {
+      "x": 250,
+      "y": 160,
+      "scrollWidth": 704,
+      "scrollHeight": 989,
+      "clientWidth": 364,
+      "clientHeight": 591,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    "after_horizontal_touch_swipe": {
+      "x": 155,
+      "y": 160,
+      "scrollWidth": 704,
+      "scrollHeight": 989,
+      "clientWidth": 364,
+      "clientHeight": 591,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    },
+    "after_vertical_touch_swipe": {
+      "x": 155,
+      "y": 65,
+      "scrollWidth": 704,
+      "scrollHeight": 989,
+      "clientWidth": 364,
+      "clientHeight": 591,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    }
+  },
+  "mobile_located_vin": {
+    "zoom": "200%",
+    "visible_css_bounds": {
+      "left": 80.03697478991597,
+      "top": 472.9971422209026,
+      "right": 312.49411764705883,
+      "bottom": 489.40583479092976
+    },
+    "source_page": 1
+  },
+  "downloads": [
+    {
+      "path": "registration-before.pdf",
+      "download_name": "registration-REG-2026-1209-0842.pdf",
+      "pages": 2,
+      "expected_vin_in_pdf": "LVRH6P9Y6R0008427",
+      "vin_box_on_page_one": [
+        0.41008403361344536,
+        0.38004750593824227,
+        0.7529411764705882,
+        0.39714963645663226
+      ],
+      "sha256": "e07b7bcb99057176cac8315455869ff55799f8cd3112f8690752dc2944d69c41"
+    },
+    {
+      "path": "registration-after.pdf",
+      "download_name": "registration-REG-2026-1209-0842.pdf",
+      "pages": 2,
+      "expected_vin_in_pdf": "LVRH6P9Y6R0008421",
+      "vin_box_on_page_one": [
+        0.41008403361344536,
+        0.38004750593824227,
+        0.7529411764705882,
+        0.39714963645663226
+      ],
+      "sha256": "a7ec251fbf4ffbda43b0dfeccb6aece4155801df03447e1e4611f3ea82edf719"
+    }
+  ],
+  "approval": {
+    "ready_controls": 1,
+    "browser_requests": 1,
+    "sqlite_approval_events": 1
+  },
+  "browser_errors": [],
+  "failed_requests": [],
+  "bad_http_responses": [],
+  "status": "PASS",
+  "finished_at": "2026-12-11T17:32:15.881694+00:00"
+}

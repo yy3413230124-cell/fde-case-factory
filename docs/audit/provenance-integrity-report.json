@@ -1,0 +1,365 @@
+{
+  "report_version": "1.2",
+  "source_repository": "yy3413230124-cell/fde-case-portfolio",
+  "source_branch": "work-teaching-benchmarks",
+  "source_commit": "b53310434ca0d75461b51c1b79a12b9ff3ce1e66",
+  "destination_repository": "yy3413230124-cell/fde-case-factory",
+  "destination_branch": "audit/first-asset-migration-2026-12-15",
+  "verified_at_destination_commit": "138c248ca680b8183ad6d5c1b0b2048aa136c376",
+  "method": "For all 153 migration records, source and destination Git tree blob SHAs and byte lengths were compared with the manifest. Raw source bytes were fetched as base64 and SHA-256 was recomputed from the decoded bytes using the complete standard 64-round-constant algorithm; the abc and quick-brown-fox test vectors passed. The 34 embedded city/factory provenance fileSha256 claims were individually checked against the recomputed source-byte hashes.",
+  "summary": {
+    "checked": 34,
+    "match": 34,
+    "mismatch": 0
+  },
+  "migration_integrity": {
+    "assets_checked": 153,
+    "source_blob_matches": 153,
+    "destination_blob_matches": 153,
+    "source_destination_sha256_matches": 153,
+    "byte_size_matches": 153
+  },
+  "files": [
+    {
+      "source_manifest": "city/provenance.json",
+      "source_path": "work-benchmarks/city/article.md",
+      "target_path": "references/teaching-benchmarks/city/article.md",
+      "claimed_sha256": "4e44d699b33df4427119ee62d3bfa001258a95666ce5191779da52037e4d2fb6",
+      "recomputed_sha256": "4e44d699b33df4427119ee62d3bfa001258a95666ce5191779da52037e4d2fb6",
+      "source_git_blob_sha": "e6699d6ab7790fb2371bc4c36853363e987e4c1a",
+      "target_git_blob_sha": "e6699d6ab7790fb2371bc4c36853363e987e4c1a",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "city/provenance.json",
+      "source_path": "work-benchmarks/city/guide/editorial.md",
+      "target_path": "references/teaching-benchmarks/city/guide/editorial.md",
+      "claimed_sha256": "8da1b73092ed3483c798726f761e27e790605207d6181a2cb04f6e58d4aabad1",
+      "recomputed_sha256": "8da1b73092ed3483c798726f761e27e790605207d6181a2cb04f6e58d4aabad1",
+      "source_git_blob_sha": "e33a87bf7fe918ad0110637b2860a19336903368",
+      "target_git_blob_sha": "e33a87bf7fe918ad0110637b2860a19336903368",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "city/provenance.json",
+      "source_path": "work-benchmarks/city/guide/figure-plan.md",
+      "target_path": "references/teaching-benchmarks/city/guide/figure-plan.md",
+      "claimed_sha256": "84873741cadc187b95dc14d656e320755c1d36461a9d428f1e54a7f0846f354d",
+      "recomputed_sha256": "84873741cadc187b95dc14d656e320755c1d36461a9d428f1e54a7f0846f354d",
+      "source_git_blob_sha": "8e533275f0738a8f236e4c809a9c776dc57f0ec2",
+      "target_git_blob_sha": "8e533275f0738a8f236e4c809a9c776dc57f0ec2",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "city/provenance.json",
+      "source_path": "work-benchmarks/city/kit/data/LICENSE.md",
+      "target_path": "references/teaching-benchmarks/city/kit/data/LICENSE.md",
+      "claimed_sha256": "124a4a0a68d63644d63e99ad2e28ad64f5e370c98d594c652b8a522cc81bf24a",
+      "recomputed_sha256": "124a4a0a68d63644d63e99ad2e28ad64f5e370c98d594c652b8a522cc81bf24a",
+      "source_git_blob_sha": "90096acaaea642d35caed110603f7bee51d83e86",
+      "target_git_blob_sha": "90096acaaea642d35caed110603f7bee51d83e86",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "city/provenance.json",
+      "source_path": "work-benchmarks/city/lab/cost-scan.mjs",
+      "target_path": "references/teaching-benchmarks/city/lab/cost-scan.mjs",
+      "claimed_sha256": "9ff054821841c815a6499d31fcc47e0112522e2a26f6b64d0484e7da141ffe8d",
+      "recomputed_sha256": "9ff054821841c815a6499d31fcc47e0112522e2a26f6b64d0484e7da141ffe8d",
+      "source_git_blob_sha": "7f9773f63abb15ca0ff8dcbd8ab9b3530fa94813",
+      "target_git_blob_sha": "7f9773f63abb15ca0ff8dcbd8ab9b3530fa94813",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "city/provenance.json",
+      "source_path": "work-benchmarks/city/pdf-page-01.jpg",
+      "target_path": "references/teaching-benchmarks/city/pdf-page-01.jpg",
+      "claimed_sha256": "9e28f290ba205927045abbb8c5ee3c13f6402ee7ef3366531857732107afd8fe",
+      "recomputed_sha256": "9e28f290ba205927045abbb8c5ee3c13f6402ee7ef3366531857732107afd8fe",
+      "source_git_blob_sha": "befd30d7a95cbdcb551ff06673ce4a6d6548908a",
+      "target_git_blob_sha": "befd30d7a95cbdcb551ff06673ce4a6d6548908a",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "city/provenance.json",
+      "source_path": "work-benchmarks/city/pdf-page-04.jpg",
+      "target_path": "references/teaching-benchmarks/city/pdf-page-04.jpg",
+      "claimed_sha256": "4daf114fffc5fb36a22d0f47a8f1dbcc1dcb13b265e3608b640bc7a3f4b4d742",
+      "recomputed_sha256": "4daf114fffc5fb36a22d0f47a8f1dbcc1dcb13b265e3608b640bc7a3f4b4d742",
+      "source_git_blob_sha": "c7b6feb56184f8b7ff92d8ca6b723ac900c2fcaa",
+      "target_git_blob_sha": "c7b6feb56184f8b7ff92d8ca6b723ac900c2fcaa",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "city/provenance.json",
+      "source_path": "work-benchmarks/city/pdf-page-05.jpg",
+      "target_path": "references/teaching-benchmarks/city/pdf-page-05.jpg",
+      "claimed_sha256": "c68da306cc9e461c1087e19a1ba5ebe490c61fb6f4b25c74ac87982473acc13f",
+      "recomputed_sha256": "c68da306cc9e461c1087e19a1ba5ebe490c61fb6f4b25c74ac87982473acc13f",
+      "source_git_blob_sha": "3298b89fb4d98e53d34ac6d3fe380798c6cae747",
+      "target_git_blob_sha": "3298b89fb4d98e53d34ac6d3fe380798c6cae747",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "city/provenance.json",
+      "source_path": "work-benchmarks/city/pdf-page-09.jpg",
+      "target_path": "references/teaching-benchmarks/city/pdf-page-09.jpg",
+      "claimed_sha256": "1dd61f51ceb5e4f0161cbc92895eec6ce10bf78dd47e311fc9eb3f4cbd51cb40",
+      "recomputed_sha256": "1dd61f51ceb5e4f0161cbc92895eec6ce10bf78dd47e311fc9eb3f4cbd51cb40",
+      "source_git_blob_sha": "bf0b5a1a0b98da6256afae4220d78eb037290997",
+      "target_git_blob_sha": "bf0b5a1a0b98da6256afae4220d78eb037290997",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "city/provenance.json",
+      "source_path": "work-benchmarks/city/pdf-page-16.jpg",
+      "target_path": "references/teaching-benchmarks/city/pdf-page-16.jpg",
+      "claimed_sha256": "210e20d6c3b9d639f9c5cc53412ab83235c9a03a4e9b0df399a246ce04144d47",
+      "recomputed_sha256": "210e20d6c3b9d639f9c5cc53412ab83235c9a03a4e9b0df399a246ce04144d47",
+      "source_git_blob_sha": "1d0714d497e869f54adcf2c52a2fdbdc4889b88f",
+      "target_git_blob_sha": "1d0714d497e869f54adcf2c52a2fdbdc4889b88f",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "city/provenance.json",
+      "source_path": "work-benchmarks/city/pdf-page-24.jpg",
+      "target_path": "references/teaching-benchmarks/city/pdf-page-24.jpg",
+      "claimed_sha256": "6f81b82a4ae829129bcb09fc318a36c2a2d5030ddf03dbc1f86463b3d37e3aaf",
+      "recomputed_sha256": "6f81b82a4ae829129bcb09fc318a36c2a2d5030ddf03dbc1f86463b3d37e3aaf",
+      "source_git_blob_sha": "10fcbd0e2e0044900bb8bb3fed80262967bfdc87",
+      "target_git_blob_sha": "10fcbd0e2e0044900bb8bb3fed80262967bfdc87",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "city/provenance.json",
+      "source_path": "work-benchmarks/city/plates/05-overlap.svg",
+      "target_path": "references/teaching-benchmarks/city/plates/05-overlap.svg",
+      "claimed_sha256": "1a20e15fd65836aff116ad3cbe9f4a46dab1232c8dc2b33754c3e53a2a3e059d",
+      "recomputed_sha256": "1a20e15fd65836aff116ad3cbe9f4a46dab1232c8dc2b33754c3e53a2a3e059d",
+      "source_git_blob_sha": "6496ac918489866efe1e07924e300f542ecb4088",
+      "target_git_blob_sha": "6496ac918489866efe1e07924e300f542ecb4088",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "city/provenance.json",
+      "source_path": "work-benchmarks/city/plates/09-score.svg",
+      "target_path": "references/teaching-benchmarks/city/plates/09-score.svg",
+      "claimed_sha256": "6409adb0442df9b9cc227a813913b12df6066a05b5bacc7015b6c355c31ea717",
+      "recomputed_sha256": "6409adb0442df9b9cc227a813913b12df6066a05b5bacc7015b6c355c31ea717",
+      "source_git_blob_sha": "6b831dcb0a3d92ab93b1cd6bcf18b58aed9d53d3",
+      "target_git_blob_sha": "6b831dcb0a3d92ab93b1cd6bcf18b58aed9d53d3",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "city/provenance.json",
+      "source_path": "work-benchmarks/city/proof/reader-check.json",
+      "target_path": "references/teaching-benchmarks/city/proof/reader-check.json",
+      "claimed_sha256": "f5fcd5114eae807e7331dfa6dcd89cbbe24875e7a417d8a3dfcf231fdfedbbe9",
+      "recomputed_sha256": "f5fcd5114eae807e7331dfa6dcd89cbbe24875e7a417d8a3dfcf231fdfedbbe9",
+      "source_git_blob_sha": "f82a64ec685134b4d21919bf3b1c005925964d86",
+      "target_git_blob_sha": "f82a64ec685134b4d21919bf3b1c005925964d86",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "city/provenance.json",
+      "source_path": "work-benchmarks/city/proof/runs.json",
+      "target_path": "references/teaching-benchmarks/city/proof/runs.json",
+      "claimed_sha256": "74de88958f0b1171073d8f116dc24d83376ca8e42122034a8942b6f899136a24",
+      "recomputed_sha256": "74de88958f0b1171073d8f116dc24d83376ca8e42122034a8942b6f899136a24",
+      "source_git_blob_sha": "ecd09b68c2f11f8e314cc4a692325426b2433f99",
+      "target_git_blob_sha": "ecd09b68c2f11f8e314cc4a692325426b2433f99",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/article.md",
+      "target_path": "references/teaching-benchmarks/factory/article.md",
+      "claimed_sha256": "f689c3f3199cb4d9efa24a3cbff6bcfedb9acc5d68d57623baaa1ff9b141a01e",
+      "recomputed_sha256": "f689c3f3199cb4d9efa24a3cbff6bcfedb9acc5d68d57623baaa1ff9b141a01e",
+      "source_git_blob_sha": "4842d780c9aab9f2109a94e5019eba0ffbdea71b",
+      "target_git_blob_sha": "4842d780c9aab9f2109a94e5019eba0ffbdea71b",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/guide/editorial.md",
+      "target_path": "references/teaching-benchmarks/factory/guide/editorial.md",
+      "claimed_sha256": "445c8eb895a2ad99b5cbfc0f99ef247e81f98cfed7d17bcab1393a92fe237b86",
+      "recomputed_sha256": "445c8eb895a2ad99b5cbfc0f99ef247e81f98cfed7d17bcab1393a92fe237b86",
+      "source_git_blob_sha": "598f917ffd3b2adf45286f799ae837149d21b081",
+      "target_git_blob_sha": "598f917ffd3b2adf45286f799ae837149d21b081",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/guide/figure-plan.md",
+      "target_path": "references/teaching-benchmarks/factory/guide/figure-plan.md",
+      "claimed_sha256": "59c9563885d8fa3cd89e756d27838db192efee8d50e6edb951dd79550939587e",
+      "recomputed_sha256": "59c9563885d8fa3cd89e756d27838db192efee8d50e6edb951dd79550939587e",
+      "source_git_blob_sha": "2222575a60607a7baad6b9da040f5176b1097c4d",
+      "target_git_blob_sha": "2222575a60607a7baad6b9da040f5176b1097c4d",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/lab/shift-check.mjs",
+      "target_path": "references/teaching-benchmarks/factory/lab/shift-check.mjs",
+      "claimed_sha256": "b3e7752b7d2a88907c7299bcc8fa01378041bf5f92e76addd7fe497ad3718766",
+      "recomputed_sha256": "b3e7752b7d2a88907c7299bcc8fa01378041bf5f92e76addd7fe497ad3718766",
+      "source_git_blob_sha": "c7f04e1952b8d46d32d04f774548209006f69f91",
+      "target_git_blob_sha": "c7f04e1952b8d46d32d04f774548209006f69f91",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/pdf-page-01.jpg",
+      "target_path": "references/teaching-benchmarks/factory/pdf-page-01.jpg",
+      "claimed_sha256": "fad2445199cb442ba0fb081148ed357782d04a0a0bea78ec74d3ff8cf2bf7e29",
+      "recomputed_sha256": "fad2445199cb442ba0fb081148ed357782d04a0a0bea78ec74d3ff8cf2bf7e29",
+      "source_git_blob_sha": "1293fa5be8d3120694cbeb05d34d1055bcc022a3",
+      "target_git_blob_sha": "1293fa5be8d3120694cbeb05d34d1055bcc022a3",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/pdf-page-03.jpg",
+      "target_path": "references/teaching-benchmarks/factory/pdf-page-03.jpg",
+      "claimed_sha256": "daaeb86b6929cf879c51c5ddcbd438b548ae015e2889272532286029835e2dd5",
+      "recomputed_sha256": "daaeb86b6929cf879c51c5ddcbd438b548ae015e2889272532286029835e2dd5",
+      "source_git_blob_sha": "286188abba77f95b95398e75bd3f12b474df928e",
+      "target_git_blob_sha": "286188abba77f95b95398e75bd3f12b474df928e",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/pdf-page-10.jpg",
+      "target_path": "references/teaching-benchmarks/factory/pdf-page-10.jpg",
+      "claimed_sha256": "91f1aafba71b434fe3ff08f2729c84f02c866998136bc691ed7509e22c109a4b",
+      "recomputed_sha256": "91f1aafba71b434fe3ff08f2729c84f02c866998136bc691ed7509e22c109a4b",
+      "source_git_blob_sha": "547023c4be0d68ed6b25f20262dc213e1c84b14a",
+      "target_git_blob_sha": "547023c4be0d68ed6b25f20262dc213e1c84b14a",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/pdf-page-17.jpg",
+      "target_path": "references/teaching-benchmarks/factory/pdf-page-17.jpg",
+      "claimed_sha256": "44e38adc4bfcc75bf0ac6dd571648b44d9b4a98579b1e5ccd57befcfabd632fa",
+      "recomputed_sha256": "44e38adc4bfcc75bf0ac6dd571648b44d9b4a98579b1e5ccd57befcfabd632fa",
+      "source_git_blob_sha": "9ca0eddc6286599d0c0784bb9985a1201060c71e",
+      "target_git_blob_sha": "9ca0eddc6286599d0c0784bb9985a1201060c71e",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/pdf-page-22.jpg",
+      "target_path": "references/teaching-benchmarks/factory/pdf-page-22.jpg",
+      "claimed_sha256": "da41524bf93ac7ab7dbb6a26ff240e3facc1d76f2337b889c170a3d570aed983",
+      "recomputed_sha256": "da41524bf93ac7ab7dbb6a26ff240e3facc1d76f2337b889c170a3d570aed983",
+      "source_git_blob_sha": "05a0392a1c8146aad1ba86e6fb5ced1c45600112",
+      "target_git_blob_sha": "05a0392a1c8146aad1ba86e6fb5ced1c45600112",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/pdf-page-25.jpg",
+      "target_path": "references/teaching-benchmarks/factory/pdf-page-25.jpg",
+      "claimed_sha256": "c977f93d4c1af1509ed0af5d7faac2a2683039d3fe34a0bf96df6317948b8933",
+      "recomputed_sha256": "c977f93d4c1af1509ed0af5d7faac2a2683039d3fe34a0bf96df6317948b8933",
+      "source_git_blob_sha": "d5b5118827e770686088057a7a537321d59dd34b",
+      "target_git_blob_sha": "d5b5118827e770686088057a7a537321d59dd34b",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/pdf-page-28.jpg",
+      "target_path": "references/teaching-benchmarks/factory/pdf-page-28.jpg",
+      "claimed_sha256": "1ca78481b39aed1f685508e3cfea9bdf479a9f11612463209de242500e36fe08",
+      "recomputed_sha256": "1ca78481b39aed1f685508e3cfea9bdf479a9f11612463209de242500e36fe08",
+      "source_git_blob_sha": "3c36eae0d212a5eef990270bbf962f2e15eea8a6",
+      "target_git_blob_sha": "3c36eae0d212a5eef990270bbf962f2e15eea8a6",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/plates/05-ray.svg",
+      "target_path": "references/teaching-benchmarks/factory/plates/05-ray.svg",
+      "claimed_sha256": "2a74f604fd5403d701846b61fec0c28118c40bcea68013079e257d867908ba4c",
+      "recomputed_sha256": "2a74f604fd5403d701846b61fec0c28118c40bcea68013079e257d867908ba4c",
+      "source_git_blob_sha": "d55a3e254a6c3214b254738bd606e0ea5db42396",
+      "target_git_blob_sha": "d55a3e254a6c3214b254738bd606e0ea5db42396",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/plates/10-results.svg",
+      "target_path": "references/teaching-benchmarks/factory/plates/10-results.svg",
+      "claimed_sha256": "cf6c01bc839c394c32779973bbfaec973a42125c613d2597fa51d8bef9819a22",
+      "recomputed_sha256": "cf6c01bc839c394c32779973bbfaec973a42125c613d2597fa51d8bef9819a22",
+      "source_git_blob_sha": "97e79db320802774bf05589569ddb8c4438ea12b",
+      "target_git_blob_sha": "97e79db320802774bf05589569ddb8c4438ea12b",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/plates/11-retry.svg",
+      "target_path": "references/teaching-benchmarks/factory/plates/11-retry.svg",
+      "claimed_sha256": "1f9c4fc804096f5cead000dee8d4abc7393b446693d27d6392904f22f609d551",
+      "recomputed_sha256": "1f9c4fc804096f5cead000dee8d4abc7393b446693d27d6392904f22f609d551",
+      "source_git_blob_sha": "40964787a8a073b2203e02b6d69f91c0ebfba44b",
+      "target_git_blob_sha": "40964787a8a073b2203e02b6d69f91c0ebfba44b",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/proof/http.json",
+      "target_path": "references/teaching-benchmarks/factory/proof/http.json",
+      "claimed_sha256": "20804d037a2dde8b3f19f842a473f2b32c14526a03b9c64ede8532af193471d1",
+      "recomputed_sha256": "20804d037a2dde8b3f19f842a473f2b32c14526a03b9c64ede8532af193471d1",
+      "source_git_blob_sha": "f326013d7dfccbcccae7ae7c79b0f66e1c3018c3",
+      "target_git_blob_sha": "f326013d7dfccbcccae7ae7c79b0f66e1c3018c3",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/proof/pdf.json",
+      "target_path": "references/teaching-benchmarks/factory/proof/pdf.json",
+      "claimed_sha256": "0757dfe236283c6f0969557cb36409c8c32dcfabe7cd12fe1e0e35e53c932e57",
+      "recomputed_sha256": "0757dfe236283c6f0969557cb36409c8c32dcfabe7cd12fe1e0e35e53c932e57",
+      "source_git_blob_sha": "ae2c3e9782d7bf4e93632094d804353855c684e5",
+      "target_git_blob_sha": "ae2c3e9782d7bf4e93632094d804353855c684e5",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/proof/reader.json",
+      "target_path": "references/teaching-benchmarks/factory/proof/reader.json",
+      "claimed_sha256": "52704fb6ba7e9b61ab5c5628293f37627e75e3f8dd36b1f16dea9b9dfa6c28cf",
+      "recomputed_sha256": "52704fb6ba7e9b61ab5c5628293f37627e75e3f8dd36b1f16dea9b9dfa6c28cf",
+      "source_git_blob_sha": "f4adf81d8c030cde8a20fa0d85facfee73849702",
+      "target_git_blob_sha": "f4adf81d8c030cde8a20fa0d85facfee73849702",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/proof/README.md",
+      "target_path": "references/teaching-benchmarks/factory/proof/README.md",
+      "claimed_sha256": "f5a2918f77ffab4566e0cf50a77032280c7965209e61ecb0f7b7482f23418595",
+      "recomputed_sha256": "f5a2918f77ffab4566e0cf50a77032280c7965209e61ecb0f7b7482f23418595",
+      "source_git_blob_sha": "687663da49c5408aa4574b3160e3591500f5eb5b",
+      "target_git_blob_sha": "687663da49c5408aa4574b3160e3591500f5eb5b",
+      "status": "MATCH"
+    },
+    {
+      "source_manifest": "factory/provenance.json",
+      "source_path": "work-benchmarks/factory/proof/repeat.json",
+      "target_path": "references/teaching-benchmarks/factory/proof/repeat.json",
+      "claimed_sha256": "7a13a2524ab1520218e0d53dd8e2467ad2a17acc767fb2ece49b9904e2ac76db",
+      "recomputed_sha256": "7a13a2524ab1520218e0d53dd8e2467ad2a17acc767fb2ece49b9904e2ac76db",
+      "source_git_blob_sha": "f795a4235b1e8815e61554aa6eda16049cdf54a8",
+      "target_git_blob_sha": "f795a4235b1e8815e61554aa6eda16049cdf54a8",
+      "status": "MATCH"
+    }
+  ],
+  "interpretation": "All 34 embedded fileSha256 claims match the current source bytes. All 153 migration records have matching source/destination Git blob SHAs and byte lengths; after correcting 79 inaccurate manifest SHA-256 values, all 153 source/destination SHA-256 values match. The previous report used an incomplete SHA-256 round-constant table and is superseded by this corrected report and docs/audit/asset-sha256-audit.json. Original source files remain unchanged."
+}

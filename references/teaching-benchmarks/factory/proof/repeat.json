@@ -1,0 +1,1742 @@
+{
+  "runtime": "v24.24.0",
+  "passed": 192,
+  "comparison": [
+    {
+      "id": "A-03",
+      "phase": "待处理",
+      "role": "supervisor",
+      "action": "create",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待处理",
+      "role": "supervisor",
+      "action": "take",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待处理",
+      "role": "supervisor",
+      "action": "test",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待处理",
+      "role": "supervisor",
+      "action": "reject",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待处理",
+      "role": "supervisor",
+      "action": "approve",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待处理",
+      "role": "engineer",
+      "action": "create",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待处理",
+      "role": "engineer",
+      "action": "take",
+      "value": 3.2,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "A-03",
+      "phase": "待处理",
+      "role": "engineer",
+      "action": "test",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待处理",
+      "role": "engineer",
+      "action": "reject",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待处理",
+      "role": "engineer",
+      "action": "approve",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待处理",
+      "role": "leader",
+      "action": "create",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待处理",
+      "role": "leader",
+      "action": "take",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待处理",
+      "role": "leader",
+      "action": "test",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待处理",
+      "role": "leader",
+      "action": "reject",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待处理",
+      "role": "leader",
+      "action": "approve",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "supervisor",
+      "action": "create",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "supervisor",
+      "action": "take",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "supervisor",
+      "action": "test",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "supervisor",
+      "action": "reject",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "supervisor",
+      "action": "approve",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "create",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "take",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "test",
+      "value": 3.2,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "reject",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "approve",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "leader",
+      "action": "create",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "leader",
+      "action": "take",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "leader",
+      "action": "test",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "leader",
+      "action": "reject",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "leader",
+      "action": "approve",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待验收",
+      "role": "supervisor",
+      "action": "create",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待验收",
+      "role": "supervisor",
+      "action": "take",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待验收",
+      "role": "supervisor",
+      "action": "test",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待验收",
+      "role": "supervisor",
+      "action": "reject",
+      "value": 3.2,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "A-03",
+      "phase": "待验收",
+      "role": "supervisor",
+      "action": "approve",
+      "value": 3.2,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "A-03",
+      "phase": "待验收",
+      "role": "engineer",
+      "action": "create",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待验收",
+      "role": "engineer",
+      "action": "take",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待验收",
+      "role": "engineer",
+      "action": "test",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待验收",
+      "role": "engineer",
+      "action": "reject",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待验收",
+      "role": "engineer",
+      "action": "approve",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待验收",
+      "role": "leader",
+      "action": "create",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待验收",
+      "role": "leader",
+      "action": "take",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待验收",
+      "role": "leader",
+      "action": "test",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "待验收",
+      "role": "leader",
+      "action": "reject",
+      "value": 3.2,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "A-03",
+      "phase": "待验收",
+      "role": "leader",
+      "action": "approve",
+      "value": 3.2,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "A-03",
+      "phase": "已关闭",
+      "role": "supervisor",
+      "action": "create",
+      "value": 3.2,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "A-03",
+      "phase": "已关闭",
+      "role": "supervisor",
+      "action": "take",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "已关闭",
+      "role": "supervisor",
+      "action": "test",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "已关闭",
+      "role": "supervisor",
+      "action": "reject",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "已关闭",
+      "role": "supervisor",
+      "action": "approve",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "已关闭",
+      "role": "engineer",
+      "action": "create",
+      "value": 3.2,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "A-03",
+      "phase": "已关闭",
+      "role": "engineer",
+      "action": "take",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "已关闭",
+      "role": "engineer",
+      "action": "test",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "已关闭",
+      "role": "engineer",
+      "action": "reject",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "已关闭",
+      "role": "engineer",
+      "action": "approve",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "已关闭",
+      "role": "leader",
+      "action": "create",
+      "value": 3.2,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "A-03",
+      "phase": "已关闭",
+      "role": "leader",
+      "action": "take",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "已关闭",
+      "role": "leader",
+      "action": "test",
+      "value": 3.2,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "已关闭",
+      "role": "leader",
+      "action": "reject",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "已关闭",
+      "role": "leader",
+      "action": "approve",
+      "value": 3.2,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待处理",
+      "role": "supervisor",
+      "action": "create",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待处理",
+      "role": "supervisor",
+      "action": "take",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待处理",
+      "role": "supervisor",
+      "action": "test",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待处理",
+      "role": "supervisor",
+      "action": "reject",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待处理",
+      "role": "supervisor",
+      "action": "approve",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待处理",
+      "role": "engineer",
+      "action": "create",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待处理",
+      "role": "engineer",
+      "action": "take",
+      "value": 45,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "B-05",
+      "phase": "待处理",
+      "role": "engineer",
+      "action": "test",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待处理",
+      "role": "engineer",
+      "action": "reject",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待处理",
+      "role": "engineer",
+      "action": "approve",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待处理",
+      "role": "leader",
+      "action": "create",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待处理",
+      "role": "leader",
+      "action": "take",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待处理",
+      "role": "leader",
+      "action": "test",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待处理",
+      "role": "leader",
+      "action": "reject",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待处理",
+      "role": "leader",
+      "action": "approve",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "supervisor",
+      "action": "create",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "supervisor",
+      "action": "take",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "supervisor",
+      "action": "test",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "supervisor",
+      "action": "reject",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "supervisor",
+      "action": "approve",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "create",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "take",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "test",
+      "value": 45,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "reject",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "approve",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "leader",
+      "action": "create",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "leader",
+      "action": "take",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "leader",
+      "action": "test",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "leader",
+      "action": "reject",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "leader",
+      "action": "approve",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待验收",
+      "role": "supervisor",
+      "action": "create",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待验收",
+      "role": "supervisor",
+      "action": "take",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待验收",
+      "role": "supervisor",
+      "action": "test",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待验收",
+      "role": "supervisor",
+      "action": "reject",
+      "value": 45,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "B-05",
+      "phase": "待验收",
+      "role": "supervisor",
+      "action": "approve",
+      "value": 45,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "B-05",
+      "phase": "待验收",
+      "role": "engineer",
+      "action": "create",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待验收",
+      "role": "engineer",
+      "action": "take",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待验收",
+      "role": "engineer",
+      "action": "test",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待验收",
+      "role": "engineer",
+      "action": "reject",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待验收",
+      "role": "engineer",
+      "action": "approve",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待验收",
+      "role": "leader",
+      "action": "create",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待验收",
+      "role": "leader",
+      "action": "take",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待验收",
+      "role": "leader",
+      "action": "test",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待验收",
+      "role": "leader",
+      "action": "reject",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "待验收",
+      "role": "leader",
+      "action": "approve",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "已关闭",
+      "role": "supervisor",
+      "action": "create",
+      "value": 45,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "B-05",
+      "phase": "已关闭",
+      "role": "supervisor",
+      "action": "take",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "已关闭",
+      "role": "supervisor",
+      "action": "test",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "已关闭",
+      "role": "supervisor",
+      "action": "reject",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "已关闭",
+      "role": "supervisor",
+      "action": "approve",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "已关闭",
+      "role": "engineer",
+      "action": "create",
+      "value": 45,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "B-05",
+      "phase": "已关闭",
+      "role": "engineer",
+      "action": "take",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "已关闭",
+      "role": "engineer",
+      "action": "test",
+      "value": 45,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "已关闭",
+      "role": "engineer",
+      "action": "reject",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "已关闭",
+      "role": "engineer",
+      "action": "approve",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "已关闭",
+      "role": "leader",
+      "action": "create",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "已关闭",
+      "role": "leader",
+      "action": "take",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "已关闭",
+      "role": "leader",
+      "action": "test",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "已关闭",
+      "role": "leader",
+      "action": "reject",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "已关闭",
+      "role": "leader",
+      "action": "approve",
+      "value": 45,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待处理",
+      "role": "supervisor",
+      "action": "create",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待处理",
+      "role": "supervisor",
+      "action": "take",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待处理",
+      "role": "supervisor",
+      "action": "test",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待处理",
+      "role": "supervisor",
+      "action": "reject",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待处理",
+      "role": "supervisor",
+      "action": "approve",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待处理",
+      "role": "engineer",
+      "action": "create",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待处理",
+      "role": "engineer",
+      "action": "take",
+      "value": 0.56,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "C-05",
+      "phase": "待处理",
+      "role": "engineer",
+      "action": "test",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待处理",
+      "role": "engineer",
+      "action": "reject",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待处理",
+      "role": "engineer",
+      "action": "approve",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待处理",
+      "role": "leader",
+      "action": "create",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待处理",
+      "role": "leader",
+      "action": "take",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待处理",
+      "role": "leader",
+      "action": "test",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待处理",
+      "role": "leader",
+      "action": "reject",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待处理",
+      "role": "leader",
+      "action": "approve",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "supervisor",
+      "action": "create",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "supervisor",
+      "action": "take",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "supervisor",
+      "action": "test",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "supervisor",
+      "action": "reject",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "supervisor",
+      "action": "approve",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "create",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "take",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "test",
+      "value": 0.56,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "reject",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "approve",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "leader",
+      "action": "create",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "leader",
+      "action": "take",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "leader",
+      "action": "test",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "leader",
+      "action": "reject",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "leader",
+      "action": "approve",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待验收",
+      "role": "supervisor",
+      "action": "create",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待验收",
+      "role": "supervisor",
+      "action": "take",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待验收",
+      "role": "supervisor",
+      "action": "test",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待验收",
+      "role": "supervisor",
+      "action": "reject",
+      "value": 0.56,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "C-05",
+      "phase": "待验收",
+      "role": "supervisor",
+      "action": "approve",
+      "value": 0.56,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "C-05",
+      "phase": "待验收",
+      "role": "engineer",
+      "action": "create",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待验收",
+      "role": "engineer",
+      "action": "take",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待验收",
+      "role": "engineer",
+      "action": "test",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待验收",
+      "role": "engineer",
+      "action": "reject",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待验收",
+      "role": "engineer",
+      "action": "approve",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待验收",
+      "role": "leader",
+      "action": "create",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待验收",
+      "role": "leader",
+      "action": "take",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待验收",
+      "role": "leader",
+      "action": "test",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待验收",
+      "role": "leader",
+      "action": "reject",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "待验收",
+      "role": "leader",
+      "action": "approve",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "已关闭",
+      "role": "supervisor",
+      "action": "create",
+      "value": 0.56,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "C-05",
+      "phase": "已关闭",
+      "role": "supervisor",
+      "action": "take",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "已关闭",
+      "role": "supervisor",
+      "action": "test",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "已关闭",
+      "role": "supervisor",
+      "action": "reject",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "已关闭",
+      "role": "supervisor",
+      "action": "approve",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "已关闭",
+      "role": "engineer",
+      "action": "create",
+      "value": 0.56,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "C-05",
+      "phase": "已关闭",
+      "role": "engineer",
+      "action": "take",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "已关闭",
+      "role": "engineer",
+      "action": "test",
+      "value": 0.56,
+      "code": 409,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "已关闭",
+      "role": "engineer",
+      "action": "reject",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "已关闭",
+      "role": "engineer",
+      "action": "approve",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "已关闭",
+      "role": "leader",
+      "action": "create",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "已关闭",
+      "role": "leader",
+      "action": "take",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "已关闭",
+      "role": "leader",
+      "action": "test",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "已关闭",
+      "role": "leader",
+      "action": "reject",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "已关闭",
+      "role": "leader",
+      "action": "approve",
+      "value": 0.56,
+      "code": 403,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "test",
+      "value": -0.01,
+      "code": 422,
+      "changed": 0
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "test",
+      "value": 0,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "test",
+      "value": 4.5,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "A-03",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "test",
+      "value": 4.51,
+      "code": 422,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "test",
+      "value": -0.01,
+      "code": 422,
+      "changed": 0
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "test",
+      "value": 0,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "test",
+      "value": 48,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "B-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "test",
+      "value": 48.01,
+      "code": 422,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "test",
+      "value": 0.44,
+      "code": 422,
+      "changed": 0
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "test",
+      "value": 0.45,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "test",
+      "value": 0.7,
+      "code": 200,
+      "changed": 1
+    },
+    {
+      "id": "C-05",
+      "phase": "维修中",
+      "role": "engineer",
+      "action": "test",
+      "value": 0.71,
+      "code": 422,
+      "changed": 0
+    }
+  ],
+  "runs_ms": [
+    283.5,
+    263.43,
+    235.47,
+    273.26,
+    226.42
+  ],
+  "median": 263.43
+}

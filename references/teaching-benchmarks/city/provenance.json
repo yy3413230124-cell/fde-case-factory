@@ -1,0 +1,31 @@
+{
+  "pages": 26,
+  "selectedPages": [
+    1,
+    4,
+    5,
+    9,
+    16,
+    24
+  ],
+  "sourceZipSha256": "55e3f5e6aa1379fbc51f2d65d9c4a5d4823cfb6b419ce8172d71a4d0b5e88b0f",
+  "sourcePdfSha256": "92c0dc5b3318aaf431b14bcd1d4b7c698a4747fb568e087bf77e956275c4f974",
+  "derivedPagePreview": "PDF native rendering at 1.4\u00d7, compressed JPEG, not original evidence",
+  "fileSha256": {
+    "article.md": "4e44d699b33df4427119ee62d3bfa001258a95666ce5191779da52037e4d2fb6",
+    "guide/figure-plan.md": "84873741cadc187b95dc14d656e320755c1d36461a9d428f1e54a7f0846f354d",
+    "guide/editorial.md": "8da1b73092ed3483c798726f761e27e790605207d6181a2cb04f6e58d4aabad1",
+    "kit/data/LICENSE.md": "124a4a0a68d63644d63e99ad2e28ad64f5e370c98d594c652b8a522cc81bf24a",
+    "lab/cost-scan.mjs": "9ff054821841c815a6499d31fcc47e0112522e2a26f6b64d0484e7da141ffe8d",
+    "proof/reader-check.json": "f5fcd5114eae807e7331dfa6dcd89cbbe24875e7a417d8a3dfcf231fdfedbbe9",
+    "proof/runs.json": "74de88958f0b1171073d8f116dc24d83376ca8e42122034a8942b6f899136a24",
+    "plates/05-overlap.svg": "1a20e15fd65836aff116ad3cbe9f4a46dab1232c8dc2b33754c3e53a2a3e059d",
+    "plates/09-score.svg": "6409adb0442df9b9cc227a813913b12df6066a05b5bacc7015b6c355c31ea717",
+    "pdf-page-01.jpg": "9e28f290ba205927045abbb8c5ee3c13f6402ee7ef3366531857732107afd8fe",
+    "pdf-page-04.jpg": "4daf114fffc5fb36a22d0f47a8f1dbcc1dcb13b265e3608b640bc7a3f4b4d742",
+    "pdf-page-05.jpg": "c68da306cc9e461c1087e19a1ba5ebe490c61fb6f4b25c74ac87982473acc13f",
+    "pdf-page-09.jpg": "1dd61f51ceb5e4f0161cbc92895eec6ce10bf78dd47e311fc9eb3f4cbd51cb40",
+    "pdf-page-16.jpg": "210e20d6c3b9d639f9c5cc53412ab83235c9a03a4e9b0df399a246ce04144d47",
+    "pdf-page-24.jpg": "6f81b82a4ae829129bcb09fc318a36c2a2d5030ddf03dbc1f86463b3d37e3aaf"
+  }
+}

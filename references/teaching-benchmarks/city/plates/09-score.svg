@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 654" width="720" height="654" role="img"><title>拆开 84.58 分，哪一项拉开了差距？</title>
+<defs>
+    <pattern id="stripe" width="10" height="10" patternTransform="rotate(38)" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#d86731"/><path d="M0 0V10" stroke="#fff4da" stroke-width="3"/></pattern>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#d2dfdc"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="#476969"/></marker>
+    <clipPath id="art"><rect width="720" height="1000"/></clipPath>
+  </defs>
+<g font-family="Arial, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="720" height="654" fill="#f6f9f8" rx="0" stroke="none" stroke-width="1" />
+<text x="28" y="47" text-anchor="start" font-size="28" font-weight="700" fill="#17353d" >拆开 84.58 分，哪一项拉开了差距？</text>
+<text x="29" y="80" text-anchor="start" font-size="19" font-weight="400" fill="#536c70" >成本权重为 15，两块街区的六项数据齐全。每根色条都从 0 起算。</text>
+<rect x="200" y="110" width="234" height="58" fill="#ddf1ea" rx="8" stroke="none" stroke-width="1" />
+<text x="317" y="146" text-anchor="middle" font-size="22" font-weight="700" fill="#087463" >P-08  青莲街</text>
+<text x="29" y="212" text-anchor="start" font-size="21" font-weight="400" fill="#17353d" >面积</text>
+<text x="176" y="212" text-anchor="end" font-size="18" font-weight="400" fill="#536c70" >20</text>
+<rect x="208" y="197" width="144" height="16" fill="#e4ebeb" rx="4" stroke="none" stroke-width="1" />
+<rect x="208" y="197" width="144" height="16" fill="#087463" rx="4" stroke="none" stroke-width="1" />
+<text x="427" y="212" text-anchor="end" font-size="20" font-weight="400" fill="#17353d" >20.00</text>
+<text x="29" y="266" text-anchor="start" font-size="21" font-weight="400" fill="#17353d" >道路</text>
+<text x="176" y="266" text-anchor="end" font-size="18" font-weight="400" fill="#536c70" >15</text>
+<rect x="208" y="251" width="144" height="16" fill="#e4ebeb" rx="4" stroke="none" stroke-width="1" />
+<rect x="208" y="251" width="108" height="16" fill="#087463" rx="4" stroke="none" stroke-width="1" />
+<text x="427" y="266" text-anchor="end" font-size="20" font-weight="400" fill="#17353d" >15.00</text>
+<text x="29" y="320" text-anchor="start" font-size="21" font-weight="400" fill="#17353d" >市政</text>
+<text x="176" y="320" text-anchor="end" font-size="18" font-weight="400" fill="#536c70" >20</text>
+<rect x="208" y="305" width="144" height="16" fill="#e4ebeb" rx="4" stroke="none" stroke-width="1" />
+<rect x="208" y="305" width="92.16" height="16" fill="#087463" rx="4" stroke="none" stroke-width="1" />
+<text x="427" y="320" text-anchor="end" font-size="20" font-weight="400" fill="#17353d" >12.80</text>
+<text x="29" y="374" text-anchor="start" font-size="21" font-weight="400" fill="#17353d" >污水余量</text>
+<text x="176" y="374" text-anchor="end" font-size="18" font-weight="400" fill="#536c70" >15</text>
+<rect x="208" y="359" width="144" height="16" fill="#e4ebeb" rx="4" stroke="none" stroke-width="1" />
+<rect x="208" y="359" width="102.38" height="16" fill="#087463" rx="4" stroke="none" stroke-width="1" />
+<text x="427" y="374" text-anchor="end" font-size="20" font-weight="400" fill="#17353d" >14.22</text>
+<text x="29" y="428" text-anchor="start" font-size="21" font-weight="700" fill="#17353d" >公共服务</text>
+<text x="176" y="428" text-anchor="end" font-size="18" font-weight="400" fill="#536c70" >15</text>
+<rect x="208" y="413" width="144" height="16" fill="#e4ebeb" rx="4" stroke="none" stroke-width="1" />
+<rect x="208" y="413" width="104.14" height="16" fill="#087463" rx="4" stroke="none" stroke-width="1" />
+<text x="427" y="428" text-anchor="end" font-size="20" font-weight="700" fill="#17353d" >14.46</text>
+<text x="29" y="482" text-anchor="start" font-size="21" font-weight="400" fill="#17353d" >成本</text>
+<text x="176" y="482" text-anchor="end" font-size="18" font-weight="400" fill="#536c70" >15</text>
+<rect x="208" y="467" width="144" height="16" fill="#e4ebeb" rx="4" stroke="none" stroke-width="1" />
+<rect x="208" y="467" width="58.32" height="16" fill="#087463" rx="4" stroke="none" stroke-width="1" />
+<text x="427" y="482" text-anchor="end" font-size="20" font-weight="400" fill="#17353d" >8.10</text>
+<text x="315" y="553" text-anchor="middle" font-size="29" font-weight="700" fill="#087463" >84.58 分</text>
+<rect x="455" y="110" width="234" height="58" fill="#e4eefb" rx="8" stroke="none" stroke-width="1" />
+<text x="572" y="146" text-anchor="middle" font-size="22" font-weight="700" fill="#365f92" >P-18  银城路</text>
+<rect x="463" y="197" width="144" height="16" fill="#e4ebeb" rx="4" stroke="none" stroke-width="1" />
+<rect x="463" y="197" width="144" height="16" fill="#365f92" rx="4" stroke="none" stroke-width="1" />
+<text x="682" y="212" text-anchor="end" font-size="20" font-weight="400" fill="#17353d" >20.00</text>
+<rect x="463" y="251" width="144" height="16" fill="#e4ebeb" rx="4" stroke="none" stroke-width="1" />
+<rect x="463" y="251" width="108" height="16" fill="#365f92" rx="4" stroke="none" stroke-width="1" />
+<text x="682" y="266" text-anchor="end" font-size="20" font-weight="400" fill="#17353d" >15.00</text>
+<rect x="463" y="305" width="144" height="16" fill="#e4ebeb" rx="4" stroke="none" stroke-width="1" />
+<rect x="463" y="305" width="120.96" height="16" fill="#365f92" rx="4" stroke="none" stroke-width="1" />
+<text x="682" y="320" text-anchor="end" font-size="20" font-weight="400" fill="#17353d" >16.80</text>
+<rect x="463" y="359" width="144" height="16" fill="#e4ebeb" rx="4" stroke="none" stroke-width="1" />
+<rect x="463" y="359" width="79.7" height="16" fill="#365f92" rx="4" stroke="none" stroke-width="1" />
+<text x="682" y="374" text-anchor="end" font-size="20" font-weight="400" fill="#17353d" >11.07</text>
+<rect x="463" y="413" width="144" height="16" fill="#e4ebeb" rx="4" stroke="none" stroke-width="1" />
+<rect x="463" y="413" width="63.42" height="16" fill="#365f92" rx="4" stroke="none" stroke-width="1" />
+<text x="682" y="428" text-anchor="end" font-size="20" font-weight="700" fill="#17353d" >8.81</text>
+<rect x="463" y="467" width="144" height="16" fill="#e4ebeb" rx="4" stroke="none" stroke-width="1" />
+<rect x="463" y="467" width="75.6" height="16" fill="#365f92" rx="4" stroke="none" stroke-width="1" />
+<text x="682" y="482" text-anchor="end" font-size="20" font-weight="400" fill="#17353d" >10.50</text>
+<text x="570" y="553" text-anchor="middle" font-size="29" font-weight="700" fill="#365f92" >82.18 分</text>
+<text x="29" y="145" text-anchor="start" font-size="18" font-weight="400" fill="#536c70" >指标</text>
+<text x="175" y="145" text-anchor="end" font-size="18" font-weight="400" fill="#536c70" >权重</text>
+<path d="M29,509 691,509" fill="none" stroke="#cddedc" stroke-width="1.5" />
+<text x="29" y="551" text-anchor="start" font-size="22" font-weight="700" fill="#17353d" >合计</text>
+<rect x="26" y="583" width="667" height="51" fill="#ddf1ea" rx="8" stroke="none" stroke-width="1" />
+<text x="360" y="615" text-anchor="middle" font-size="21" font-weight="700" fill="#075047" >公共服务一项，P-08 领先约 5.66 分。</text>
+</g></svg>

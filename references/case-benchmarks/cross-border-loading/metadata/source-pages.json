@@ -1,0 +1,62 @@
+{
+  "captured_at": "2026-12-15",
+  "source_pages": [
+    {
+      "title": "FDE实战项目-跨境物流智能装车",
+      "page_id": "page_8b6d1bc94f748191b9b1f310acba0781",
+      "url": "https://chatgpt.com/space/page_8b6d1bc94f748191b9b1f310acba0781",
+      "markdown_bytes": 6119,
+      "block_count": 73
+    },
+    {
+      "title": "跨境物流智能装车｜单文件工程、模型接入与复现实验",
+      "page_id": "page_97a2f9a1ea68819193e06165236893bf",
+      "url": "https://chatgpt.com/space/page_97a2f9a1ea68819193e06165236893bf",
+      "markdown_bytes": 63931,
+      "block_count": 24
+    }
+  ],
+  "attachments": [
+    {
+      "name": "01-main-workbench.html",
+      "reference": "visualize:fde1_bGliZmlsZV84dXdlWF9LVzYwcHJPc2J5djBpVHBB_FileDrive_238709d0b5cc819193034c045e7bdbe4",
+      "mime_type": "text/html",
+      "byte_size": 56831,
+      "sha256": "f258f568b11b952f7056f2921ae1528119f940fa436a9ac71e7af98d5e4ba85d"
+    },
+    {
+      "name": "02-fleet-summary.html",
+      "reference": "visualize:fde1_bGliZmlsZV85RHlrTnpHYnpYNHpmRU8wQWNRMk5n_FileDrive_238709d0b5cc819193034c045e7bdbe4",
+      "mime_type": "text/html",
+      "byte_size": 1846,
+      "sha256": "555a1f6a6db209bcc0bbdb1033d21788bf67283de8eb9bb463b372ee6016de06"
+    },
+    {
+      "name": "03-orientation-impact.html",
+      "reference": "visualize:fde1_bGliZmlsZV9hZ2VoN2s5MjB3Vmt4aUxTRm1KUUx3_FileDrive_238709d0b5cc819193034c045e7bdbe4",
+      "mime_type": "text/html",
+      "byte_size": 2570,
+      "sha256": "f7bd0f08a09c2f5a6ff64ba7fd583797ab77de64d0a9da1cfcc806988f90e485"
+    },
+    {
+      "name": "04-loading-sequence.html",
+      "reference": "visualize:fde1_bGliZmlsZV9peUU4YlJhMUZyb3hZOXZBUWxiVm1B_FileDrive_238709d0b5cc819193034c045e7bdbe4",
+      "mime_type": "text/html",
+      "byte_size": 11787,
+      "sha256": "71df9965df855b222deb0abea1853e44650a7d41907a421970a6b09ca1ad84d8"
+    },
+    {
+      "name": "05-repricing-panel.html",
+      "reference": "visualize:fde1_bGliZmlsZV8teTFEazdueHFRS19Bd24tTGRhaE9R_FileDrive_238709d0b5cc819193034c045e7bdbe4",
+      "mime_type": "text/html",
+      "byte_size": 3351,
+      "sha256": "0faedc4d1035daab5e19b5df0cc467951be116d76d55ef50040f860fa50d0499"
+    }
+  ],
+  "extracted_source": {
+    "path": "prototype/loading.cjs",
+    "language": "javascript",
+    "bytes": 61929,
+    "source_page_id": "page_97a2f9a1ea68819193e06165236893bf"
+  }
+}

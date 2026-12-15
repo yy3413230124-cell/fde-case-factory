@@ -56,6 +56,10 @@ def build_source_index(workspace: Path, source_roots: list[Path]) -> dict:
     records: list[dict] = []
     for index, raw_root in enumerate(source_roots, start=1):
         root = raw_root.expanduser().resolve()
+        if root == workspace or root in workspace.parents:
+            raise WorkspaceError(
+                f"Source root must not contain the workspace itself: {root}"
+            )
         label = f"source-{index}"
         roots.append({"id": label, "path": str(root)})
         records.extend(_inventory_root(root, label))

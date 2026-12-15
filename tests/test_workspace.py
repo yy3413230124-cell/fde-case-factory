@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -212,6 +213,7 @@ def test_audit_rejects_source_modified_during_hashing(tmp_path: Path, monkeypatc
 
 def test_cli_end_to_end_across_process_boundaries(tmp_path: Path) -> None:
     workspace_parent = tmp_path / "workspaces"
+    child_env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     init = subprocess.run(
         [
             sys.executable, "-m", "fdecase.cli", "init", "e2e-case",
@@ -220,6 +222,7 @@ def test_cli_end_to_end_across_process_boundaries(tmp_path: Path) -> None:
         capture_output=True,
         text=True,
         encoding="utf-8",
+        env=child_env,
         check=False,
     )
     assert init.returncode == 0, init.stdout + init.stderr
@@ -233,6 +236,7 @@ def test_cli_end_to_end_across_process_boundaries(tmp_path: Path) -> None:
         capture_output=True,
         text=True,
         encoding="utf-8",
+        env=child_env,
         check=False,
     )
     assert audit.returncode == 0, audit.stdout + audit.stderr
@@ -242,6 +246,7 @@ def test_cli_end_to_end_across_process_boundaries(tmp_path: Path) -> None:
         capture_output=True,
         text=True,
         encoding="utf-8",
+        env=child_env,
         check=False,
     )
     resume = subprocess.run(
@@ -249,6 +254,7 @@ def test_cli_end_to_end_across_process_boundaries(tmp_path: Path) -> None:
         capture_output=True,
         text=True,
         encoding="utf-8",
+        env=child_env,
         check=False,
     )
     assert status.returncode == resume.returncode == 0

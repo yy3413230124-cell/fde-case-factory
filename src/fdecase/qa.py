@@ -173,8 +173,8 @@ def _check_svgs(root: Path, issues: list[QAIssue], checks: list[str]) -> None:
     for path in files:
         try:
             tree = ET.parse(path)
-            root_tag = tree.getroot().tag
-            if not root_tag.endswith("svg"):
+            root_tag = tree.getroot().tag.rsplit("}", 1)[-1].lower()
+            if root_tag != "svg":
                 raise ValueError("root element is not svg")
             for element in tree.iter():
                 tag = element.tag.rsplit("}", 1)[-1].lower()
@@ -194,7 +194,7 @@ def _check_browser(root: Path, issues: list[QAIssue], checks: list[str], screens
         checks.append("Browser QA: SKIPPED")
         return
     try:
-        from playwright.sync_api import sync_playwright
+        from playwright.sync_api import Error as PlaywrightError, sync_playwright
     except ImportError:
         issues.append(QAIssue("ERROR", "PLAYWRIGHT_MISSING", "Playwright is required for browser QA."))
         return
@@ -240,13 +240,45 @@ def _check_browser(root: Path, issues: list[QAIssue], checks: list[str], screens
                         issues.append(
                             QAIssue("ERROR", "HTML_TITLE_EMPTY", f"{name} viewport has an empty document title.")
                         )
+                    figures = page.locator(".article-figure img")
+                    if figures.count():
+                        figure = figures.first
+                        expected_source = figure.evaluate("(image) => image.currentSrc")
+                        figure.click()
+                        dialog = page.locator("dialog.image-viewer")
+                        if not dialog.count():
+                            issues.append(
+                                QAIssue("ERROR", "HTML_IMAGE_VIEWER", "Image viewer dialog is missing.")
+                            )
+                        else:
+                            is_open = dialog.evaluate("(element) => element.open")
+                            preview = dialog.locator("img").first
+                            preview_source = preview.evaluate("(image) => image.currentSrc")
+                            if not is_open or preview_source != expected_source:
+                                issues.append(
+                                    QAIssue(
+                                        "ERROR",
+                                        "HTML_IMAGE_VIEWER",
+                                        f"{name} viewport could not open the selected image in the viewer.",
+                                    )
+                                )
+                            if is_open:
+                                dialog.locator(".image-viewer-close").click()
+                                if dialog.evaluate("(element) => element.open"):
+                                    issues.append(
+                                        QAIssue(
+                                            "ERROR",
+                                            "HTML_IMAGE_VIEWER",
+                                            f"{name} viewport could not close the image viewer.",
+                                        )
+                                    )
                     screenshot = qa_dir / f"{name}.png"
                     page.screenshot(path=str(screenshot), full_page=True)
                     screenshots.append(screenshot)
                     page.close()
             finally:
                 browser.close()
-    except (OSError, RuntimeError, ValueError) as error:
+    except (OSError, RuntimeError, ValueError, PlaywrightError) as error:
         issues.append(QAIssue("ERROR", "BROWSER_RUN_FAILED", f"Chromium browser QA failed: {error}"))
         checks.append("Browser QA: FAIL")
         return

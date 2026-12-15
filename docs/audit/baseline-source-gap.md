@@ -61,3 +61,10 @@ Library 中的 02_交付方法论.pdf 是 FDE 岗位交付方法论资料，包�
 - 可审计、可迁移历史资产继续推进。
 - 新系统目录、六阶段、Workspace/Run 状态模型和 CLI 命令合同，在原件找到并形成基线 Commit 前保持 BLOCKED。
 - 找到原件后，先做版本、来源、SHA-256 和决策一致性核验；只有原件确认为用户已批准版本，才允许冻结为新仓库的正式设计基线。
+
+
+## 历史设计参考的迁移状态
+
+旧 Harness 的 PRD、总体架构、Greenfield 试生产文档、2+N 治理提案和 ADR-012 已迁移至 `references/legacy-design/fde-case-harness/`，并登记在 `docs/audit/asset-manifest.json`。这只是为了保留可审计的历史设计依据，不改变它们的产品身份和批准状态。
+
+尤其是旧 PRD/总体架构的部分原则与新方向相似，但不构成新 Factory 设计原件；旧 2+N 治理仍为 PROPOSED。新基线缺口继续保持 BLOCKED。

@@ -30,6 +30,7 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 - [21 个历史 Skills 能力审计](docs/audit/skills-inventory.md)
 - [旧 Harness Skills 参考目录](references/legacy-skills/README.md)
 - [旧 Harness 规范与操作手册](references/legacy-standards/README.md)
+- [车辆材料审核 V5.1 / V5.2 版本化案例](references/case-benchmarks/vehicle-review/README.md)
 
 ## 开发原则
 

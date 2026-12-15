@@ -80,3 +80,20 @@ Library 中的 Infographic Design Harness / Style Harness 属于独立科研绘�
 | 车辆审核 V0 严格视觉失败记录 | negative-case | `references/negative-cases/` | 保留 55/100 失败、P0 问题与 G7 阻塞的原始记录 |
 
 每个文件的来源 Commit、原路径、Git blob SHA、SHA-256、字节数、目标路径、许可状态与迁移 Commit 见 `docs/audit/asset-manifest.json`。6/6 文件的源/目标 Git blob SHA、SHA-256、字节数和解码内容均已复验一致。
+
+
+## 7. 跨境物流智能装车候选案例（2026-12-15）
+
+来源：[fde-case-portfolio backup/export-20261215](https://github.com/yy3413230124-cell/fde-case-portfolio/tree/backup/export-20261215)，Commit `c6b34d98e9794c17460aeb7cc82db11dbcee8666`。
+
+本次迁移 11 项资产：原始恢复包说明、文章离线版、原始 Markdown、复现说明、原始 Space 来源与附件清单、主工作台 HTML、4 个子可视化 HTML、Node.js 单文件工程。完整来源与目标哈希见 `docs/audit/asset-manifest.json`，批次为 `2026-12-15-002`。
+
+**保留为 candidate，不升级为 Gold。** 该案例有可复用的确定性装箱算法、三维交互、自然语言约束提取、原句回溯、未知条件拦截和复现实验说明；但当前迁移证据仍有边界：
+
+- 文章内含原 ChatGPT Space 的 `visualize:` 附件引用，当前 GitHub 导出尚未把这些引用全部转换成可移植资源。
+- 源复现说明记录 35 项检查和 20 批合成订单回测；本次迁移只完成文件哈希复验，没有重新运行工程。
+- 无真实车队现场试验、真实模型端点准确率/时延/成本测量或生产部署证据。
+- 几何装箱通过不代表实际装车许可；重量、轴荷、包装承压、固定方式、门洞和装卸设备净空仍需现场核验。
+- 来源导出没有明确的再分发许可，本次仅在仓库所有者授权下作内部迁移，不代表可对外分发。
+
+该候选可用于算法、交互、工程复现和文章叙事研究，不得把合成数据结果写成真实业务收益。

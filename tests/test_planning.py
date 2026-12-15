@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import yaml
+from jsonschema import Draft202012Validator, validate as validate_json_schema
 from typer.testing import CliRunner
 
 from fdecase.cli import app
@@ -188,3 +189,39 @@ def test_skill_registry_records_only_verified_chatgpt_connections() -> None:
     assert matches["figma-generate-design"]["status"] == "ready"
     assert matches["figma-use"]["status"] == "ready"
     assert matches["figma-3d-transforms"]["status"] == "unverified"
+
+
+def test_workspace_yaml_files_validate_against_checked_in_json_schemas(tmp_path: Path) -> None:
+    root = create_workspace(tmp_path / "case", "schema-case", "Schema Case", "technical")
+    schema_dir = Path(__file__).resolve().parents[1] / "schemas"
+    pairs = [
+        ("case.yaml", "case.schema.json"),
+        ("evidence.yaml", "evidence.schema.json"),
+        ("visual-plan.yaml", "visual-plan.schema.json"),
+        ("run-state.yaml", "run-state.schema.json"),
+    ]
+    for data_name, schema_name in pairs:
+        instance = yaml.safe_load((root / data_name).read_text(encoding="utf-8"))
+        schema = json.loads((schema_dir / schema_name).read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        validate_json_schema(instance=instance, schema=schema)
+
+
+def test_json_schema_rejects_invalid_case_type() -> None:
+    schema_dir = Path(__file__).resolve().parents[1] / "schemas"
+    schema = json.loads((schema_dir / "case.schema.json").read_text(encoding="utf-8"))
+    invalid_case = {
+        "schema_version": 1,
+        "case": {
+            "id": "bad-case",
+            "title": "Bad Case",
+            "type": "not-a-case-type",
+            "primary_angle": "technical",
+        },
+    }
+    try:
+        validate_json_schema(instance=invalid_case, schema=schema)
+    except Exception as error:
+        assert "not-a-case-type" in str(error)
+    else:
+        raise AssertionError("JSON Schema accepted an invalid case type")

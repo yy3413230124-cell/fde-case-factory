@@ -19,7 +19,7 @@ skills:
     task_types: [product-ui, visual_planning]
     runtime: external
     hosts:
-      chatgpt: {installation: unknown, tool_connection: unknown}
+      chatgpt: {installation: installed, tool_connection: connected}
       codex: {installation: unknown, tool_connection: unknown}
       claude_code: {installation: unknown, tool_connection: unknown}
     prerequisites: [figma-use]
@@ -29,7 +29,7 @@ skills:
     task_types: [product-ui, architecture, technical, visual_planning]
     runtime: external
     hosts:
-      chatgpt: {installation: unknown, tool_connection: unknown}
+      chatgpt: {installation: installed, tool_connection: connected}
       codex: {installation: unknown, tool_connection: unknown}
       claude_code: {installation: unknown, tool_connection: unknown}
     prerequisites: []
@@ -49,7 +49,7 @@ skills:
     task_types: [business-flow, architecture, visual_planning]
     runtime: external
     hosts:
-      chatgpt: {installation: unknown, tool_connection: unknown}
+      chatgpt: {installation: installed, tool_connection: connected}
       codex: {installation: unknown, tool_connection: unknown}
       claude_code: {installation: unknown, tool_connection: unknown}
     prerequisites: []
@@ -59,7 +59,7 @@ skills:
     task_types: [product-ui, visual_planning]
     runtime: external
     hosts:
-      chatgpt: {installation: unknown, tool_connection: unknown}
+      chatgpt: {installation: installed, tool_connection: connected}
       codex: {installation: unknown, tool_connection: unknown}
       claude_code: {installation: unknown, tool_connection: unknown}
     prerequisites: [figma-use]
@@ -79,7 +79,7 @@ skills:
     task_types: [product-ui, visual_planning]
     runtime: external
     hosts:
-      chatgpt: {installation: unknown, tool_connection: unknown}
+      chatgpt: {installation: installed, tool_connection: connected}
       codex: {installation: unknown, tool_connection: unknown}
       claude_code: {installation: unknown, tool_connection: unknown}
     prerequisites: [figma-use]
@@ -89,7 +89,7 @@ skills:
     task_types: [product-ui, production]
     runtime: external
     hosts:
-      chatgpt: {installation: unknown, tool_connection: unknown}
+      chatgpt: {installation: installed, tool_connection: connected}
       codex: {installation: unknown, tool_connection: unknown}
       claude_code: {installation: unknown, tool_connection: unknown}
     prerequisites: [figma-use]
@@ -99,7 +99,7 @@ skills:
     task_types: [product-ui, business-flow, architecture, visual_planning]
     runtime: external
     hosts:
-      chatgpt: {installation: unknown, tool_connection: unknown}
+      chatgpt: {installation: installed, tool_connection: connected}
       codex: {installation: unknown, tool_connection: unknown}
       claude_code: {installation: unknown, tool_connection: unknown}
     prerequisites: []
@@ -109,7 +109,7 @@ skills:
     task_types: [editorial, social]
     runtime: external
     hosts:
-      chatgpt: {installation: unknown, tool_connection: unknown}
+      chatgpt: {installation: installed, tool_connection: connected}
       codex: {installation: unknown, tool_connection: unknown}
       claude_code: {installation: unknown, tool_connection: unknown}
     prerequisites: []
@@ -119,7 +119,7 @@ skills:
     task_types: [social]
     runtime: external
     hosts:
-      chatgpt: {installation: unknown, tool_connection: unknown}
+      chatgpt: {installation: installed, tool_connection: connected}
       codex: {installation: unknown, tool_connection: unknown}
       claude_code: {installation: unknown, tool_connection: unknown}
     prerequisites: []
@@ -129,7 +129,7 @@ skills:
     task_types: [social]
     runtime: external
     hosts:
-      chatgpt: {installation: unknown, tool_connection: unknown}
+      chatgpt: {installation: installed, tool_connection: connected}
       codex: {installation: unknown, tool_connection: unknown}
       claude_code: {installation: unknown, tool_connection: unknown}
     prerequisites: []
@@ -139,7 +139,7 @@ skills:
     task_types: [editorial, social]
     runtime: external
     hosts:
-      chatgpt: {installation: unknown, tool_connection: unknown}
+      chatgpt: {installation: installed, tool_connection: connected}
       codex: {installation: unknown, tool_connection: unknown}
       claude_code: {installation: unknown, tool_connection: unknown}
     prerequisites: []

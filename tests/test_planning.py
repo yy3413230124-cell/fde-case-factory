@@ -159,3 +159,32 @@ def test_checked_in_json_schemas_are_valid_json() -> None:
         schema = json.loads((schema_dir / name).read_text(encoding="utf-8"))
         assert schema["$schema"].endswith("2020-12/schema")
         assert schema["type"] == "object"
+
+
+def test_skill_router_respects_prerequisite_availability(tmp_path: Path) -> None:
+    registry = yaml.safe_load(REGISTRY.read_text(encoding="utf-8"))
+    for skill in registry["skills"]:
+        if skill["id"] == "figma-use":
+            skill["hosts"]["codex"] = {
+                "installation": "not_installed",
+                "tool_connection": "not_connected",
+            }
+        elif skill["id"] == "figma-generate-design":
+            skill["hosts"]["codex"] = {
+                "installation": "installed",
+                "tool_connection": "connected",
+            }
+    path = tmp_path / "skill-registry.yaml"
+    path.write_text(yaml.safe_dump(registry, allow_unicode=True), encoding="utf-8")
+    matches = SkillRouter(path).route("product-ui", "codex")
+    by_id = {item["id"]: item for item in matches}
+    assert by_id["figma-generate-design"]["status"] == "unverified"
+    assert "figma-use is not ready" in by_id["figma-generate-design"]["reason"]
+
+
+def test_skill_registry_records_only_verified_chatgpt_connections() -> None:
+    router = SkillRouter(REGISTRY)
+    matches = {item["id"]: item for item in router.route("visual_planning", "chatgpt")}
+    assert matches["figma-generate-design"]["status"] == "ready"
+    assert matches["figma-use"]["status"] == "ready"
+    assert matches["figma-3d-transforms"]["status"] == "unverified"

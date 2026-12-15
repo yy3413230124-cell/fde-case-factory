@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from fdecase.workspace import WorkspaceError, atomic_write
@@ -63,7 +63,7 @@ def build_source_index(workspace: Path, source_roots: list[Path]) -> dict:
     return {
         "schema_version": 1,
         "case_id": workspace.name,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "hash_algorithm": "sha256",
         "roots": roots,
         "file_count": len(records),

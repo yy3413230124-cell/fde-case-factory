@@ -126,7 +126,7 @@ def _check_images(root: Path, issues: list[QAIssue], checks: list[str]) -> None:
             with Image.open(path) as image:
                 image.verify()
             checked += 1
-        except Exception as error:
+        except (OSError, ValueError, SyntaxError) as error:
             issues.append(QAIssue("ERROR", "IMAGE_CORRUPT", f"Invalid image {path.relative_to(root)}: {error}"))
     checks.append(f"Raster images: {checked} files verified")
 
@@ -205,7 +205,7 @@ def _check_browser(root: Path, issues: list[QAIssue], checks: list[str], screens
                     page.close()
             finally:
                 browser.close()
-    except Exception as error:
+    except (OSError, RuntimeError, ValueError) as error:
         issues.append(QAIssue("ERROR", "BROWSER_RUN_FAILED", f"Chromium browser QA failed: {error}"))
         checks.append("Browser QA: FAIL")
         return
@@ -242,7 +242,7 @@ def _check_pdf(root: Path, issues: list[QAIssue], checks: list[str], screenshots
                 pixmap.save(screenshot)
                 screenshots.append(screenshot)
         checks.append(f"PDF QA: {page_count} pages rendered")
-    except Exception as error:
+    except (OSError, RuntimeError, ValueError, fitz.FileDataError) as error:
         issues.append(QAIssue("ERROR", "PDF_INVALID", f"PDF could not be opened or rendered: {error}"))
 
 

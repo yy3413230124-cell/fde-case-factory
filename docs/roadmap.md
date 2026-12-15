@@ -60,9 +60,26 @@ M1 的范围仅为 Workspace 与四个核心 CLI 命令；Skills Registry、Cont
 
 ## M2｜策划和视觉任务管理
 
-**状态：PLANNED**
+**状态：IN PROGRESS**
 
-按 V1.0 实现 case/evidence/visual-plan 数据校验、editorial-plan 模板、Skill Registry、Context Packer 和 Agent Task Packet。首期优先 Manual Agent Adapter，不建设大型自主 Agent 调度平台。
+按 V1.0 实现：
+- Pydantic v2 合同：case、evidence、visual-plan、run-state。
+- JSON Schema 文件：schemas/。
+- editorial-plan 模板。
+- Skill Registry：区分项目内置 Skill 与外部 Skill，并按宿主记录安装和工具连接状态；unknown 不等于 ready。
+- Skill Router：按任务类型和宿主可用性匹配专业能力。
+- Context Packer：按六阶段选择必要文件，限制上下文体积；外部源文件必须先审计、按路径显式选择并复核 SHA-256。
+- Manual Agent Adapter：生成持久化 Agent Task Packet，不假设 Codex、Claude Code 与 ChatGPT 共享 Skills 或连接权限。
+- CLI：validate、context、task。
+
+当前已实现并待 CI 验收：
+- Pydantic 数据模型与跨文件引用校验。
+- Figma / Canva Skill Registry 初始条目；外部宿主能力均标记 unknown，不虚报安装或连接。
+- fde-case-editor 与 fde-visual-director 两个项目内置 Skill。
+- 阶段化 Context Packer 与 SHA-256 源文件引用检查。
+- Manual Agent Task Packet。
+
+M2 验收：不同类型案例的 case/evidence/visual-plan 可以通过 Schema 校验；Skill 路由不把未知能力标为可用；不同阶段生成的上下文仅包含任务需要的资料；任务包可以交给外部 Agent 执行并把结果写回约定文件。
 
 ## M3｜出版引擎
 

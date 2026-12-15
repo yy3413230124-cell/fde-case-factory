@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FDE Case Factory Case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "type",
+        "primary_angle"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "product",
+            "technical",
+            "business",
+            "system",
+            "agent",
+            "comprehensive"
+          ]
+        },
+        "language": {
+          "type": "string"
+        },
+        "primary_angle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reader_promise": {
+          "type": "string"
+        },
+        "key_points": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "learning_outcomes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "writing": {
+      "type": "object"
+    },
+    "visual": {
+      "type": "object"
+    },
+    "implementation": {
+      "type": "object"
+    },
+    "publishing": {
+      "type": "object"
+    }
+  }
+}

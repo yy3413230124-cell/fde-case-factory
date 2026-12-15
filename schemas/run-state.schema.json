@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FDE Case Factory Run State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "current_stage",
+    "stages",
+    "next_action",
+    "blocked"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "current_stage": {
+      "enum": [
+        "intake",
+        "editorial",
+        "visual_planning",
+        "production",
+        "publishing",
+        "quality"
+      ]
+    },
+    "stages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intake",
+        "editorial",
+        "visual_planning",
+        "production",
+        "publishing",
+        "quality"
+      ],
+      "properties": {
+        "intake": {
+          "type": "string"
+        },
+        "editorial": {
+          "type": "string"
+        },
+        "visual_planning": {
+          "type": "string"
+        },
+        "production": {
+          "type": "string"
+        },
+        "publishing": {
+          "type": "string"
+        },
+        "quality": {
+          "type": "string"
+        }
+      }
+    },
+    "last_checkpoint": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "artifact",
+        "revision"
+      ],
+      "properties": {
+        "artifact": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "next_action": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blocked": {
+      "type": "boolean"
+    }
+  }
+}

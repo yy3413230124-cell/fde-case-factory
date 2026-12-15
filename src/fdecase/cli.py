@@ -10,10 +10,14 @@ from pathlib import Path
 
 import typer
 
+from fdecase.context import build_context
 from fdecase.intake import audit_sources
+from fdecase.task_packets import build_task_packet
+from fdecase.validation import validate_workspace
 from fdecase.workspace import (
     STAGES,
     WorkspaceError,
+    atomic_write,
     create_workspace,
     load_state,
     resolve_workspace,
@@ -169,6 +173,81 @@ def resume(
             typer.echo(f"Next action: {action}")
         typer.echo("State was read from disk; no stage was advanced.")
     except (WorkspaceError, OSError) as error:
+        _handle_error(error)
+
+
+
+def _registry_default() -> Path:
+    return Path(__file__).resolve().parents[2] / "configs" / "skill-registry.yaml"
+
+
+@app.command()
+def validate(
+    workspace: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True),
+    registry: Path = typer.Option(_registry_default(), "--registry", help="Skill registry YAML."),
+) -> None:
+    """Validate case, evidence, visual plan, run state and cross-file references."""
+    try:
+        root = resolve_workspace(workspace)
+        errors = validate_workspace(root, registry.expanduser().resolve())
+        if errors:
+            typer.secho(f"Validation failed ({len(errors)} issue(s)):", fg=typer.colors.RED)
+            for error in errors:
+                typer.echo(f"- {error}")
+            raise typer.Exit(code=1)
+        typer.secho("Workspace contracts: PASS", fg=typer.colors.GREEN)
+    except (WorkspaceError, OSError, ValueError) as error:
+        _handle_error(error)
+
+
+@app.command("context")
+def pack_context(
+    workspace: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True),
+    stage: str = typer.Argument(..., help="One of the six V1.0 stages."),
+    source_file: list[str] = typer.Option(
+        [], "--source-file", help="Include an audited source path; repeat to add more files.",
+    ),
+    output: Path | None = typer.Option(None, "--output", help="Write packed context to this file."),
+) -> None:
+    """Print or save a stage-specific, size-bounded Agent context."""
+    try:
+        root = resolve_workspace(workspace)
+        packed = build_context(root, stage, source_file)
+        if output:
+            destination = output.expanduser().resolve()
+            atomic_write(destination, packed)
+            typer.echo(f"Context written: {destination}")
+        else:
+            typer.echo(packed, nl=False)
+    except (WorkspaceError, OSError, ValueError) as error:
+        _handle_error(error)
+
+
+@app.command()
+def task(
+    workspace: Path = typer.Argument(..., exists=True, file_okay=False, dir_okay=True),
+    stage: str = typer.Argument(..., help="One of the six V1.0 stages."),
+    host: str = typer.Option("manual", "--host", help="manual, chatgpt, codex or claude_code."),
+    source_file: list[str] = typer.Option(
+        [], "--source-file", help="Include an audited source path; repeat to add more files.",
+    ),
+    output: Path | None = typer.Option(None, "--output", help="Override generated task packet path."),
+    registry: Path = typer.Option(_registry_default(), "--registry", help="Skill registry YAML."),
+) -> None:
+    """Generate a persistent task packet for an external Agent."""
+    try:
+        root = resolve_workspace(workspace)
+        packet = build_task_packet(
+            root, stage, host, source_file, registry.expanduser().resolve()
+        )
+        destination = (
+            output.expanduser().resolve()
+            if output
+            else root / ".fdecase" / "tasks" / f"{stage}.md"
+        )
+        atomic_write(destination, packet)
+        typer.secho(f"Task packet written: {destination}", fg=typer.colors.GREEN)
+    except (WorkspaceError, OSError, ValueError) as error:
         _handle_error(error)
 
 

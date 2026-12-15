@@ -1,0 +1,20 @@
+schema_version: 1
+types:
+  - id: product-ui
+    purpose: Show a product interface, page composition or interaction state.
+    recommended_tools: [figma, browser, screenshot]
+  - id: business-flow
+    purpose: Explain ordered business steps, roles or handoffs.
+    recommended_tools: [figjam, svg]
+  - id: architecture
+    purpose: Explain modules, services, dependencies and data flow.
+    recommended_tools: [figma, figjam, svg]
+  - id: technical
+    purpose: Explain algorithms, state transitions, spatial relationships or mechanisms.
+    recommended_tools: [figma, svg, python, threejs]
+  - id: data-chart
+    purpose: Communicate measured data with explicit metric definitions.
+    recommended_tools: [python, svg]
+  - id: editorial
+    purpose: Establish article identity, chapter mood or publication cover.
+    recommended_tools: [figma, canva]

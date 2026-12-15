@@ -1,0 +1,146 @@
+schema_version: 1
+skills:
+  - id: fde-case-editor
+    purpose: Project-driven technical article planning and editing.
+    task_types: [editorial, production]
+    runtime: project_bundled
+    hosts: {}
+    prerequisites: []
+    outputs: [editorial-plan.md, article.md]
+  - id: fde-visual-director
+    purpose: Visual art direction, evidence mapping and visual quality planning.
+    task_types: [visual_planning, production]
+    runtime: project_bundled
+    hosts: {}
+    prerequisites: []
+    outputs: [visual-plan.yaml, assets/]
+  - id: figma-generate-design
+    purpose: Complex product pages and high-fidelity UI design in Figma.
+    task_types: [product-ui, visual_planning]
+    runtime: external
+    hosts:
+      chatgpt: {installation: unknown, tool_connection: unknown}
+      codex: {installation: unknown, tool_connection: unknown}
+      claude_code: {installation: unknown, tool_connection: unknown}
+    prerequisites: [figma-use]
+    outputs: [editable Figma design, PNG]
+  - id: figma-use
+    purpose: Inspect and edit Figma files using the connected Figma tool.
+    task_types: [product-ui, architecture, technical, visual_planning]
+    runtime: external
+    hosts:
+      chatgpt: {installation: unknown, tool_connection: unknown}
+      codex: {installation: unknown, tool_connection: unknown}
+      claude_code: {installation: unknown, tool_connection: unknown}
+    prerequisites: []
+    outputs: [Figma file]
+  - id: figma-generate-diagram
+    purpose: Generate supported flow, sequence, state, Gantt and ER diagrams.
+    task_types: [business-flow, architecture, technical, visual_planning]
+    runtime: external
+    hosts:
+      chatgpt: {installation: unknown, tool_connection: unknown}
+      codex: {installation: unknown, tool_connection: unknown}
+      claude_code: {installation: unknown, tool_connection: unknown}
+    prerequisites: [figma-use]
+    outputs: [editable Figma diagram]
+  - id: figma-use-figjam
+    purpose: Create and edit collaborative FigJam boards.
+    task_types: [business-flow, architecture, visual_planning]
+    runtime: external
+    hosts:
+      chatgpt: {installation: unknown, tool_connection: unknown}
+      codex: {installation: unknown, tool_connection: unknown}
+      claude_code: {installation: unknown, tool_connection: unknown}
+    prerequisites: []
+    outputs: [FigJam board]
+  - id: figma-generate-library
+    purpose: Build design systems and reusable component libraries.
+    task_types: [product-ui, visual_planning]
+    runtime: external
+    hosts:
+      chatgpt: {installation: unknown, tool_connection: unknown}
+      codex: {installation: unknown, tool_connection: unknown}
+      claude_code: {installation: unknown, tool_connection: unknown}
+    prerequisites: [figma-use]
+    outputs: [Figma component library]
+  - id: figma-3d-transforms
+    purpose: Apply perspective and isometric transformations to design elements.
+    task_types: [technical, visual_planning]
+    runtime: external
+    hosts:
+      chatgpt: {installation: unknown, tool_connection: unknown}
+      codex: {installation: unknown, tool_connection: unknown}
+      claude_code: {installation: unknown, tool_connection: unknown}
+    prerequisites: [figma-use]
+    outputs: [Figma transformed visual]
+  - id: figma-add-prototyping
+    purpose: Add interactive prototype links and transitions in Figma.
+    task_types: [product-ui, visual_planning]
+    runtime: external
+    hosts:
+      chatgpt: {installation: unknown, tool_connection: unknown}
+      codex: {installation: unknown, tool_connection: unknown}
+      claude_code: {installation: unknown, tool_connection: unknown}
+    prerequisites: [figma-use]
+    outputs: [interactive Figma prototype]
+  - id: figma-design-to-code
+    purpose: Translate approved Figma designs into implementation code.
+    task_types: [product-ui, production]
+    runtime: external
+    hosts:
+      chatgpt: {installation: unknown, tool_connection: unknown}
+      codex: {installation: unknown, tool_connection: unknown}
+      claude_code: {installation: unknown, tool_connection: unknown}
+    prerequisites: [figma-use]
+    outputs: [implementation source]
+  - id: figma-create-new-file
+    purpose: Create new Figma Design, FigJam or Slides files.
+    task_types: [product-ui, business-flow, architecture, visual_planning]
+    runtime: external
+    hosts:
+      chatgpt: {installation: unknown, tool_connection: unknown}
+      codex: {installation: unknown, tool_connection: unknown}
+      claude_code: {installation: unknown, tool_connection: unknown}
+    prerequisites: []
+    outputs: [new Figma file]
+  - id: canva-apply-brand
+    purpose: Apply a brand kit to communication and marketing assets.
+    task_types: [editorial, social]
+    runtime: external
+    hosts:
+      chatgpt: {installation: unknown, tool_connection: unknown}
+      codex: {installation: unknown, tool_connection: unknown}
+      claude_code: {installation: unknown, tool_connection: unknown}
+    prerequisites: []
+    outputs: [branded Canva design]
+  - id: canva-instagram-post
+    purpose: Create Instagram social post assets.
+    task_types: [social]
+    runtime: external
+    hosts:
+      chatgpt: {installation: unknown, tool_connection: unknown}
+      codex: {installation: unknown, tool_connection: unknown}
+      claude_code: {installation: unknown, tool_connection: unknown}
+    prerequisites: []
+    outputs: [social post]
+  - id: canva-social-media-campaign
+    purpose: Create multi-format social media campaigns.
+    task_types: [social]
+    runtime: external
+    hosts:
+      chatgpt: {installation: unknown, tool_connection: unknown}
+      codex: {installation: unknown, tool_connection: unknown}
+      claude_code: {installation: unknown, tool_connection: unknown}
+    prerequisites: []
+    outputs: [campaign assets]
+  - id: canva-thumbnail-maker
+    purpose: Create publication and video thumbnails.
+    task_types: [editorial, social]
+    runtime: external
+    hosts:
+      chatgpt: {installation: unknown, tool_connection: unknown}
+      codex: {installation: unknown, tool_connection: unknown}
+      claude_code: {installation: unknown, tool_connection: unknown}
+    prerequisites: []
+    outputs: [thumbnail]

@@ -97,19 +97,38 @@ M2 只完成策划、视觉规划、Skill 路由和 Agent 文件接口；没有�
 
 ## M3｜出版引擎
 
-**状态：IN PROGRESS**
+<badge>COMPLETE</badge>
 
-按 PRD 第八章与第十七章实现：
-- Markdown-it-py：解析唯一正文源 `article.md`，默认禁用原始 HTML。
-- Jinja2：独立 HTML 出版模板。
-- CSS：桌面/移动阅读样式与独立 print CSS。
-- 图片资产：校验本地路径，拒绝路径穿越和符号链接，复制到 HTML 出版目录；外部 HTTP(S) 图片保留。
-- HTML：单栏文档式阅读、标题锚点、图片放大、代码/表格样式、响应式布局、外链安全属性。
-- Playwright Chromium：实际浏览器渲染并导出 A4 PDF。
-- PDF：独立封面、分页样式、图文尽量保持、页码。
+**状态：PASS（2026-12-15）**
+
+实现与验收依据：PR #19；合并 Commit：`142ae265ffd1306fe4ed29a83f48f7d294cac20f`。
+
+已交付：
+- Markdown-it-py 解析唯一正文源 `article.md`，默认禁用原始 HTML。
+- Jinja2 独立 HTML 出版模板与桌面/移动阅读 CSS。
+- 独立 print CSS：A4、封面、分页和页码。
+- 标题锚点、表格、代码块、图片放大、外部链接安全属性。
+- 本地图片路径校验；拒绝路径穿越、缺失文件和符号链接；复制图片到出版目录。
+- 外部 HTTP(S) 图片引用保留。
+- Playwright Chromium 实际渲染 HTML 并导出 PDF。
+- PDF 采用临时文件生成后替换正式产物，避免失败时留下半成品。
+- 出版模板随 Python wheel 打包，避免只在源码仓库可用。
 - CLI：`fdecase render html`、`fdecase render pdf`。
 
-当前实现进入 Windows / Ubuntu CI 与真实 Chromium 集成验收。M3 不提前承担 M4 的完整浏览器 QA、移动端视觉门禁、PDF 逐页检查和最终交付包。
+自动化验收：
+- Windows / Ubuntu Python 3.12：PASS。
+- pytest：51/51 通过（两个平台）。
+- Ruff：通过（两个平台）。
+- Chromium HTML / PDF 集成测试：通过。
+- 图片复制、路径穿越、缺失图片、HTML 注入防护：通过。
+- 资产审计与全量测试工作流：通过。
+
+CI 证据：
+- [Windows / Ubuntu Python CI](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49574587315)
+- [资产审计与全量测试 CI](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49574587364)
+- [文档更新后的资产审计复验](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49574774626)
+
+M3 完成同一 Markdown 正文生成独立 HTML 与 PDF。浏览器视觉回归、移动端截图验收、PDF 逐页质量报告和交付包完整性门禁留在 M4。
 
 ## M4｜质量引擎
 

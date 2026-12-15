@@ -29,3 +29,8 @@
 先读 `METHOD.md`，再分别读两份 `guide/editorial.md` 和 `guide/figure-plan.md`。从文章中学习项目叙事、读者问题与图文关系；从 proof 与 provenance 学习证据如何关联。不要直接复制其阶段流程或门禁为 Factory V1.0 规范，也不要将候选样板标为正式 Gold。
 
 本包的全部文件来源、Git blob SHA、SHA-256、字节数、目标路径、迁移 Commit 与许可状态，统一记录在 `docs/audit/asset-manifest.json`。
+
+
+## 来源完整性复核
+
+`city/provenance.json` 与 `factory/provenance.json` 中 34 条 `fileSha256` 声明全部与当前 Git 分支中的文件字节不一致（0/34 匹配）。本次没有改写源 provenance 文件。每个迁移文件都重新计算了 SHA-256，并与目标文件进行对照；源/目标 Git blob SHA 和 SHA-256 均一致。逐文件对照见仓库 `docs/audit/provenance-integrity-report.json`，当前有效值见 `docs/audit/asset-manifest.json`。

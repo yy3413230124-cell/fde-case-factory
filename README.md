@@ -54,9 +54,13 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 
 | 里程碑 | 状态 |
 |---|---|
-| M0-A 仓库初始化、GitHub 历史审计与参考迁移 | 完成：153 条 GitHub 资产；11 个 Library ZIP 内容审计；3 个负面案例摘要；7 个 INACTIVE Skill 候选索引 |
-| M0-B V1.0 设计基线、正式 Schema 与活动 Skill Registry | BLOCKED：[Issue #2](https://github.com/yy3413230124-cell/fde-case-factory/issues/2)；等待原始设计文档 |
-| M1 Workspace / CLI / 文件审计 / 状态与恢复 | BLOCKED：Issue #2 解阻后再按基线实现，不自行定义核心契约 |
+| M0 历史资产审计与 V1.0 设计基线 | 已完成 |
+| M1 Workspace / CLI / 文件审计 / 状态与恢复 | 已完成 |
+| M2 策划与视觉任务管理 | 已完成 |
+| M3 Markdown → HTML / PDF 数字出版 | 已完成 |
+| M4 出版质量引擎 | 进行中（PR #21） |
+| M5 历史案例回归验证 | 未开始 |
+| M6 V1.0 完整生产验证 | 未开始 |
 
 
 

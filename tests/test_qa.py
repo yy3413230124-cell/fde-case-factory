@@ -126,6 +126,16 @@ def test_quality_engine_matches_duplicate_heading_anchor_suffixes(tmp_path: Path
     assert not any(issue.code == "ANCHOR_MISSING" for issue in result.issues)
 
 
+def test_quality_engine_normalizes_punctuation_in_heading_anchors(tmp_path: Path) -> None:
+    root = _published_workspace(tmp_path)
+    (root / "article.md").write_text(
+        "# Anchor normalization\n\n## Foo - Bar\n\n[Section](#foo-bar)\n",
+        encoding="utf-8",
+    )
+    result = run_quality_checks(root)
+    assert not any(issue.code == "ANCHOR_MISSING" for issue in result.issues)
+
+
 def test_quality_engine_rejects_data_url_images_consistently_with_renderer(tmp_path: Path) -> None:
     root = _published_workspace(tmp_path)
     (root / "article.md").write_text(

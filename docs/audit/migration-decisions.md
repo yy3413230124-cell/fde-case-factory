@@ -16,7 +16,7 @@
 | 车辆材料审核 V5.1 / V5.2 | references/case-benchmarks/vehicle-review/、references/negative-cases/vehicle-review-v5.2/ | 58 条迁移记录、46 个唯一源文件版本；12 条为明确登记的同源分类镜像 | V5.1 R2 G9 为历史签收；V5.2 仍 9/11、G9/G10 BLOCKED；不拼接状态 |
 | 旧 Harness 视觉决策与负面 RCA | references/legacy-decisions/、references/negative-cases/ | 第一批 6 项已完成物理迁移；清单记录源/目标 SHA-256 与迁移 Commit | 已迁移文件仅作历史参考，不直接成为 V1.0 活动规范 |
 | 旧 Harness PRD / 总体架构 / 治理提案 | references/legacy-design/fde-case-harness/ | 第四批 5 项历史设计文件已迁移并复验 | 产品身份和实现合同属于旧 Harness；PROPOSED 文档不升格为批准决策 |
-| Library 案例 ZIP | references/library-index/ | 先迁移包级 manifest 与 SHA-256，不复制整包 | 原件仍在 Library；只有通过逐项审计的内容才可提取 |
+| Library 案例 ZIP | docs/audit/library-package-audit.json | 11/11 ZIP SHA-256 与 CRC 通过；613 个成员、无危险路径；不复制整包 | 原件仍在 Library；逐文件质量/许可检查通过后才可选择性提取 |
 | 外部动画 Skills | skills/external/ | 注册 upstream、commit、license 和用途，不默认复制代码 | 11 项 Skills 来自外部锁定包，按 MIT 许可与依赖边界逐项处理 |
 
 ## 2. 明确不整体迁移
@@ -47,7 +47,8 @@
 
 - [x] 新仓库建立。
 - [x] 相关 GitHub 仓库、分支、开放 PR 审计。
-- [x] 代表性 Library ZIP 完整性与包级 SHA-256 核验。
+- [x] 11 个 Library ZIP 包级 SHA-256、CRC、路径安全与重复成员核验。
+- [ ] Library ZIP 内部文件逐项筛选与选择性迁移；不允许整包导入。
 - [x] 新旧规范冲突清单（基于当前可见来源）。
 - [x] 设计基线来源全范围复核完成；仅找到旧 Harness PRD/架构，已确认不能替代 Factory 基线。
 - [ ] 设计基线原件找回与冻结。

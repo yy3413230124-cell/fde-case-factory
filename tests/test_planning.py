@@ -21,6 +21,8 @@ REGISTRY = Path(__file__).resolve().parents[1] / "configs" / "skill-registry.yam
 def test_new_workspace_passes_v1_contract_validation(tmp_path: Path) -> None:
     root = create_workspace(tmp_path / "case", "sample-case", "Sample", "technical")
     assert validate_workspace(root, REGISTRY) == []
+    editorial = (root / "editorial-plan.md").read_text(encoding="utf-8")
+    assert "文章定位" in editorial and "FDE 能力映射" in editorial
 
 
 def test_evidence_rejects_claims_with_unknown_source_ids(tmp_path: Path) -> None:

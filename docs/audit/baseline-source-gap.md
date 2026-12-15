@@ -99,3 +99,13 @@ Library 中的 02_交付方法论.pdf 是 FDE 岗位交付方法论资料，包�
 旧 Harness 的 21 个本地 Skills、注册表、外部 Skill 来源清单、真实性/执行/安全政策和历史制作规范已迁移到 `references/legacy-skills/` 与 `references/legacy-standards/`。能力审计见 `docs/audit/skills-inventory.md`。
 
 这些资产已经保留，但**新 Factory 活动 Skill 注册表尚未建立**。在 V1.0 设计原件找到之前，不把旧 Skill 路径、Schema、依赖、P0/P1 优先级、G0–G10、20-task DAG 或旧 CLI 路径复制为新合同。
+
+
+## 合并后的再次核验（2026-12-15）
+
+- 新仓库 main 已更新至 597d322a0c36c2111027e578558a1f8e7bbbac9f；279 个 tree entries 中没有 Factory V1.0 产品需求/总体设计原件。新增文件均为审计、历史参考、负面案例摘要、候选 Skill 索引和审计工具。
+- 当前 Project conversation 文件索引列出 11 个历史 ZIP 附件，没有对应的 Factory V1.0 设计文档。
+- 对 Library 再次搜索精确名称 FDE_Case_Factory_V2.1_完整升级包、FDE Case Factory V2.1、FDE Case Factory V3 和 FDE_Case_Factory_V3，没有命中对应的 V2.1/V3 完整升级包；语义搜索返回的是旧 Harness 审计文本，不是 Factory V2.1/V3 产品设计。
+- ChatGPT Space 列表返回 0 个可访问 Space；按 Factory V1.0、设计文档、六阶段/CLI 等关键词搜索 Pages，只命中两份跨境物流智能装车页面，没有 Factory 产品设计页。
+
+**最终结论不变：** 不能把旧 Harness PRD、历史审计文本或跨境物流案例 Page 改名为 Factory V1.0 设计基线。原件找回前，M1 核心契约与实现保持 BLOCKED。

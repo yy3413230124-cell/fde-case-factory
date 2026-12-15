@@ -29,7 +29,8 @@
       "destination_repository": "yy3413230124-cell/fde-case-factory",
       "destination_branch": "audit/first-asset-migration-2026-12-15",
       "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution.",
-      "migration_batch": "2026-12-15-001"
+      "migration_batch": "2026-12-15-001",
+      "source_type": "github"
     },
     {
       "asset_id": "hist-adr-010-iterative-visual-creation",
@@ -51,7 +52,8 @@
       "destination_repository": "yy3413230124-cell/fde-case-factory",
       "destination_branch": "audit/first-asset-migration-2026-12-15",
       "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution.",
-      "migration_batch": "2026-12-15-001"
+      "migration_batch": "2026-12-15-001",
+      "source_type": "github"
     },
     {
       "asset_id": "hist-adr-011-responsive-layout",
@@ -73,7 +75,8 @@
       "destination_repository": "yy3413230124-cell/fde-case-factory",
       "destination_branch": "audit/first-asset-migration-2026-12-15",
       "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution.",
-      "migration_batch": "2026-12-15-001"
+      "migration_batch": "2026-12-15-001",
+      "source_type": "github"
     },
     {
       "asset_id": "hist-adr-013-article-primary-deliverable",
@@ -95,7 +98,8 @@
       "destination_repository": "yy3413230124-cell/fde-case-factory",
       "destination_branch": "audit/first-asset-migration-2026-12-15",
       "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution.",
-      "migration_batch": "2026-12-15-001"
+      "migration_batch": "2026-12-15-001",
+      "source_type": "github"
     },
     {
       "asset_id": "neg-visual-acceptance-bypass-rca",
@@ -117,7 +121,8 @@
       "destination_repository": "yy3413230124-cell/fde-case-factory",
       "destination_branch": "audit/first-asset-migration-2026-12-15",
       "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution.",
-      "migration_batch": "2026-12-15-001"
+      "migration_batch": "2026-12-15-001",
+      "source_type": "github"
     },
     {
       "asset_id": "neg-vehicle-review-v0-visual-fail",
@@ -139,7 +144,8 @@
       "destination_repository": "yy3413230124-cell/fde-case-factory",
       "destination_branch": "audit/first-asset-migration-2026-12-15",
       "license_status": "No explicit license metadata identified; internal migration authorized by repository owner; not cleared for external redistribution.",
-      "migration_batch": "2026-12-15-001"
+      "migration_batch": "2026-12-15-001",
+      "source_type": "github"
     },
     {
       "asset_id": "cb-loading-source-readme",

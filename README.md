@@ -2,7 +2,7 @@
 
 FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统。本仓库是系统的唯一正式开发入口和规则维护入口。
 
-> 当前状态：Bootstrap / 历史资产审计进行中。V1.0 设计基线尚未冻结；在取得并核对《FDE Case Factory 产品需求与系统总体设计 V1.0》原件前，不得自行补写核心流程、业务 Schema 或 CLI 行为。
+> 当前状态：M0 仓库初始化、历史资产审计与选择性参考迁移已完成并合入 main（2026-12-15）。但 Factory V1.0 设计基线原件仍未找到，因此正式产品设计入库、核心 Schema、活动 Skill Registry 和 M1 Workspace/CLI/状态恢复实现均保持 BLOCKED；不得用旧 Harness 设计代替。
 
 ## 已确认的项目边界
 
@@ -19,6 +19,7 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 - [GitHub 历史仓库清单](docs/audit/repository-inventory.md)
 - [历史资产分类清单](docs/audit/asset-inventory.md)
 - [Library ZIP 包级完整性审计](docs/audit/library-package-audit.json)
+- [Library ZIP 内部内容审计与逐包裁决](docs/audit/library-content-audit.md)
 - [新旧规范冲突裁决](docs/audit/conflict-resolution.md)
 - [迁移决策与状态](docs/audit/migration-decisions.md)
 - [V1.0 设计基线来源缺口](docs/audit/baseline-source-gap.md)
@@ -30,6 +31,11 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 - [Work 教学样板与视觉基准](references/teaching-benchmarks/README.md)
 - [教学样板来源哈希复核报告](docs/audit/provenance-integrity-report.json)
 - [21 个历史 Skills 能力审计](docs/audit/skills-inventory.md)
+- [动效 Skills 候选索引（全部 INACTIVE）](references/skill-candidates/motion/README.md)
+- [Library 负面案例：消防缺图](references/negative-cases/library/fireplan-broken-hero.md)
+- [Library 负面案例：报价模拟标记冲突](references/negative-cases/library/quote-simulation-flag.md)
+- [Library 负面案例：P1-1B 只有任务书](references/negative-cases/library/p1-1b-task-brief-only.md)
+- [资产审计 Validator](scripts/validate_asset_audit.py)
 - [旧 Harness Skills 参考目录](references/legacy-skills/README.md)
 - [旧 Harness 规范与操作手册](references/legacy-standards/README.md)
 - [车辆材料审核 V5.1 / V5.2 版本化案例](references/case-benchmarks/vehicle-review/README.md)
@@ -48,7 +54,7 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 
 | 里程碑 | 状态 |
 |---|---|
-| M0 仓库建立与历史资产审计 | 进行中 |
-| V1.0 设计基线冻结 | 等待原始设计文档核验 |
-| M1 Workspace / CLI / 状态与恢复 | 未开始，禁止在基线缺失时自行定义核心契约 |
+| M0-A 仓库初始化、GitHub 历史审计与参考迁移 | 完成：153 条 GitHub 资产；11 个 Library ZIP 内容审计；3 个负面案例摘要；7 个 INACTIVE Skill 候选索引 |
+| M0-B V1.0 设计基线、正式 Schema 与活动 Skill Registry | BLOCKED：原始设计文档未找到 |
+| M1 Workspace / CLI / 文件审计 / 状态与恢复 | BLOCKED：等待 V1.0 基线，不自行定义核心契约 |
 

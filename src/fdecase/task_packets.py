@@ -56,6 +56,10 @@ def build_task_packet(
     effective_registry = registry_path or (
         Path(__file__).resolve().parents[2] / "configs" / "skill-registry.yaml"
     )
+    if not effective_registry.is_file():
+        effective_registry = (
+            Path(__file__).resolve().parent / "resources" / "configs" / "skill-registry.yaml"
+        )
     errors = validate_workspace(workspace, effective_registry)
     if errors:
         raise WorkspaceError("Task packet contract validation failed: " + "; ".join(errors))

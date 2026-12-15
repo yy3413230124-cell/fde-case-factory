@@ -44,7 +44,8 @@ def _check_content(root: Path, issues: list[QAIssue], checks: list[str]) -> set[
         checks.append("Content structure: FAIL")
         return set()
     source = article.read_text(encoding="utf-8")
-    headings = re.findall(r"^(#{1,6})\s+(.+?)\s*$", source, re.MULTILINE)
+    content_without_fences = re.sub(r"```.*?```|~~~.*?~~~", "", source, flags=re.DOTALL)
+    headings = re.findall(r"^(#{1,6})\s+(.+?)\s*$", content_without_fences, re.MULTILINE)
     if not headings or len(headings) == 0 or len([item for item in headings if len(item[0]) == 1]) != 1:
         issues.append(QAIssue("ERROR", "CONTENT_H1", "Article must contain exactly one H1 title."))
     previous = 0

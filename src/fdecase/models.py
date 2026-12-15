@@ -94,7 +94,7 @@ class EvidenceFile(ContractModel):
     claims: list[EvidenceClaim] = Field(default_factory=list)
 
     @model_validator(mode='after')
-    def unique_ids(self) -> 'EvidenceFile':
+    def unique_ids(self) -> EvidenceFile:
         source_ids = [item.id for item in self.sources]
         claim_ids = [item.id for item in self.claims]
         if len(source_ids) != len(set(source_ids)):
@@ -127,7 +127,7 @@ class VisualPlanFile(ContractModel):
     visuals: list[VisualItem] = Field(default_factory=list)
 
     @model_validator(mode='after')
-    def unique_visual_ids(self) -> 'VisualPlanFile':
+    def unique_visual_ids(self) -> VisualPlanFile:
         ids = [item.id for item in self.visuals]
         if len(ids) != len(set(ids)):
             raise ValueError('visual IDs must be unique')
@@ -178,7 +178,7 @@ class SkillRegistryFile(ContractModel):
     skills: list[SkillRecord]
 
     @model_validator(mode='after')
-    def unique_skill_ids(self) -> 'SkillRegistryFile':
+    def unique_skill_ids(self) -> SkillRegistryFile:
         ids = [item.id for item in self.skills]
         if len(ids) != len(set(ids)):
             raise ValueError('skill IDs must be unique')
@@ -192,7 +192,7 @@ def load_yaml_model(path: Path, model_type: type[ContractModel]) -> ContractMode
     except (OSError, yaml.YAMLError) as error:
         raise ValueError(f'cannot read {path.name}: {error}') from error
     if not isinstance(payload, dict):
-        raise ValueError(f'{path.name} must contain a YAML mapping')
+        raise TypeError(f'{path.name} must contain a YAML mapping')
     try:
         return model_type.model_validate(payload)
     except Exception as error:

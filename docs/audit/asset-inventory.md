@@ -97,3 +97,28 @@ Library 中的 Infographic Design Harness / Style Harness 属于独立科研绘�
 - 来源导出没有明确的再分发许可，本次仅在仓库所有者授权下作内部迁移，不代表可对外分发。
 
 该候选可用于算法、交互、工程复现和文章叙事研究，不得把合成数据结果写成真实业务收益。
+
+
+## 8. Work 教学样板与视觉基准（2026-12-15）
+
+来源：Portfolio PR #4 的 Draft 分支 `work-teaching-benchmarks`，Commit `b53310434ca0d75461b51c1b79a12b9ff3ce1e66`。迁移 41 项资产，包含两篇案例文章、写作方法、编辑标准、逐图策划、实验脚本、证据 JSON、原始来源记录、5 张 SVG 专业解释图、13 张 PDF 页面预览和冷启动试验记录。
+
+**样板状态：candidate，不是 Gold。** 原文章仍引用未迁移的 `shots/`、`rendered/` 图片；JPEG 是 PDF 页面预览而非浏览器原始截图；源 PR 仍为 Draft，源证明文件没有在本次迁移中重新执行。
+
+### 发现的来源完整性问题
+
+`city/provenance.json` 与 `factory/provenance.json` 中共 34 条 `fileSha256` 声明，经按当前 Git blob 原始字节重新计算后：
+
+- 声明匹配：0/34。
+- 声明不匹配：34/34。
+- 源文件和迁移目标的 Git blob SHA、重算 SHA-256、字节数仍全部一致。
+
+因此，**迁移本身完整，但旧 provenance 清单不能证明当前版本文件的哈希**。原始 provenance 文件按原文保留；实际 SHA-256 以 `docs/audit/asset-manifest.json` 为准，逐项差异见 `docs/audit/provenance-integrity-report.json`。不回写旧文件，以免掩盖历史状态。
+
+### 复用边界
+
+- `METHOD.md`、`guide/editorial.md` 和 `guide/figure-plan.md` 可作为文章叙事、读者问题和图文策划的参考，不直接升格为 V1.0 活动规范。
+- 城市案例含 OSM/ODbL 数据，许可和署名边界见 `city/kit/data/LICENSE.md`。
+- 城市样板的 P-13 生态/文保标签不一致已在图文策划中记录，不能作为无缺陷 Gold。
+- 工厂样板的 180 种组合、12 个边界案例和 45/21 结果属于源项目记录；本次迁移未重新执行。
+- `pilot/COLD-START-RESULT.md` 明确记录冷启动样板未通过 G7、G8–G10；作为负面案例保留，不得写成成功交付。

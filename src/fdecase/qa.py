@@ -10,6 +10,7 @@ from urllib.parse import unquote, urlsplit
 
 from markdown_it import MarkdownIt
 
+from fdecase.publishing.renderer import _launch_chromium
 from fdecase.workspace import atomic_write, resolve_workspace
 
 
@@ -208,7 +209,7 @@ def _check_browser(root: Path, issues: list[QAIssue], checks: list[str], screens
 
     try:
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch()
+            browser = _launch_chromium(playwright)
             try:
                 for name, width, height in (("desktop", 1440, 1000), ("mobile", 390, 844)):
                     page = browser.new_page(

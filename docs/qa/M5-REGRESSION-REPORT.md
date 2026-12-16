@@ -85,7 +85,7 @@
 
 **修复：**在 M5 分支增加本地链接资源打包，保留 `assets/` 相对路径，复制 CSV / HTML 等目标；拒绝缺失文件、路径穿越、符号链接和不支持的 URL scheme。另增加 `FDE_CHROMIUM` / `CHROMIUM_PATH` 可选可执行文件配置，便于本地使用已安装浏览器，不改变宿主机安全策略。
 
-新增测试覆盖本地下载和产品原型复制、缺失链接拒绝、路径穿越拒绝、浏览器可执行文件选择。`tests/test_publishing.py -k 'not pdf'`：8 passed。排除需要浏览器的测试后，Factory 本地回归：53 passed、2 deselected。完整跨平台 CI 将在本分支 Draft PR 中执行。
+新增测试覆盖本地下载和产品原型复制、缺失链接拒绝、路径穿越拒绝、浏览器可执行文件选择。`tests/test_publishing.py -k 'not pdf'`：10 passed、2 deselected。排除 `tests/test_qa.py` 与需要 PDF Chromium 的测试后，Factory 本地回归：55 passed、2 deselected。完整跨平台 CI 将在本分支 Draft PR 中执行。
 
 ## 6. M5 当前结论与下一步
 

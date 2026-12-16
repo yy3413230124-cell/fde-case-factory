@@ -47,5 +47,7 @@ jobs:
         run: python -m playwright install chromium
       - name: Run tests
         run: pytest
+      - name: Compile M5 regression scripts
+        run: python -m compileall -q scripts/m5
       - name: Lint
-        run: ruff check src tests
+        run: ruff check src tests scripts/m5

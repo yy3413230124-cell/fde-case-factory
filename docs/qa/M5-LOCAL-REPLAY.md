@@ -2,7 +2,7 @@
 
 本手册用于在不受当前 ChatGPT 执行容器浏览器策略限制的 Windows / WSL / Linux 环境中补齐 M5。当前 M5 状态仍为 PARTIAL / BLOCKED；GitHub 双平台 CI 通过不等于案例浏览器 E2E 通过。
 
-## 1. 环境
+## Windows PowerShell 环境准备\n\n在已获准运行本地开发浏览器的 Windows 环境中，从仓库根目录执行：\n\n```powershell\npy -3.12 -m venv .venv\n.\.venv\Scripts\Activate.ps1\npython -m pip install -e ".[dev]"\npython -m playwright install chromium\n$env:FDE_CHROMIUM = "C:\Program Files\Google\Chrome\Application\chrome.exe"\n$env:CHROMIUM_PATH = $env:FDE_CHROMIUM\nnode --version  # 城市规划案例要求 Node 24.x\n```\n\n如果使用 Playwright 自带 Chromium，可不设置两个浏览器路径变量。若单位策略禁止访问本地 HTTP / file URL，应在获准的开发环境完成验证；不要删除或绕过浏览器策略。\n\n四个原始 ZIP 解压到独立目录，例如 `cases\cad`、`cases\quotelab`、`cases\city`、`cases\pcb`。所有修复只在工作副本上进行，不覆盖原始压缩包。\n\nQUOTELAB 在 PowerShell 中可从仓库 Git Bash 执行 Git 补丁：\n\n```powershell\ngit -C .\cases\quotelab init\ngit -C .\cases\quotelab apply --check .\docs\qa\patches\QUOTELAB-M5-packaging-fix.patch\ngit -C .\cases\quotelab apply .\docs\qa\patches\QUOTELAB-M5-packaging-fix.patch\ngit -C .\cases\quotelab apply --check .\docs\qa\patches\QUOTELAB-M5-claims-correction.patch\ngit -C .\cases\quotelab apply .\docs\qa\patches\QUOTELAB-M5-claims-correction.patch\n```\n\n补丁路径请按仓库实际克隆目录调整。先执行 `--check`，只有检查通过才执行应用。\n\n## 1. 环境
 
 - Python：3.12.x（按各案例包的锁定依赖执行）。
 - Node.js：24.x（城市规划案例）。

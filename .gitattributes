@@ -1,1 +1,3 @@
 *.patch text eol=lf
+artifacts/m5/** -text
+artifacts/m5/**/SHA256SUMS text eol=lf

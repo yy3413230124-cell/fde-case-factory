@@ -114,4 +114,4 @@
 - 增加 FDE_CHROMIUM / CHROMIUM_PATH 可选环境变量，允许本地指定 Chromium 可执行文件；不绕过宿主机浏览器策略。
 - QUOTELAB 包发现根目录缺少后端 /readme 路由所需的 README.md，且浏览器验证脚本仍指向已不存在的 quote-v2/deps 目录。已准备独立补丁并在副本中验证，不覆盖 Personal Library 原始包。
 - 当前执行容器的 Chromium 企业策略为 URLBlocklist: ["*"]。即使指定系统 Chromium，访问 file:// 和本机 HTTP 仍返回 ERR_BLOCKED_BY_ADMINISTRATOR；不得通过删除或绕过该策略来伪造通过结果。
-\n- 新增 QUOTELAB 证据口径修正补丁，明确区分字段送审占比与真实工时 / 响应时延。\n
+\n- 新增 QUOTELAB 证据口径修正补丁，明确区分字段送审占比与真实工时 / 响应时延。\n\n- CAD 本轮新增 18 项 API 检查，包含 SQLite 重启持久化；结果写入 M5 执行报告。\n

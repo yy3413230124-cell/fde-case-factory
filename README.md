@@ -2,7 +2,7 @@
 
 FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统。本仓库是系统的唯一正式开发入口和规则维护入口。
 
-> 当前状态：M0–M3 已完成；M4 出版质量引擎已通过独立验收，最新 PR HEAD 的 Windows / Ubuntu 双平台 CI 全部通过（66/66 测试、Wheel smoke、资产审计与 Ruff）。PR #21 已合并；M5 四案例历史回归验证进行中（HTML 与工作区回归已完成；浏览器 E2E / 城市运行环境待补齐）。系统已具备六阶段工作区、资料审计、结构化合同、Skill 路由、阶段化上下文打包、Agent 任务包、Markdown → HTML / PDF 出版及自动化质量检查能力。正式设计基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
+> 当前状态：M0–M3 已完成；M4 出版质量引擎已通过独立验收并随 PR #21 合并；合并前 Windows / Ubuntu 双平台 CI 均为 66/66 测试通过。M5 四案例历史回归验证进行中（HTML 与工作区回归已完成；浏览器 E2E / 城市运行环境待补齐）。系统已具备六阶段工作区、资料审计、结构化合同、Skill 路由、阶段化上下文打包、Agent 任务包、Markdown → HTML / PDF 出版及自动化质量检查能力。正式设计基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
 
 ## 已确认的项目边界
 
@@ -60,12 +60,22 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 | M1 Workspace / CLI / 文件审计 / 状态与恢复 | 已完成 |
 | M2 策划与视觉任务管理 | 已完成 |
 | M3 Markdown → HTML / PDF 数字出版 | 已完成 |
-| M4 出版质量引擎 | 独立验收 PASS；Windows / Ubuntu 双平台 CI 通过，PR #21 待合并 |
+| M4 出版质量引擎 | 独立验收 PASS；Windows / Ubuntu 双平台 CI 通过；PR #21 已合并 |
 | M5 历史案例回归验证 | 进行中（四案例工作区与 HTML 回归通过；浏览器 / 城市 Node 运行待完成） |
 | M6 V1.0 完整生产验证 | 未开始 |
 
 
 
+
+## M5 四案例历史回归
+
+- [M5 回归计划](docs/qa/M5-REGRESSION-PLAN.md)
+- [M5 四案例执行报告](docs/qa/M5-REGRESSION-REPORT.md)
+- [M5 本地复跑手册（Windows / WSL / Linux）](docs/qa/M5-LOCAL-REPLAY.md)
+- [QUOTELAB 打包修复补丁](docs/qa/patches/QUOTELAB-M5-packaging-fix.patch)
+- [QUOTELAB 证据口径修正补丁](docs/qa/patches/QUOTELAB-M5-claims-correction.patch)
+
+当前 M5 仍为 PARTIAL / BLOCKED：四个 Workspace 与 HTML 出版回归完成，Factory 双平台 CI 通过；案例浏览器 E2E、城市规划 Node 24 运行和城市 PDF 尚未完成。
 ## CLI（当前已实现）
 
 ```bash

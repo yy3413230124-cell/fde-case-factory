@@ -1,0 +1,29 @@
+{
+  "run_date": "2026-12-16",
+  "case": "QUOTELAB",
+  "status": "PASS",
+  "checks_passed": 12,
+  "checks": [
+    "health and 600 seeded RFQs",
+    "overview preserves synthetic-data notice",
+    "create user RFQ",
+    "quote creates a review task",
+    "publish a new rules version",
+    "reject training without confirmed price",
+    "failed review remains pending",
+    "revision uses an explicit manual label",
+    "original RFQ is not overwritten",
+    "revised quote reuses original rules snapshot",
+    "candidate training remains inactive",
+    "candidate does not auto-activate"
+  ],
+  "database_sha256": "704a05ddbef74ccf704a09a3dc27378c3bb9a257ffd6644d07a8e7f122bfbe7a",
+  "candidate": "CAL-003",
+  "candidate_comparison": {
+    "baseline_version": "CAL-002",
+    "baseline_mape": 9.15,
+    "candidate_mape": 9.59,
+    "delta_pp": 0.44
+  },
+  "note": "Synthetic teaching data only. Candidate remains inactive because it underperformed the current baseline."
+}

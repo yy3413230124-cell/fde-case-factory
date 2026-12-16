@@ -1,0 +1,78 @@
+[
+  {
+    "file": "CAD-M5-fresh-candidate.zip",
+    "sha256": "87526170ccded1dee82e889f506ac7b7f5941fcea8359e902160aa0017a5c057",
+    "bytes": 3189641,
+    "entries": 49,
+    "sha256_entries": 48,
+    "required_files": {
+      "article.md": "edaff1236b30b70bf73dec5ec7b5a221c0b4f183a4ae7fd208a3b3d4ddde734a",
+      "publication/html/index.html": "f17d87352147d200dedfa6808a22e0e469e382e7393088bc72b2d0fbc5d4e259",
+      "publication/pdf/article.pdf": "abf290361b1524119316b63f36b238cc4e34c91eeaa009108b01cc00bf094268",
+      "manifest.json": "9796bb9afb0c77ceadafa5b40c4cf1e4136d6ba26f38f8ef4397607d28fa739f",
+      "qa-report.md": "cc46ca0a0be59bfd2235562797de6f64b2145bc7ca8f4a0a15f02653a8877fab",
+      "case.yaml": "52b7936390d385792e55c4d5ed89a3bdc3f2be5c3a5298a516193032545708dd",
+      "evidence.yaml": "9f430ff19d918cb73c96bfa61876af8fa0079e213623db23622e5669e471a17e",
+      "source-index.json": "2128445e275e9a49e66f7320cbfae0f9e1e9e6aa050257bb29acfb11d91cfd3a",
+      "editorial-plan.md": "cf733bc585b6e03f4a9607822c720ada3108413b8b656495a61edd02a2a60e64",
+      "visual-plan.yaml": "23dee13c2a95470756747491c6cedd8642f770cdeb3b009836a9431b71115d66"
+    }
+  },
+  {
+    "file": "QUOTELAB-M5-candidate.zip",
+    "sha256": "5e9ecd2d04425786adc5bb446089c1467ead9dbdc14a01cf8bc9785c99010de9",
+    "bytes": 3107780,
+    "entries": 49,
+    "sha256_entries": 48,
+    "required_files": {
+      "article.md": "6e22572cde3acb1ec23a54ff7e471a6f5ffb1e44d4e246e7bbd97d7d9171e7e3",
+      "publication/html/index.html": "c1691891b96f1a9efd8a69479f35a6963ab72112ce4f74df9ad3208b6a5b6056",
+      "publication/pdf/article.pdf": "45d4c1415c888a679f32e1cdb250bbc3896407af2cba0fece281c7bb55250dfe",
+      "manifest.json": "d8f902d5633af6b29169cdd66c0f106f216ff28c34aeb65188f3c9c374e529e5",
+      "qa-report.md": "5a19a7c8d04921f0b80890f202ee1eb8833d62d68350b66c60f74ca92926da64",
+      "case.yaml": "464cdcff66fa78e788512e80c50d52a208361a26d11a462b2cfb50d6c9839118",
+      "evidence.yaml": "b22ceda5c32d36af52425e225bde1098001487688922db356a1323d39f39c790",
+      "source-index.json": "050bab4445388f952108c082e5d94b624fb96720abb183b1632610a26fb7196b",
+      "editorial-plan.md": "41346a0e5bb783a4ac410bf14fcb59c67b43a5ea8b58bd0288f17c854754bd2b",
+      "visual-plan.yaml": "5d9eaea2b010e85ba56f1c54fc62ac6c29580cb5da525fe1a8c1e43a883b0a16"
+    }
+  },
+  {
+    "file": "CASE-03-城市规划选址-M5候选.zip",
+    "sha256": "10c101fe2721ded3d339ad00b0c839a7dd91cf27ee3d4fe143c8fa3463befc65",
+    "bytes": 4661635,
+    "entries": 58,
+    "sha256_entries": 57,
+    "required_files": {
+      "article.md": "eb6516abb80daa455ea1071111d2b5d24eca75baaf9602421c273de687308220",
+      "publication/html/index.html": "3fa85d671a674e828abd75356dbd04c0c07ac86ec56114ed11b9d9f1218274aa",
+      "publication/pdf/article.pdf": "1d8486d0eb2d43ed85fa002a208cb6a42bcf4771db201ca18eac1069c28ce008",
+      "manifest.json": "9b20b51f84678c610d1106b94eb58bb675df347d898b0fb3b31a268a3fb24616",
+      "qa-report.md": "6d7861c7e2559f350bbad35dd2c64fa1cf71f35545849e048b5d7c0c70390f00",
+      "case.yaml": "bf7e66bf5c08281eb2ab4e8a7f7e422565ef618f49b6c0ddcffdbf54416953d9",
+      "evidence.yaml": "4396654951f756becb7a029ef55dad7c0cc267df89657b5af0f3f336a66fbdd2",
+      "source-index.json": "86cd9d010b07e3684ae7680a076eb066915fb3ba50353b4dfff39456cdc192d7",
+      "editorial-plan.md": "3160bda8b9790bc7fb92a735375788d2deba1fa2eed7e68ccde364118e9efcd9",
+      "visual-plan.yaml": "89c30ee68008946ab2836089546ffce29e313ad5ac1ed6186f438ff8feba67bf"
+    }
+  },
+  {
+    "file": "pcb-atlas-m5-candidate.zip",
+    "sha256": "0a85a0822a9142567e799e63547385ea7dc4d85d5cabc3e857fcf632ec2b70ab",
+    "bytes": 3544520,
+    "entries": 47,
+    "sha256_entries": 46,
+    "required_files": {
+      "article.md": "ddf617b06a9bac32d08255d25375e87480c74dc4d801c5f05612d2afd76494cf",
+      "publication/html/index.html": "dc9acc724c80ec963bd8f88e68467e6f30c59fca73a28518494fc0cb9a27cce8",
+      "publication/pdf/article.pdf": "9c9dea28bd3873355680a99e8ad1896ecea9c4cbe22f114bead17ded7c4f1460",
+      "manifest.json": "4c2896c51b7ecded4267b9ff1bc411a4910bb89c7abf3fcf3a1fb2b7ea417487",
+      "qa-report.md": "a24714265c0e160b5f479a20db42f2a84621b94671cedd9d7713fde69d7e6bb8",
+      "case.yaml": "336e58cbf4ef418df10c5c1026ee22ea0e0ffab4bf273f60546de6e1f84e7a4f",
+      "evidence.yaml": "7126644d3d4637351b14821bf3e9c6a19afde21d20f257c51480ac230356179d",
+      "source-index.json": "eced8dced2ea00c656bd58aa5549ec49c3c368d0ae539229547fff370adea811",
+      "editorial-plan.md": "d8e7d21ae72eee1f7e46bf6969a356f0c148744197bfbb7af28c6c31e27dcb09",
+      "visual-plan.yaml": "fa31df45a569edcc9180966169d46ff245681cfffe3c962d9f207bc7a28ea435"
+    }
+  }
+]

@@ -1,0 +1,98 @@
+# M5 本地复跑手册
+
+本手册用于在不受当前 ChatGPT 执行容器浏览器策略限制的 Windows / WSL / Linux 环境中补齐 M5。当前 M5 状态仍为 PARTIAL / BLOCKED；GitHub 双平台 CI 通过不等于案例浏览器 E2E 通过。
+
+## 1. 环境
+
+- Python：3.12.x（按各案例包的锁定依赖执行）。
+- Node.js：24.x（城市规划案例）。
+- 安装 Factory：在仓库根目录执行 `python -m pip install -e ".[dev]"`。
+- 安装 Playwright Chromium：`python -m playwright install chromium`。
+- 如使用系统 Chromium，可设置 `FDE_CHROMIUM`；兼容案例脚本也可使用 `CHROMIUM_PATH`。不要通过删除企业浏览器策略来绕过访问限制。
+
+## 2. 三维 CAD 标准件库
+
+在案例包根目录执行：
+
+```bash
+python tests/test_model.py
+python tests/ai_counterexample.py
+python product/server.py --db scratch/m5-replay.sqlite --port 8141
+```
+
+另开终端执行真实浏览器回放：
+
+```bash
+CHROMIUM_PATH=/path/to/chromium CAD_URL=http://127.0.0.1:8141 CAD_ITERATION=m5 python tests/browser_replay.py
+```
+
+验收时核对：20/47/14 mm 名义规格、46 mm 阻断、47 mm 边界、CSV 快照、目录权限和 SQLite 重启持久化。不要复用旧数据库覆盖原始证据。
+
+## 3. QUOTELAB
+
+先将仓库中的 [QUOTELAB 修复补丁](patches/QUOTELAB-M5-packaging-fix.patch) 应用到解压后的案例包根目录：
+
+```bash
+patch -p1 < QUOTELAB-M5-packaging-fix.patch
+python -m pip install -r requirements.txt
+python -m pytest -q tests/test_api.py tests/test_review_boundaries.py
+cd source_original/source
+python -m pytest -q test_solution.py
+python bench.py
+cd ../..
+python verification/quote_browser.py
+python verification/build_quote_reader.py
+python verification/verify_quote_reader.py
+```
+
+补丁修复 README 入口、验证脚本工作目录和阅读器输出目录；不会把历史浏览器截图伪装成新运行。新一轮浏览器回放应生成独立数据库和截图。
+
+## 4. 城市规划选址
+
+在案例包根目录使用 Node 24：
+
+```bash
+npm ci
+node tests/api.mjs > qa-local/api.json
+node tests/sensitivity.mjs
+python tests/geometry.py qa-local/api.json
+python tests/browser.py
+python tests/reader.py
+python case/build_article.py
+python audit/check.py
+```
+
+几何核验必须使用本轮新生成的 `qa-local/api.json`，不能把包内 `evidence/v1/api.json` 的历史结果当成本轮运行。`audit/check.py` 的 9/11 BLOCKED 状态必须原样保留，除非缺失门禁真的完成并有新证据。
+
+## 5. PCB Atlas
+
+在案例包根目录执行：
+
+```bash
+python build_offline.py
+python build_case.py
+python verify_product.py
+python verify_article.py
+```
+
+先检查离线原型能否在断网状态下运行，再核对元件定位、网络/测量信息和检修状态。文章 PDF 必须由本轮构建生成；不能用随包旧 PDF 代替新渲染证据。
+
+## 6. Factory 出版与质量门禁
+
+对四个已建立的 M5 Workspace 分别执行：
+
+```bash
+fdecase validate <workspace>
+fdecase render html <workspace>
+fdecase render pdf <workspace>
+fdecase qa <workspace>
+```
+
+签收前检查 HTML 所有本地图片、下载文件和产品原型链接；PDF 页面、字体、图文顺序、页面溢出和资源缺失；最后进行独立人工视觉检查。任一浏览器 / PDF 步骤失败，都不能把 M5 标记为 PASS。
+
+## 7. 证据归档
+
+- 每轮使用独立数据库和输出目录。
+- 保存实际运行命令、环境版本、stdout/stderr、截图、HTML/PDF、SHA-256 和 Manifest。
+- 区分历史证据、本轮自动化结果、独立人工评审和正式签收。
+- 不将合成教学数据描述为真实客户、真实业务收益或生产部署。

@@ -76,16 +76,15 @@ git -C /path/to/cases/quotelab apply --check /path/to/fde-case-factory/docs/qa/p
 git -C /path/to/cases/quotelab apply /path/to/fde-case-factory/docs/qa/patches/QUOTELAB-M5-packaging-fix.patch
 git -C /path/to/cases/quotelab apply --check /path/to/fde-case-factory/docs/qa/patches/QUOTELAB-M5-claims-correction.patch
 git -C /path/to/cases/quotelab apply /path/to/fde-case-factory/docs/qa/patches/QUOTELAB-M5-claims-correction.patch
-python -m pip install -r requirements.txt
-python -m pytest -q tests/test_api.py tests/test_review_boundaries.py
-python scripts/m5/quotelab_http_smoke.py --case-root /path/to/QUOTELAB --output qa-local/quotelab-http.json
-cd source_original/source
-python -m pytest -q test_solution.py
-python bench.py
-cd ../..
-python verification/quote_browser.py
-python verification/build_quote_reader.py
-python verification/verify_quote_reader.py
+FACTORY=/path/to/fde-case-factory
+CASE=/path/to/cases/quotelab
+python -m pip install -r "$CASE/requirements.txt"
+python -m pytest -q "$CASE/tests/test_api.py" "$CASE/tests/test_review_boundaries.py"
+python "$FACTORY/scripts/m5/quotelab_http_smoke.py" --case-root "$CASE" --output "$CASE/qa-local/quotelab-http.json"
+(cd "$CASE/source_original/source" && python -m pytest -q test_solution.py && python bench.py)
+(cd "$CASE" && python verification/quote_browser.py)
+(cd "$CASE" && python verification/build_quote_reader.py)
+(cd "$CASE" && python verification/verify_quote_reader.py)
 ```
 
 第一补丁修复 README 入口、验证脚本工作目录和阅读器输出目录；第二补丁修正字段送审比例的证据口径，复跑时 benchmark 应输出 16.7% 字段送审代理比例，并明确这不是工时节省。两补丁均不覆盖原始 Library 包。新一轮浏览器回放应生成独立数据库和截图。

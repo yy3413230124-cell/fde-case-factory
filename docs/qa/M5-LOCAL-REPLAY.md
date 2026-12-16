@@ -33,7 +33,7 @@ CHROMIUM_PATH=/path/to/chromium CAD_URL=http://127.0.0.1:8141 CAD_ITERATION=m5 p
 先将仓库中的 [QUOTELAB 修复补丁](patches/QUOTELAB-M5-packaging-fix.patch) 应用到解压后的案例包根目录：
 
 ```bash
-patch -p1 < QUOTELAB-M5-packaging-fix.patch
+patch -p1 < QUOTELAB-M5-packaging-fix.patch\npatch -p1 < QUOTELAB-M5-claims-correction.patch
 python -m pip install -r requirements.txt
 python -m pytest -q tests/test_api.py tests/test_review_boundaries.py
 cd source_original/source
@@ -45,7 +45,7 @@ python verification/build_quote_reader.py
 python verification/verify_quote_reader.py
 ```
 
-补丁修复 README 入口、验证脚本工作目录和阅读器输出目录；不会把历史浏览器截图伪装成新运行。新一轮浏览器回放应生成独立数据库和截图。
+第一补丁修复 README 入口、验证脚本工作目录和阅读器输出目录；第二补丁修正字段送审比例的证据口径，复跑时 benchmark 应输出 16.7% 字段送审代理比例，并明确这不是工时节省。两补丁均不覆盖原始 Library 包。新一轮浏览器回放应生成独立数据库和截图。
 
 ## 4. 城市规划选址
 

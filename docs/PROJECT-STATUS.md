@@ -3,7 +3,7 @@
 - 状态快照：2026-12-16
 - 正式仓库：`yy3413230124-cell/fde-case-factory`
 - 唯一正式基线分支：`main`
-- 当前正式基线 Commit：`5cd8a452abdd9e85dcd537d5861d7f9e2401e2a6`（M4 已合并）
+- M4 系统实现基线 Commit：`5cd8a452abdd9e85dcd537d5861d7f9e2401e2a6`（已合并到 main；main 后续另有项目状态文档提交）
 - 当前执行分支：`codex/fresh-m5-rebuild`
 - 当前执行 Issue：[#25 Codex｜M5 四案例从零重制与 Factory 正式出版验收](https://github.com/yy3413230124-cell/fde-case-factory/issues/25)
 

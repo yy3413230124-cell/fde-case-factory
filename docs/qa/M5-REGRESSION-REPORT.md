@@ -51,8 +51,8 @@
 - 实际复跑 MAPE：老师傅基线 58.4%；规则库 13.2%；飞轮 k=30 为 13.9%；k=80 为 9.9%；k=150 为 9.2%。
 - 真实 Uvicorn + SQLite API：12 项检查 PASS，覆盖报价、低置信复核、派生询价、候选模型不自动启用、评测和 SVG/PNG 资源入口。
 - 文章构建：使用包内历史浏览器 JSON 与截图重建阅读 HTML；新旧 HTML 字节完全一致，718,659 B，SHA-256 `37a07b0bf3e6e608efdd574b7b454b184fbe9a2793bf625a3200a942873c0be8`。随包 PDF 6 页。
-- 当前源码仅支持低置信字段送审比例目标 `<50%`；本轮未找到可支持 16.7% 精确比例的证据，不将其写成事实或真实工时收益。
-- 发现并准备独立修复补丁：缺少根目录 `README.md` 导致 `/readme` 路由测试失败；浏览器验证脚本指向不存在的 `quote-v2/deps`；阅读器构建脚本未创建 `dist/`。补丁已在副本 dry-run、实际应用、编译和测试通过，未覆盖 Library 原件。补丁文件 `QUOTELAB-M5-packaging-fix.patch`：4,024 B，SHA-256 `387f59cfc805185d890212b15d7130d51c4d46341985035b7e83144d534484df`。
+- 复核发现原始 `test_solution.py` 明确构造 200 条合成样本、每条 1 个低置信字段；`human_review_ratio()` 以 6 个字段为分母，实际可复算为 16.7%（1/6）。这是字段送审比例，不是人工工时或总工作量下降。原始 `bench.py` 曾把 `<50%` 送审阈值直接外推为“工作量减少 50%+、响应从天级到秒级”，但本次算法没有测量工时或响应时延。已在第二补丁中修正 README、算法说明、测试注释与 benchmark 输出；修复后 200 条合成字段代理场景显示 16.7%，同时明确不等于工时节省。
+- 发现并准备独立修复补丁：缺少根目录 `README.md` 导致 `/readme` 路由测试失败；浏览器验证脚本指向不存在的 `quote-v2/deps`；阅读器构建脚本未创建 `dist/`。补丁已在副本 dry-run、实际应用、编译和测试通过，未覆盖 Library 原件。第一补丁 `QUOTELAB-M5-packaging-fix.patch`：4,024 B，SHA-256 `387f59cfc805185d890212b15d7130d51c4d46341985035b7e83144d534484df`；第二补丁 `QUOTELAB-M5-claims-correction.patch`：4,090 B，SHA-256 `f3f30d51393177370f5b1f8887222c267501f596733e25eaf61d445aace613ea`。两补丁按顺序应用于原始 ZIP 后完成 dry-run 和实际应用；QUOTELAB API / review 测试 9/9、原始算法测试 6/6 均通过，benchmark 复算 MAPE 58.4% / 13.2% / 13.9% / 9.9% / 9.2%，字段送审代理比例 16.7%。
 
 ### 3.3 城市规划选址
 
@@ -71,7 +71,7 @@
 - Factory HTML：7 张 Markdown 图片和 1 个本地原型链接；出版目录包含离线原型文件。
 - `verify_product.py` 浏览器交互复验：BLOCKED，见第 4 节。
 
-## 4. M4 QA 与浏览器执行阻断
+\n### 本轮补充复核（2026-12-16）\n\n- CAD：`tests/test_model.py` 4/4 PASS；`tests/ai_counterexample.py` 复核 48 / 47 / 46 / 空值四个边界，结果与预期一致。\n- QUOTELAB：在应用两份补丁的隔离副本中，API / review 9/9、算法 6/6 PASS；`bench.py` 可重复输出五组 MAPE，并显示 16.7% 字段送审代理比例。没有将它解释为工时节省。\n- PCB Atlas：`build_offline.py` 与 `build_case.py` 执行成功；`verify_article.py` 无法启动 Playwright Chromium（默认 headless shell 未安装）。使用宿主机系统 Chromium 仍受 `URLBlocklist=[\"*\"]` 阻断，故不签发新浏览器证据。\n- 城市规划：`audit/check.py` 再次得到 100 artifacts、87 receipt files、9/11、`release_authorized=false`；所有 `.mjs` 源文件通过 `node --check`。当前环境仅 Node 22.16.0，无 Node 24；`npm ci` 因 registry DNS `EAI_AGAIN` 超时，产生的部分 `node_modules` 已清理。随后 `npm test` 不具备依赖条件，未宣称通过。\n- Factory QA：四份真实 `qa-report.md` 均保留 FAIL；CAD / QUOTELAB / PCB 的旧 PDF 分别完成 6 / 6 / 3 页静态检查，城市规划 PDF 缺失。浏览器失败是宿主策略阻断，不是案例缺陷通过或被修复。\n\n## 4. M4 QA 与浏览器执行阻断
 
 四个 Factory Workspace 的 `fdecase qa` 均已运行。内容结构、Markdown 图片/链接、栅格图片、SVG 检查均完成；CAD / QUOTELAB / PCB 的现有 PDF 分别通过 6 / 6 / 3 页静态页面检查。城市规划没有 PDF，因此报告正确标记 PDF_MISSING。
 

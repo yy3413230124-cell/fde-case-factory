@@ -120,7 +120,7 @@
 ### 7.1 案例工程实际运行
 
 - **CAD：**按仓库 `scripts/m5/cad_api_smoke.py` 的 18 项断言集复跑，18/18 PASS。覆盖健康检查、发布目录、48 / 47 / 46 / 空值边界、冲突锁定拒绝且不生成快照、47 mm 锁定、H-001 读取与 CSV 导出、工程师 / 管理员草稿权限、发布可见性和 SQLite 重启持久化。临时数据库 SHA-256：`f06c4c3a0894d2b3dc110018cc64492a384367c834a60cb0b55a54edd13ccbe9`。
-- **QUOTELAB：**两份补丁在隔离副本按顺序应用后，API / review 测试 9/9、算法测试 6/6 PASS；600 条固定种子合成询价的 MAPE 复跑为 58.4% / 13.2% / 13.9% / 9.9% / 9.2%。真实 Uvicorn + SQLite HTTP API 另完成 12/12 检查：新建询价、报价、低置信复核、缺少人工确认价时拒绝回流、保留待复核状态、修改规格但不覆盖原询价、沿用原报价规则快照、候选模型训练后不自动启用。候选 CAL-003 使用 81 条训练样本；当前规则下基线 MAPE 9.15%，候选 9.59%，差 +0.44 pp，因此候选保持 inactive。字段送审代理比例 16.7%（200 条合成样本 × 每条 1 个低置信字段 / 6 个字段）；它不是工时、总工作量或响应时延测量。
+- **QUOTELAB：**两份补丁在隔离副本按顺序应用后，API / review 测试 9/9、算法测试 6/6 PASS；600 条固定种子合成询价的 MAPE 复跑为 58.4% / 13.2% / 13.9% / 9.9% / 9.2%。真实 Uvicorn + SQLite HTTP API 另完成 12/12 检查（可复跑脚本：`scripts/m5/quotelab_http_smoke.py`）：新建询价、报价、低置信复核、缺少人工确认价时拒绝回流、保留待复核状态、修改规格但不覆盖原询价、沿用原报价规则快照、候选模型训练后不自动启用。候选 CAL-003 使用 81 条训练样本；当前规则下基线 MAPE 9.15%，候选 9.59%，差 +0.44 pp，因此候选保持 inactive。字段送审代理比例 16.7%（200 条合成样本 × 每条 1 个低置信字段 / 6 个字段）；它不是工时、总工作量或响应时延测量。
 - **城市规划：**`audit/check.py` 再次通过，100 artifacts / 87 receipt files；发布门禁仍为 9/11，`release_authorized=false`。Shapely / PROJ 对包内已保存的 `evidence/v1/api.json` 做独立几何核验：24 行、72 项 hard checks，最大距离差 0.000486598 m、最大面积差 0.000469031 m²；该输入是历史保存的 Node 输出，不是本轮新 Node 服务结果。所有项目 `.mjs` 文件 `node --check` 通过，Python compileall 通过。当前只有 Node 22.16.0；在线 `npm ci` 因 registry 请求超时，`npm ci --offline` 因缺少 `wkt-parser` 缓存返回 `ENOTCACHED`，所以没有新跑 Node API / sensitivity / app runtime。
 - **PCB Atlas：**`build_offline.py` 与 `build_case.py` PASS。重建阅读 HTML 静态检查为 7 个章节、7 张 data-URI 内嵌图片、1 个离线原型 iframe、0 个外部 URL。随包现有 PDF 为 3 页，逐页均有可提取文字和非空图像像素；它仍是原有 PDF，不是本轮新生成。`verify_article.py` 的浏览器部分未能执行，见 7.3。
 

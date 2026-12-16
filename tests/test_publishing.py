@@ -5,7 +5,7 @@ from pathlib import Path
 from typer.testing import CliRunner
 
 from fdecase.cli import app
-from fdecase.publishing.renderer import render_html, render_pdf
+from fdecase.publishing.renderer import _launch_chromium, render_html, render_pdf
 from fdecase.workspace import WorkspaceError, create_workspace
 
 runner = CliRunner()
@@ -121,3 +121,77 @@ def test_publication_templates_are_packaged_with_python_module() -> None:
     assert (HTML_TEMPLATE_DIR / "article.html.j2").is_file()
     assert (HTML_TEMPLATE_DIR / "style.css").is_file()
     assert (HTML_TEMPLATE_DIR / "print.css").is_file()
+
+
+def test_render_html_copies_local_download_and_product_links(tmp_path: Path) -> None:
+    workspace = _publication_case(tmp_path / "case")
+    download = workspace / "assets" / "downloads" / "H-001.csv"
+    download.parent.mkdir(parents=True, exist_ok=True)
+    download.write_text("id,quantity\\nH-001,2\\n", encoding="utf-8")
+    prototype = workspace / "assets" / "product" / "prototype.html"
+    prototype.parent.mkdir(parents=True, exist_ok=True)
+    prototype.write_text("<!doctype html><title>Local prototype</title>", encoding="utf-8")
+    article = (workspace / "article.md").read_text(encoding="utf-8")
+    article += "\\n\\n[Download H-001](assets/downloads/H-001.csv?download=1#row-2)\\n\\n[Open prototype](assets/product/prototype.html)\\n"
+    (workspace / "article.md").write_text(article, encoding="utf-8")
+
+    output = render_html(workspace)
+    html = output.read_text(encoding="utf-8")
+    assert 'href="assets/downloads/H-001.csv?download=1#row-2"' in html
+    assert 'href="assets/product/prototype.html"' in html
+    assert (output.parent / "assets" / "downloads" / "H-001.csv").read_text(encoding="utf-8") == download.read_text(encoding="utf-8")
+    assert (output.parent / "assets" / "product" / "prototype.html").is_file()
+
+
+def test_render_html_rejects_missing_local_links(tmp_path: Path) -> None:
+    workspace = create_workspace(tmp_path / "case", "missing-link", "Missing Link", "technical")
+    (workspace / "article.md").write_text(
+        "# Missing link\\n\\n[Download](assets/downloads/missing.csv)\\n",
+        encoding="utf-8",
+    )
+    try:
+        render_html(workspace)
+    except WorkspaceError as error:
+        assert "Local link target does not exist" in str(error)
+    else:
+        raise AssertionError("Renderer accepted a missing local link")
+
+
+def test_render_html_rejects_path_traversal_links(tmp_path: Path) -> None:
+    workspace = create_workspace(tmp_path / "case", "unsafe-link", "Unsafe Link", "technical")
+    (workspace / "article.md").write_text(
+        "# Unsafe link\\n\\n[Escape](../README.md)\\n",
+        encoding="utf-8",
+    )
+    try:
+        render_html(workspace)
+    except WorkspaceError as error:
+        assert "Unsafe local link path" in str(error)
+    else:
+        raise AssertionError("Renderer accepted a path traversal link")
+
+
+def test_launch_chromium_uses_host_executable_when_configured(monkeypatch) -> None:
+    class FakeChromium:
+        def __init__(self):
+            self.calls = []
+
+        def launch(self, **kwargs):
+            self.calls.append(kwargs)
+            return kwargs
+
+    class FakePlaywright:
+        def __init__(self):
+            self.chromium = FakeChromium()
+
+    fake = FakePlaywright()
+    monkeypatch.setenv("FDE_CHROMIUM", "/opt/chromium/chrome")
+    monkeypatch.setenv("CHROMIUM_PATH", "/usr/bin/chromium")
+    assert _launch_chromium(fake, headless=True) == {
+        "headless": True,
+        "executable_path": "/opt/chromium/chrome",
+    }
+    assert fake.chromium.calls == [{"headless": True, "executable_path": "/opt/chromium/chrome"}]
+
+    monkeypatch.delenv("FDE_CHROMIUM")
+    assert _launch_chromium(fake) == {"executable_path": "/usr/bin/chromium"}

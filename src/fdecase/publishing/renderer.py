@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import os
 import re
 import shutil
 import tempfile
@@ -26,6 +27,14 @@ def _slugify(value: str) -> str:
     slug = re.sub(r"[^\w-]+", "-", value.strip().lower(), flags=re.UNICODE)
     return re.sub(r"-{2,}", "-", slug).strip("-") or "section"
 
+
+
+def _launch_chromium(playwright, **kwargs):
+    """Launch Playwright Chromium, optionally using a host-provided executable."""
+    executable_path = os.environ.get("FDE_CHROMIUM") or os.environ.get("CHROMIUM_PATH")
+    if executable_path:
+        kwargs["executable_path"] = executable_path
+    return playwright.chromium.launch(**kwargs)
 
 def _highlight_code(code: str, language: str, _attrs: str) -> str:
     if not language:
@@ -121,6 +130,53 @@ def _prepare_images(tokens, workspace: Path, output_dir: Path) -> None:
             )
 
 
+
+def _prepare_local_links(tokens, workspace: Path, output_dir: Path) -> None:
+    """Copy local downloadable/product links into the HTML publication bundle."""
+    for block in tokens:
+        if not block.children:
+            continue
+        for token in block.children:
+            if token.type != "link_open":
+                continue
+            href = token.attrGet("href") or ""
+            if not href or href.startswith("#"):
+                continue
+            parsed = urlsplit(href)
+            if parsed.scheme in {"http", "https", "mailto", "tel"}:
+                continue
+            if parsed.scheme or parsed.netloc:
+                raise WorkspaceError(f"Unsupported local link URL scheme: {href}")
+
+            path = unquote(parsed.path)
+            if not path:
+                continue
+            relative = Path(path)
+            if relative.is_absolute() or not relative.parts or ".." in relative.parts:
+                raise WorkspaceError(f"Unsafe local link path: {href}")
+
+            candidate = workspace
+            for part in relative.parts:
+                candidate = candidate / part
+                if candidate.is_symlink():
+                    raise WorkspaceError(f"Symbolic-link local assets are not supported: {href}")
+            source = candidate.resolve()
+            if workspace not in source.parents or not source.is_file():
+                raise WorkspaceError(f"Local link target does not exist inside workspace: {href}")
+
+            destination = (
+                output_dir / relative
+                if relative.parts[0] == "assets"
+                else output_dir / "assets" / relative
+            )
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, destination)
+            rewritten = destination.relative_to(output_dir).as_posix()
+            token.attrSet(
+                "href",
+                urlunsplit(("", "", rewritten, parsed.query, parsed.fragment)),
+            )
+
 def _add_external_link_safety(tokens) -> None:
     for block in tokens:
         if not block.children:
@@ -149,6 +205,7 @@ def render_html(workspace: Path) -> Path:
     env: dict = {}
     tokens = parser.parse(article, env)
     _prepare_images(tokens, root, root / "publication" / "html")
+    _prepare_local_links(tokens, root, root / "publication" / "html")
     _add_external_link_safety(tokens)
     body = parser.renderer.render(tokens, parser.options, env)
 
@@ -205,7 +262,7 @@ def render_pdf(workspace: Path) -> Path:
             temporary = Path(stream.name)
 
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(headless=True)
+            browser = _launch_chromium(playwright, headless=True)
             try:
                 page = browser.new_page(viewport={"width": 1440, "height": 1000})
                 page.emulate_media(media="print")

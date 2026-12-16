@@ -85,7 +85,7 @@
 
 **修复：**在 M5 分支增加本地链接资源打包，保留 `assets/` 相对路径，复制 CSV / HTML 等目标；拒绝缺失文件、路径穿越、符号链接和不支持的 URL scheme。另增加 `FDE_CHROMIUM` / `CHROMIUM_PATH` 可选可执行文件配置，便于本地使用已安装浏览器，不改变宿主机安全策略。
 
-新增测试覆盖本地下载和产品原型复制、缺失链接拒绝、路径穿越拒绝、浏览器可执行文件选择。`tests/test_publishing.py -k 'not pdf'`：10 passed、2 deselected。排除 `tests/test_qa.py` 与需要 PDF Chromium 的测试后，Factory 本地回归：55 passed、2 deselected。完整跨平台 CI 将在本分支 Draft PR 中执行。
+新增测试覆盖本地下载和产品原型复制、缺失链接拒绝、路径穿越拒绝、浏览器可执行文件选择。`tests/test_publishing.py -k 'not pdf'`：10 passed、2 deselected。排除 `tests/test_qa.py` 与需要 PDF Chromium 的测试后，Factory 本地回归：55 passed、2 deselected。本分支代码提交 `d10adb66bf380e297efe7771643207509b923680` 的 GitHub Hosted Runner 双平台 CI 已通过；后续仅更新 M5 报告/计划文档。Python tests [Run #111](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49700515451)：Windows / Ubuntu 各 72/72、Wheel runtime resources PASS、Ruff PASS。Validate assets and Python package [Run #138](https://github.com/yy3413230124-cell/fde-case-factory/actions/runs/49700515296)：Windows / Ubuntu 各 72/72、153 条资产记录校验 PASS、Ruff PASS。该 CI 证明 Factory 代码在双平台通过，不替代四个历史案例的浏览器 E2E。
 
 ## 6. M5 当前结论与下一步
 

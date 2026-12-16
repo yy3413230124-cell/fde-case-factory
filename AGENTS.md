@@ -4,9 +4,9 @@ This file is the entry contract for Codex, Claude Code, ChatGPT and any external
 
 ## Before every task
 
-1. Read `README.md` and the relevant files under `docs/audit/`.
+1. Read `README.md` and `docs/PROJECT-STATUS.md` first; then read relevant files under `docs/audit/`.
 2. Read `docs/product/FDE_CASE_FACTORY_PRD_V1.0.md` as the authoritative product and implementation baseline. Do not replace it with legacy Harness specifications.
-3. Check the current GitHub branch, commit, issue and task state before editing.
+3. Check the current GitHub branch, commit, issue and task state before editing. For M5, read Issue #25 and `docs/handoff/CODEX-FRESH-M5-REBUILD.md`.
 4. State which source files and evidence support the work.
 
 ## Repository boundaries
@@ -15,6 +15,14 @@ This file is the entry contract for Codex, Claude Code, ChatGPT and any external
 - Historical repositories are read-only. Never push, edit, merge or rewrite them.
 - Do not migrate an asset unless its source repository/library, branch or version, commit where applicable, original path, Git blob SHA where applicable, SHA-256, license and migration status are recorded.
 - Keep original assets unchanged. Any adaptation is a new file with a traceable source reference.
+
+## M5 clean-room production boundary
+
+- The previously produced historical case articles, product UIs, prototypes, code, CSS, diagrams, illustrations, screenshots, HTML and PDFs were rejected by the user as deliverables. They are not starting points, templates or reusable content for the new M5 works.
+- Original case input packages are read-only and may be inspected only to extract and verify business requirements, constraints, technical facts and data definitions. Do not copy or adapt their old outputs.
+- Rebuild each M5 case in a new workspace. New product implementations, articles, visual source files, browser screenshots, HTML and PDFs must be created and verified in this production run.
+- The Factory system implementation on the approved M4 baseline remains the production tool; this does not authorize reuse of rejected historical case deliverables.
+- Previous case test results, reviews, scores and PASS labels are not evidence for the new M5 version.
 
 ## Evidence and acceptance
 

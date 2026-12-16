@@ -44,7 +44,13 @@ git -C $case apply "$repo\docs\qa\patches\QUOTELAB-M5-claims-correction.patch"
 
 ## 2. 三维 CAD 标准件库
 
-在案例包根目录执行：
+从 Factory 仓库根目录运行无浏览器 API 回归（18 项，使用临时 SQLite 并自动启动 / 关闭本地服务）：
+
+```bash
+python scripts/m5/cad_api_smoke.py --case-root cases/cad --output artifacts/cad-api-smoke.json
+```
+
+然后在案例包根目录执行：
 
 ```bash
 python tests/test_model.py

@@ -50,7 +50,8 @@
   .article-footer { margin-top: 12mm; }
   .print-cover {
     display: flex;
-    min-height: 245mm;
+    /* A4 has 259mm printable height; allow for the ~16mm masthead and rounding. */
+    min-height: 240mm;
     flex-direction: column;
     justify-content: center;
     padding: 22mm 16mm;

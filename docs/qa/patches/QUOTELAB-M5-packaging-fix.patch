@@ -1,0 +1,64 @@
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,22 @@
++# QUOTELAB｜非标制造智能报价 FDE 实战
++
++本包包含本地报价工作台、规则成本计算、模型评测、人工复核和离线阅读版。所有询价、材料、工艺、价格与复核记录均为合成或教学数据，不代表真实客户报价或生产业务结果。
++
++## 启动
++
++建议使用 Python 3.12 虚拟环境：
++
++```bash
++python -m pip install -r requirements.txt
++python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
++```
++
++浏览器打开 `http://127.0.0.1:8000`。SQLite 默认写入 `data/quotelab.db`；可通过 `QUOTELAB_DB_PATH` 指向独立数据库。不要连接生产数据库。
++
++## 验证
++
++```bash
++python -m pytest -q tests/test_api.py tests/test_review_boundaries.py
++cd source_original/source
++python -m pytest -q test_solution.py
++```
++
++浏览器复跑脚本与证据在 `verification/`。脚本从本包根目录启动服务；可设置 `FDE_CHROMIUM` 或 `CHROMIUM_PATH` 指定本机 Chromium。浏览器复跑会生成新的数据和截图，旧证据不能代替新一轮验收。
++
++详细交付边界见 `本次交付说明.md`。本包未证明生产发布、客户发价、利润审批、真实身份认证或真实工时收益。
+--- a/verification/quote_browser.py
++++ b/verification/quote_browser.py
+@@ -3,7 +3,7 @@
+ base=Path(__file__).resolve().parents[1]
+-q=base/'quote-v2'; qa=base/'qa'; qa.mkdir(exist_ok=True)
++q=base; qa=base/'qa'; qa.mkdir(exist_ok=True)
+ db=qa/'quotes.db'
+-env={**os.environ,'PYTHONPATH':str(base/'deps'),'QUOTELAB_DB_PATH':str(db),'FDE_CHROMIUM':os.environ.get('FDE_CHROMIUM','/tmp/chromium')}
++env={**os.environ,'PYTHONPATH':str(base),'QUOTELAB_DB_PATH':str(db),'FDE_CHROMIUM':os.environ.get('FDE_CHROMIUM') or os.environ.get('CHROMIUM_PATH') or None}
+ log=(qa/'quote-server.log').open('w',encoding='utf-8')
+ proc=subprocess.Popen([sys.executable,'-m','uvicorn','backend.main:app','--host','127.0.0.1','--port','8765'],cwd=q,env=env,stdout=log,stderr=subprocess.STDOUT)
+--- a/verification/build_quote_reader.py
++++ b/verification/build_quote_reader.py
+@@ -2,7 +2,8 @@
+ root=Path(__file__).resolve().parents[1]
+-q=root/'quote-v2'; qa=root/'qa'; art=q/'reader'; dist=q/'dist'
++q=root; qa=root/'qa'; art=q/'reader'; dist=q/'dist'
++dist.mkdir(parents=True,exist_ok=True)
+ sys.path.insert(0,str(q))
+ from backend import engine as e
+ import json,base64
+--- a/verification/verify_quote_reader.py
++++ b/verification/verify_quote_reader.py
+@@ -1,8 +1,8 @@
+-from pathlib import Path
+-import json,sys
++from pathlib import Path
++import json,os,sys
+ from playwright.sync_api import sync_playwright
+ base=Path(__file__).resolve().parents[1]
+-source=base/'dist'/'非标制造报价-FDE实战.html'; chromium='/tmp/chromium'
++source=base/'dist'/'非标制造报价-FDE实战.html'; chromium=os.environ.get('FDE_CHROMIUM') or os.environ.get('CHROMIUM_PATH') or None
+ out=base/'qa'; out.mkdir(exist_ok=True)
+ with sync_playwright() as p:
+   b=p.chromium.launch(headless=True,executable_path=chromium,args=['--no-sandbox'])

@@ -1696,6 +1696,14 @@ V1.0 不使用数据库。
 
 **验收：** 能够自动发现常见出版问题，并生成质量报告。
 
+使用与依赖：
+
+- QA 运行环境：`python -m pip install -e ".[qa]"`。
+- 开发 / CI 环境：`python -m pip install -e ".[dev,qa]"`。
+- Chromium：Windows 执行 `python -m playwright install chromium`；Linux 执行 `python -m playwright install --with-deps chromium`。
+- 执行：`fdecase qa ./workspaces/<case-id>`。
+- `qa` extra 提供 PyMuPDF 和 Pillow；Playwright 随基础依赖安装，Chromium 浏览器需单独安装。
+
 ### M5：案例回归验证
 
 使用历史案例：

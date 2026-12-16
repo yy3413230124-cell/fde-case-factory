@@ -20,6 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0,<9.0", "ruff>=0.8,<1.0", "jsonschema>=4.23,<5.0"]
+qa = ["PyMuPDF>=1.24,<2.0", "Pillow>=10.0,<13.0"]
 
 [project.scripts]
 fdecase = "fdecase.cli:app"

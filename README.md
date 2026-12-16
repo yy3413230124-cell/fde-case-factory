@@ -2,7 +2,7 @@
 
 FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统。本仓库是系统的唯一正式开发入口和规则维护入口。
 
-> 当前状态：M0–M3 已完成并合入 main。系统已具备六阶段工作区、资料审计、结构化合同、Skill 路由、阶段化上下文打包、Agent 任务包，以及 Markdown → HTML / PDF 出版能力。下一阶段进入 M4 质量引擎。正式设计基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
+> 当前状态：M0–M3 已完成；M4 出版质量引擎已通过独立验收，最新 PR HEAD 的 Windows / Ubuntu 双平台 CI 全部通过（66/66 测试、Wheel smoke、资产审计与 Ruff）。PR #21 等待合并；合并后进入 M5 历史案例回归验证。系统已具备六阶段工作区、资料审计、结构化合同、Skill 路由、阶段化上下文打包、Agent 任务包、Markdown → HTML / PDF 出版及自动化质量检查能力。正式设计基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
 
 ## 已确认的项目边界
 
@@ -23,6 +23,8 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 - [新旧规范冲突裁决](docs/audit/conflict-resolution.md)
 - [迁移决策与状态](docs/audit/migration-decisions.md)
 - [FDE Case Factory V1.0 正式产品基线](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)
+- [M3 数字出版与安装包验收记录](docs/qa/M3-ACCEPTANCE.md)
+- [M4 出版质量引擎独立验收记录](docs/qa/M4-ACCEPTANCE.md)
 - [迁移资产来源与完整性清单](docs/audit/asset-manifest.json)
 - [迁移资产 SHA-256 独立复核报告](docs/audit/asset-sha256-audit.json)
 - [历史参考资产使用边界](references/README.md)
@@ -58,7 +60,7 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 | M1 Workspace / CLI / 文件审计 / 状态与恢复 | 已完成 |
 | M2 策划与视觉任务管理 | 已完成 |
 | M3 Markdown → HTML / PDF 数字出版 | 已完成 |
-| M4 出版质量引擎 | 进行中（PR #21） |
+| M4 出版质量引擎 | 独立验收 PASS；Windows / Ubuntu 双平台 CI 通过，PR #21 待合并 |
 | M5 历史案例回归验证 | 未开始 |
 | M6 V1.0 完整生产验证 | 未开始 |
 
@@ -99,3 +101,22 @@ fdecase render pdf ./workspaces/my-case
 - PDF：`publication/pdf/article.pdf`
 
 HTML 和 PDF 均由 `article.md` 生成；本地图片会复制到出版目录，缺失或越界引用会被拒绝。
+
+## 出版质量检查（M4）
+
+安装质量检查依赖并准备 Chromium：
+
+```bash
+python -m pip install -e ".[qa]"
+python -m playwright install chromium
+```
+
+开发和测试环境如需同时安装 pytest / Ruff，请使用 `python -m pip install -e ".[dev,qa]"`。
+
+执行出版质量检查：
+
+```bash
+fdecase qa ./workspaces/my-case
+```
+
+质量引擎会检查正文结构、本地链接与图片、SVG 和栅格图片、桌面端与移动端 Chromium 渲染、PDF 页面及交付文件，并生成 `qa-report.md` 和浏览器 / PDF 截图证据。

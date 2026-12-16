@@ -1,0 +1,84 @@
+{
+  "run_date": "2026-12-16",
+  "scope": "city_planning_package_independent_static_recheck",
+  "source_archive": {
+    "name": "城市规划选址-工程与验证.zip",
+    "size_bytes": 72929843,
+    "sha256": "bf2e23991233915e355a02999fb31fe30fa3f8bc8c7659facea082b154f2149a",
+    "zip_crc": "PASS",
+    "original_library_archive_modified": false
+  },
+  "environment": {
+    "python": "3.13.5",
+    "node": "22.16.0",
+    "npm": "10.9.4",
+    "chromium": "144.0.7559.96",
+    "node_24_available": false,
+    "npm_registry_dns": "UNRESOLVED",
+    "chromium_managed_policy": {
+      "URLBlocklist": [
+        "*"
+      ]
+    }
+  },
+  "checks": {
+    "archive_integrity": "PASS",
+    "python_audit": {
+      "status": "PASS",
+      "artifacts": 100,
+      "receipt_files": 87,
+      "required_gates_passed": 9,
+      "required_gates_total": 11,
+      "release_authorized": false
+    },
+    "replay_negative_cases": {
+      "status": "PASS",
+      "isolated_temporary_workspace": true,
+      "recovered_git_commits": 62,
+      "recovered_worktree_clean": true,
+      "stale_manifest_count_rejected": true,
+      "isolated_manifest_count_refresh_retained_9_of_11": true,
+      "invalid_evidence_reference_rejected": true,
+      "modified_receipt_rejected": true,
+      "missing_receipt_rejected": true
+    },
+    "geometry_against_archived_api_output": {
+      "status": "PASS",
+      "input": "evidence/v1/api.json",
+      "rows": 24,
+      "hard_checks": 72,
+      "distance_comparisons": 120,
+      "area_comparisons": 96,
+      "max_abs_distance_delta_m": 0.0004865979992410008,
+      "max_abs_area_delta_m2": 0.00046903116162866354,
+      "fresh_node_api_output": false,
+      "note": "This rechecks the archived API output only; it is not a fresh Node 24 API run."
+    },
+    "article_html_rebuild": {
+      "status": "PASS",
+      "command": "python case/build_article.py",
+      "sha256_before": "b8e26464c490ed3b9d2b5decaa8fc49bde47e580d3c3fd25a44a9f25f38e2121",
+      "sha256_after": "b8e26464c490ed3b9d2b5decaa8fc49bde47e580d3c3fd25a44a9f25f38e2121",
+      "deterministic": true,
+      "post_rebuild_audit": "PASS"
+    },
+    "python_compileall": "PASS",
+    "node_source_syntax": {
+      "status": "PASS",
+      "node_version": "22.16.0",
+      "mjs_files": 7,
+      "note": "Syntax-only check; does not replace Node 24 runtime tests."
+    },
+    "node_24_api_sensitivity_tests": "NOT_RUN_NODE_24_UNAVAILABLE",
+    "npm_ci": {
+      "status": "BLOCKED",
+      "offline_error": "ENOTCACHED",
+      "missing_package": "wkt-parser@1.9.0",
+      "online_registry_probe": "DNS resolution failed for registry.npmjs.org"
+    },
+    "fresh_geometry_from_new_api_output": "NOT_RUN_NO_FRESH_NODE_API_OUTPUT",
+    "factory_pdf_and_browser_qa": "NOT_RUN_CHROMIUM_URLBLOCKLIST_POLICY"
+  },
+  "final_status": "PARTIAL_BLOCKED",
+  "conclusion": "This recheck confirms source integrity, Python audit/replay checks, archived-output geometry comparisons, and deterministic article HTML rebuild. It does not close Node 24, npm dependency installation, fresh API/sensitivity/geometry, Factory PDF, browser QA, or M5 overall acceptance."
+}

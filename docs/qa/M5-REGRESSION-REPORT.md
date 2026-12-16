@@ -91,7 +91,7 @@
 
 **M5 尚未完成。** 已完成四个源包的完整性审计、四个 Workspace 合同验证、24 个阶段上下文、24 个 Agent 任务包、四个 HTML 出版、专项算法/API/几何与静态资源检查，并修复了一个真实的出版链接缺陷。
 
-关闭 M5 前仍必须完成：
+本地复跑命令见 [M5 本地复跑手册](M5-LOCAL-REPLAY.md)。关闭 M5 前仍必须完成：
 
 1. 在不受 `URLBlocklist: ["*"]` 限制的 Windows / WSL / Linux 环境中安装 Playwright Chromium，重跑四个案例的产品浏览器和 Factory QA；设置 `FDE_CHROMIUM` 可指向本机浏览器。
 2. 为城市规划安装 Node 24 与锁定依赖，复跑 API、sensitivity 和基于本轮新输出的几何核验。

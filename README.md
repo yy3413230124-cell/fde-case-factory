@@ -2,7 +2,7 @@
 
 FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统。本仓库是系统的唯一正式开发入口和规则维护入口。
 
-> 当前状态：M0–M3 已完成；M4 自动化质量引擎已实现并完成独立静态复核，最新代码提交的 Windows / Ubuntu CI 正在等待可用 Runner 重新执行。PR #21 保持 OPEN，尚未最终签收；M5 暂不启动。系统已具备六阶段工作区、资料审计、结构化合同、Skill 路由、阶段化上下文打包、Agent 任务包、Markdown → HTML / PDF 出版及自动化质量检查能力。正式设计基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
+> 当前状态：M0–M3 已完成；M4 出版质量引擎已通过独立验收，最新 PR HEAD 的 Windows / Ubuntu 双平台 CI 全部通过（66/66 测试、Wheel smoke、资产审计与 Ruff）。PR #21 等待合并；合并后进入 M5 历史案例回归验证。系统已具备六阶段工作区、资料审计、结构化合同、Skill 路由、阶段化上下文打包、Agent 任务包、Markdown → HTML / PDF 出版及自动化质量检查能力。正式设计基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
 
 ## 已确认的项目边界
 
@@ -60,7 +60,7 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 | M1 Workspace / CLI / 文件审计 / 状态与恢复 | 已完成 |
 | M2 策划与视觉任务管理 | 已完成 |
 | M3 Markdown → HTML / PDF 数字出版 | 已完成 |
-| M4 出版质量引擎 | 实现完成；最新提交双平台 CI 待重新执行，PR #21 未合并 |
+| M4 出版质量引擎 | 独立验收 PASS；Windows / Ubuntu 双平台 CI 通过，PR #21 待合并 |
 | M5 历史案例回归验证 | 未开始 |
 | M6 V1.0 完整生产验证 | 未开始 |
 

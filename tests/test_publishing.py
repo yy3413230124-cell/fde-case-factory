@@ -96,12 +96,17 @@ def test_render_html_rejects_missing_local_images(tmp_path: Path) -> None:
 
 
 def test_render_pdf_uses_chromium_and_produces_pdf(tmp_path: Path) -> None:
+    import pymupdf
+
     workspace = _publication_case(tmp_path / "case")
     output = render_pdf(workspace)
     assert output.name == "article.pdf"
     assert output.is_file()
     assert output.stat().st_size > 1024
     assert output.read_bytes().startswith(b"%PDF-")
+    with pymupdf.open(output) as document:
+        # The first paragraph must follow the cover without an intervening footer-only page.
+        assert "This article explains" in " ".join(document[1].get_text().split())
 
 
 def test_cli_render_html_and_pdf_commands(tmp_path: Path) -> None:

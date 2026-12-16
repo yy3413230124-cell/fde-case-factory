@@ -2,12 +2,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from PIL import Image
 from typer.testing import CliRunner
 
 from fdecase.cli import app
 from fdecase.publishing.renderer import render_html, render_pdf
-from fdecase.qa import run_quality_checks
+from fdecase.qa import _check_pdf, run_quality_checks
 from fdecase.workspace import create_workspace
 
 runner = CliRunner()
@@ -194,6 +195,46 @@ def test_quality_engine_fails_on_browser_console_errors(tmp_path: Path) -> None:
         issue.code == "HTML_CONSOLE_ERROR" and "qa-console-error" in issue.message
         for issue in result.issues
     )
+
+
+@pytest.mark.parametrize(
+    ("body", "blank"),
+    [
+        ("footer-only", True),
+        ("white-background", True),
+        ("covered-text", True),
+        ("solid-background", True),
+        ("vector", False),
+        ("text", False),
+        ("image", False),
+    ],
+)
+def test_pdf_blank_check_uses_visible_body(tmp_path: Path, body: str, blank: bool) -> None:
+    import pymupdf
+
+    pdf = tmp_path / "publication" / "pdf" / "article.pdf"
+    pdf.parent.mkdir(parents=True)
+    with pymupdf.open() as document:
+        page = document.new_page(width=595, height=842)
+        if body in {"text", "covered-text"}:
+            page.insert_text((72, 120), "Visible before overlay")
+        if body in {"white-background", "covered-text"}:
+            page.draw_rect((51, 51, 544.5, 785.2), color=None, fill=(1, 1, 1))
+        if body == "solid-background":
+            page.draw_rect(page.rect, color=None, fill=(0.85, 0.9, 1))
+        if body == "vector":
+            page.draw_line((72, 120), (130, 98), color=(0.95, 0.95, 0.95), width=0.25)
+        if body == "image":
+            image = pymupdf.Pixmap(pymupdf.csRGB, 2, 1, bytes([0, 0, 0, 255, 255, 255]), False)
+            page.insert_image((72, 120, 200, 184), pixmap=image)
+        page.insert_text((290, 826), "1 / 1", fontsize=8)
+        document.save(pdf)
+
+    issues = []
+    screenshots = []
+    _check_pdf(tmp_path, issues, [], screenshots)
+    assert [issue.code for issue in issues] == (["PDF_BLANK_PAGE"] if blank else [])
+    assert len(screenshots) == 1 and screenshots[0].is_file()
 
 
 def test_quality_engine_fails_on_blank_pdf_pages(tmp_path: Path) -> None:

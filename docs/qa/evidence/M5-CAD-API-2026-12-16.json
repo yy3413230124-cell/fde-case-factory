@@ -1,0 +1,28 @@
+{
+  "run_date": "2026-12-16",
+  "case": "CAD standard parts library",
+  "status": "PASS",
+  "checks_passed": 18,
+  "checks": [
+    "healthz",
+    "published catalog seed",
+    "check boundary 48",
+    "check boundary 47",
+    "check boundary 46",
+    "check boundary empty",
+    "reject conflicting lock",
+    "conflict creates no snapshot",
+    "lock valid boundary",
+    "read handoff snapshot",
+    "export CSV snapshot",
+    "engineer cannot create draft",
+    "admin creates draft",
+    "engineer cannot see draft",
+    "admin sees draft",
+    "admin publishes draft",
+    "engineer sees published part",
+    "SQLite restart persistence"
+  ],
+  "database_sha256": "f06c4c3a0894d2b3dc110018cc64492a384367c834a60cb0b55a54edd13ccbe9",
+  "browser_e2e": "NOT_RUN_BLOCKED_BY_HOST_URLBLOCKLIST"
+}

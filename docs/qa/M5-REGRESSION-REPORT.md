@@ -112,3 +112,42 @@
 4. 独立检查本轮真实截图和文章图文关系；自动测试不替代人工视觉签收。
 
 在以上项目完成前，M5 保持 PARTIAL / BLOCKED，不进入 M6。
+
+## 7. 本轮独立本地复跑（2026-12-16）
+
+本节记录从 Personal Library 原始 ZIP 重新解压后的第二轮隔离复跑结果；没有修改 Library 原件，也没有把历史截图或 PDF 冒充为本轮浏览器 / PDF 产物。
+
+### 7.1 案例工程实际运行
+
+- **CAD：**按仓库 `scripts/m5/cad_api_smoke.py` 的 18 项断言集复跑，18/18 PASS。覆盖健康检查、发布目录、48 / 47 / 46 / 空值边界、冲突锁定拒绝且不生成快照、47 mm 锁定、H-001 读取与 CSV 导出、工程师 / 管理员草稿权限、发布可见性和 SQLite 重启持久化。临时数据库 SHA-256：`f06c4c3a0894d2b3dc110018cc64492a384367c834a60cb0b55a54edd13ccbe9`。
+- **QUOTELAB：**两份补丁在隔离副本按顺序应用后，API / review 测试 9/9、算法测试 6/6 PASS；600 条固定种子合成询价的 MAPE 复跑为 58.4% / 13.2% / 13.9% / 9.9% / 9.2%。真实 Uvicorn + SQLite HTTP API 另完成 12/12 检查：新建询价、报价、低置信复核、缺少人工确认价时拒绝回流、保留待复核状态、修改规格但不覆盖原询价、沿用原报价规则快照、候选模型训练后不自动启用。候选 CAL-003 使用 81 条训练样本；当前规则下基线 MAPE 9.15%，候选 9.59%，差 +0.44 pp，因此候选保持 inactive。字段送审代理比例 16.7%（200 条合成样本 × 每条 1 个低置信字段 / 6 个字段）；它不是工时、总工作量或响应时延测量。
+- **城市规划：**`audit/check.py` 再次通过，100 artifacts / 87 receipt files；发布门禁仍为 9/11，`release_authorized=false`。Shapely / PROJ 对包内已保存的 `evidence/v1/api.json` 做独立几何核验：24 行、72 项 hard checks，最大距离差 0.000486598 m、最大面积差 0.000469031 m²；该输入是历史保存的 Node 输出，不是本轮新 Node 服务结果。所有项目 `.mjs` 文件 `node --check` 通过，Python compileall 通过。当前只有 Node 22.16.0；在线 `npm ci` 因 registry 请求超时，`npm ci --offline` 因缺少 `wkt-parser` 缓存返回 `ENOTCACHED`，所以没有新跑 Node API / sensitivity / app runtime。
+- **PCB Atlas：**`build_offline.py` 与 `build_case.py` PASS。重建阅读 HTML 静态检查为 7 个章节、7 张 data-URI 内嵌图片、1 个离线原型 iframe、0 个外部 URL。随包现有 PDF 为 3 页，逐页均有可提取文字和非空图像像素；它仍是原有 PDF，不是本轮新生成。`verify_article.py` 的浏览器部分未能执行，见 7.3。
+
+### 7.2 Factory CLI 第二轮回归
+
+使用本轮从 GitHub 分支导出的 Factory 源码，通过 `PYTHONPATH=src python -m fdecase.cli` 重建四个独立 Workspace。四份 `validate` 全部 PASS；六阶段 context 与 task packet 各 6 份，共 24 + 24；四份 HTML 均由 `article.md` 重新生成。
+
+| Workspace | 审计文件 | 审计字节 | validate | context / task | HTML |
+|---|---:|---:|---|---|---|
+| CAD | 139 | 8,657,241 | PASS | 6 / 6 | PASS |
+| QUOTELAB（两补丁后的副本） | 68 | 5,061,991 | PASS | 6 / 6 | PASS |
+| 城市规划 | 121 | 83,796,029 | PASS | 6 / 6 | PASS |
+| PCB Atlas | 27 | 6,270,133 | PASS | 6 / 6 | PASS |
+
+四份 Factory QA 均完成非浏览器静态部分：
+
+| Workspace | 标题 | 本地链接 | 图片 | Raster | SVG |
+|---|---:|---:|---:|---:|---:|
+| CAD | 6 | 1 | 7 | 5 | 2 |
+| QUOTELAB | 7 | 0 | 1 | 1 | 0 |
+| 城市规划 | 7 | 0 | 8 | 8 | 0 |
+| PCB Atlas | 7 | 0 | 7 | 5 | 2 |
+
+### 7.3 浏览器 / PDF 门禁结果
+
+在 Factory CLI 中显式设置 `FDE_CHROMIUM=/usr/bin/chromium`，四个 QA 均真实启动系统 Chromium，并在导航阶段返回 `net::ERR_BLOCKED_BY_ADMINISTRATOR`；系统策略为 `URLBlocklist: ["*"]`。独立探针也分别对 `file://` 和 `http://127.0.0.1` 复现相同阻断。这不是缺少浏览器可执行文件，也不是案例页面通过。
+
+四份 `qa-report.md` 均保留 FAIL，具体为 3 个 ERROR：`BROWSER_RUN_FAILED`、`PDF_MISSING`、`DELIVERY_FILE_MISSING`。另对 CAD 与 PCB 尝试 `fdecase render pdf`，同样在 `file://` 导航阶段被策略阻断。没有生成新的 Factory PDF，也没有生成新的浏览器截图；不能签发浏览器 / PDF PASS。
+
+**M5 结论仍为 PARTIAL / BLOCKED。** 新增的真实服务 API、算法、静态资产和 Factory CLI 回归均有结果，但四案例浏览器 E2E、Factory PDF 出版、城市规划 Node 24 运行及人工视觉签收仍未完成。

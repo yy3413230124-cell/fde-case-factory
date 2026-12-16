@@ -1,0 +1,101 @@
+# M5 历史案例回归执行报告
+
+- 执行日期：2026-12-16
+- 状态：**PARTIAL / BLOCKED — 不签发 M5 PASS**
+- Factory 基线：M4 合并提交 `5cd8a452abdd9e85dcd537d5861d7f9e2401e2a6`
+- M5 分支：`feat/m5-historical-case-regression-2026-12-16`
+- 执行环境：Python 3.13.5；Node.js 22.16.0；系统 Chromium；当前宿主浏览器策略禁止所有 URL 导航。
+
+## 1. 输入包完整性
+
+四个原始 ZIP 均来自 Personal Library，只在隔离工作区解压和执行；没有把原始 ZIP、第三方图片或大体积原型复制进公开仓库。
+
+| 案例 | ZIP 大小 | SHA-256 | ZIP 条目 | 解压大小 | CRC |
+|---|---:|---|---:|---:|---|
+| 三维 CAD 标准件库 | 6,626,015 B | `cc604759eda85c6f65f6d5cfb6b2a98c97c56b54857004ce6e47845da3a74f77` | 139 | 8,657,241 B | PASS |
+| QUOTELAB | 3,514,617 B | `1e2d895c1d702862ca29b6a4c69fdb41f6a5f2c1801c693b78cd1fa3571bec1e` | 66 | 4,835,424 B | PASS |
+| 城市规划选址 | 72,929,843 B | `bf2e23991233915e355a02999fb31fe30fa3f8bc8c7659facea082b154f2149a` | 121 | 83,796,029 B | PASS |
+| PCB Atlas | 3,299,658 B | `8f82d4b1aede23d3bbc12ba56401da423204a2c09a427cae8d6f6b281fc4beaa` | 27 | 6,270,133 B | PASS |
+
+四个 ZIP 均未发现符号链接或路径穿越成员。
+
+## 2. Factory 工作区回归
+
+使用当前 Factory CLI 为四个案例分别建立独立 Workspace，并将原始包作为只读来源资产纳入审计。
+
+| 案例 | 审计文件数 | 审计字节数 | 合同 validate | 六阶段 context | 六阶段 task packet | HTML render |
+|---|---:|---:|---|---|---|---|
+| CAD | 139 | 8,657,241 | PASS | 6/6 | 6/6 | PASS |
+| QUOTELAB | 66 | 4,835,424 | PASS | 6/6 | 6/6 | PASS |
+| 城市规划 | 121 | 83,796,029 | PASS | 6/6 | 6/6 | PASS |
+| PCB Atlas | 27 | 6,270,133 | PASS | 6/6 | 6/6 | PASS |
+
+四个出版 HTML 的本地图片和链接目标均通过静态存在性复核；CAD 的 CSV 下载链接和 PCB 的离线 HTML 原型链接现已随出版目录一同复制，不再指向仅存在于 Workspace 的文件。
+
+## 3. 案例专项结果
+
+### 3.1 三维 CAD 标准件库
+
+- `tests/test_model.py` 与 `tests/ai_counterexample.py`：PASS。
+- 本地服务 API：17 项检查 PASS，覆盖规格边界、46/47 mm 冲突、选型锁定、CSV 导出、草稿/发布角色边界。
+- SQLite 重启复核：PASS；H-001 快照与已发布目录状态在服务重启后保留。
+- 已有文章 HTML / PDF 静态复核：PDF 6 页，无空白页。
+- Factory HTML：6 个标题、7 张 Markdown 图片、1 个本地 CSV 链接；发布目录包含 CSV。
+- 本轮 Chromium 产品浏览器 E2E：BLOCKED，见第 4 节。
+
+### 3.2 QUOTELAB
+
+- `tests/test_api.py` + `tests/test_review_boundaries.py`：9/9 PASS（在隔离副本补齐 README 入口后）。
+- 原始算法 `test_solution.py`：6/6 PASS。
+- 固定数据集：600 条合成询价；150 条训练/校准、450 条留出评测；数据文件 SHA-256：`5e62ff1cd8a7e8effb55bd4ef92ae360f7b4c26f3b79bf85630d883d7daccabd`。
+- 实际复跑 MAPE：老师傅基线 58.4%；规则库 13.2%；飞轮 k=30 为 13.9%；k=80 为 9.9%；k=150 为 9.2%。
+- 真实 Uvicorn + SQLite API：12 项检查 PASS，覆盖报价、低置信复核、派生询价、候选模型不自动启用、评测和 SVG/PNG 资源入口。
+- 文章构建：使用包内历史浏览器 JSON 与截图重建阅读 HTML；新旧 HTML 字节完全一致，718,659 B，SHA-256 `37a07b0bf3e6e608efdd574b7b454b184fbe9a2793bf625a3200a942873c0be8`。随包 PDF 6 页。
+- 当前源码仅支持低置信字段送审比例目标 `<50%`；本轮未找到可支持 16.7% 精确比例的证据，不将其写成事实或真实工时收益。
+- 发现并准备独立修复补丁：缺少根目录 `README.md` 导致 `/readme` 路由测试失败；浏览器验证脚本指向不存在的 `quote-v2/deps`；阅读器构建脚本未创建 `dist/`。补丁已在副本 dry-run、实际应用、编译和测试通过，未覆盖 Library 原件。
+
+### 3.3 城市规划选址
+
+- `audit/check.py`：PASS；100 个 artifacts、87 个 receipt files 均可解析，但发布门禁仍为 9/11，`release_authorized=false`。这是真实保留的 BLOCKED 状态，不被本轮静态检查覆盖。
+- 独立几何核验：PASS；24 行、72 项 hard checks，最大距离差 0.000486598 m，最大面积差 0.000469031 m²。输入是包内已保存的 `evidence/v1/api.json`，不是本轮新 Node 运行。
+- `case/build_article.py` 重建文章 HTML 后，`audit/check.py` 仍 PASS，说明重建输出与包内完整性清单一致。
+- Node 6 个源文件语法检查、Python compileall：PASS。
+- `npm ci` 未能完成：npm registry DNS 返回 `EAI_AGAIN`，且本机没有所需依赖缓存；因此本轮没有新跑 Node API / sensitivity / app runtime。
+- 包内没有 PDF；Factory PDF 生成仍需可用 Chromium。
+
+### 3.4 PCB Atlas
+
+- `build_offline.py` 与 `build_case.py`：PASS。
+- 离线原型静态复核：本地 Three.js 资源已内嵌为 data URL，无外部运行依赖。
+- 已有阅读版：7 个章节、7 张配图、一个离线原型 iframe；随包 PDF 3 页，静态检查未发现空白页。
+- Factory HTML：7 张 Markdown 图片和 1 个本地原型链接；出版目录包含离线原型文件。
+- `verify_product.py` 浏览器交互复验：BLOCKED，见第 4 节。
+
+## 4. M4 QA 与浏览器执行阻断
+
+四个 Factory Workspace 的 `fdecase qa` 均已运行。内容结构、Markdown 图片/链接、栅格图片、SVG 检查均完成；CAD / QUOTELAB / PCB 的现有 PDF 分别通过 6 / 6 / 3 页静态页面检查。城市规划没有 PDF，因此报告正确标记 PDF_MISSING。
+
+浏览器检查没有通过，原因是当前执行容器的 Chromium 企业策略 `URLBlocklist: ["*"]`。通过 `FDE_CHROMIUM=/usr/bin/chromium` 指定系统浏览器后，导航 `file://` 和本机 HTTP 仍返回 `net::ERR_BLOCKED_BY_ADMINISTRATOR`。这是宿主机策略阻断，不是产品浏览器测试通过，也不能通过删除策略或更换隐蔽路径来绕过。
+
+因此：本轮没有生成新的 Factory PDF，没有采集新的产品浏览器截图，也没有签发四案例的视觉 E2E PASS。旧 PDF 和历史截图仅用于静态结构/资源检查，未冒充本轮运行证据。
+
+## 5. M5 发现并修复的 Factory 缺陷
+
+**缺陷：**Markdown renderer 只复制图片，不复制本地普通链接。源 Workspace 中存在的 CSV 下载或离线 HTML 原型，在生成的 HTML 发布目录中缺失，造成链接失效。
+
+**修复：**在 M5 分支增加本地链接资源打包，保留 `assets/` 相对路径，复制 CSV / HTML 等目标；拒绝缺失文件、路径穿越、符号链接和不支持的 URL scheme。另增加 `FDE_CHROMIUM` / `CHROMIUM_PATH` 可选可执行文件配置，便于本地使用已安装浏览器，不改变宿主机安全策略。
+
+新增测试覆盖本地下载和产品原型复制、缺失链接拒绝、路径穿越拒绝、浏览器可执行文件选择。`tests/test_publishing.py -k 'not pdf'`：8 passed。排除需要浏览器的测试后，Factory 本地回归：53 passed、2 deselected。完整跨平台 CI 将在本分支 Draft PR 中执行。
+
+## 6. M5 当前结论与下一步
+
+**M5 尚未完成。** 已完成四个源包的完整性审计、四个 Workspace 合同验证、24 个阶段上下文、24 个 Agent 任务包、四个 HTML 出版、专项算法/API/几何与静态资源检查，并修复了一个真实的出版链接缺陷。
+
+关闭 M5 前仍必须完成：
+
+1. 在不受 `URLBlocklist: ["*"]` 限制的 Windows / WSL / Linux 环境中安装 Playwright Chromium，重跑四个案例的产品浏览器和 Factory QA；设置 `FDE_CHROMIUM` 可指向本机浏览器。
+2. 为城市规划安装 Node 24 与锁定依赖，复跑 API、sensitivity 和基于本轮新输出的几何核验。
+3. 由 Factory 实际生成至少两份 PDF，并对四案例完成浏览器、PDF 和交付质量门禁；城市规划补齐正式出版 PDF。
+4. 独立检查本轮真实截图和文章图文关系；自动测试不替代人工视觉签收。
+
+在以上项目完成前，M5 保持 PARTIAL / BLOCKED，不进入 M6。

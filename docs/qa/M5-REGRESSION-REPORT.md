@@ -144,6 +144,13 @@
 | 城市规划 | 7 | 0 | 8 | 8 | 0 |
 | PCB Atlas | 7 | 0 | 7 | 5 | 2 |
 
+
+本轮机器可读结果已归档：
+
+- `docs/qa/evidence/M5-CAD-API-2026-12-16.json`
+- `docs/qa/evidence/M5-QUOTELAB-API-2026-12-16.json`
+- `docs/qa/evidence/M5-FACTORY-QA-2026-12-16.json`
+
 ### 7.3 浏览器 / PDF 门禁结果
 
 在 Factory CLI 中显式设置 `FDE_CHROMIUM=/usr/bin/chromium`，四个 QA 均真实启动系统 Chromium，并在导航阶段返回 `net::ERR_BLOCKED_BY_ADMINISTRATOR`；系统策略为 `URLBlocklist: ["*"]`。独立探针也分别对 `file://` 和 `http://127.0.0.1` 复现相同阻断。这不是缺少浏览器可执行文件，也不是案例页面通过。

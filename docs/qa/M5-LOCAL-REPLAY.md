@@ -78,6 +78,7 @@ git -C /path/to/cases/quotelab apply --check /path/to/fde-case-factory/docs/qa/p
 git -C /path/to/cases/quotelab apply /path/to/fde-case-factory/docs/qa/patches/QUOTELAB-M5-claims-correction.patch
 python -m pip install -r requirements.txt
 python -m pytest -q tests/test_api.py tests/test_review_boundaries.py
+python scripts/m5/quotelab_http_smoke.py --case-root /path/to/QUOTELAB --output qa-local/quotelab-http.json
 cd source_original/source
 python -m pytest -q test_solution.py
 python bench.py

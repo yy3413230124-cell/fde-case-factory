@@ -74,8 +74,13 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 - [M5 本地复跑手册（Windows / WSL / Linux）](docs/qa/M5-LOCAL-REPLAY.md)
 - [QUOTELAB 打包修复补丁](docs/qa/patches/QUOTELAB-M5-packaging-fix.patch)
 - [QUOTELAB 证据口径修正补丁](docs/qa/patches/QUOTELAB-M5-claims-correction.patch)
+- [CAD 18 项实时 API 回归脚本](scripts/m5/cad_api_smoke.py)
+- [QUOTELAB 12 项实时 HTTP 回归脚本](scripts/m5/quotelab_http_smoke.py)
+- [CAD API 回归结果](docs/qa/evidence/M5-CAD-API-2026-12-16.json)
+- [QUOTELAB API 回归结果](docs/qa/evidence/M5-QUOTELAB-API-2026-12-16.json)
+- [四案例 Factory QA 结果](docs/qa/evidence/M5-FACTORY-QA-2026-12-16.json)
 
-当前 M5 仍为 PARTIAL / BLOCKED：四个 Workspace 与 HTML 出版回归完成，Factory 双平台 CI 通过；案例浏览器 E2E、城市规划 Node 24 运行和城市 PDF 尚未完成。
+当前 M5 仍为 PARTIAL / BLOCKED：四个 Workspace 合同、六阶段任务包、HTML 出版和 CAD / QUOTELAB 实时 API 回归完成；四份 Factory QA 的静态检查通过，但浏览器被宿主策略阻断，Factory PDF 尚未生成；城市规划 Node 24 运行和人工视觉签收尚未完成。
 ## CLI（当前已实现）
 
 ```bash

@@ -2,7 +2,7 @@
 
 FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统。本仓库是系统的唯一正式开发入口和规则维护入口。
 
-> 当前状态：M0–M3 已完成；M4 出版质量引擎已通过独立验收，最新 PR HEAD 的 Windows / Ubuntu 双平台 CI 全部通过（66/66 测试、Wheel smoke、资产审计与 Ruff）。PR #21 等待合并；合并后进入 M5 历史案例回归验证。系统已具备六阶段工作区、资料审计、结构化合同、Skill 路由、阶段化上下文打包、Agent 任务包、Markdown → HTML / PDF 出版及自动化质量检查能力。正式设计基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
+> 当前状态（2026-12-16）：M0–M4 已完成，M4 已合并到 main；M5 已改为四个案例的全新制作与 Factory 端到端生产验证，执行任务已建立在 Issue #25 / `codex/fresh-m5-rebuild`，尚无可核验的案例制作提交；M6 尚未开始。历史案例文章、UI、原型、图示、截图、HTML、PDF 均不得作为新作品起点或交付物。系统已具备六阶段工作区、资料审计、结构化合同、Skill 路由、阶段化上下文打包、Agent 任务包、Markdown → HTML / PDF 出版及自动化质量检查能力。完整项目状态见 [PROJECT-STATUS.md](docs/PROJECT-STATUS.md)，正式设计基线见 [FDE Case Factory PRD V1.0](docs/product/FDE_CASE_FACTORY_PRD_V1.0.md)。旧 Harness 的阶段、Schema、CLI 和 Skills 注册合同不作为新系统合同。
 
 ## 已确认的项目边界
 

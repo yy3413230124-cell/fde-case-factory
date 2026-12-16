@@ -11,6 +11,7 @@ on:
       - "docs/audit/**"
       - "references/**"
       - "scripts/validate_asset_audit.py"
+      - "scripts/m5/**"
       - "tests/**"
       - "src/**"
       - "pyproject.toml"
@@ -44,5 +45,7 @@ jobs:
         run: python scripts/validate_asset_audit.py
       - name: Run all tests
         run: pytest
+      - name: Compile M5 regression scripts
+        run: python -m compileall -q scripts/m5
       - name: Lint
-        run: ruff check src tests
+        run: ruff check src tests scripts/m5

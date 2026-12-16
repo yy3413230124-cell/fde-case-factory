@@ -69,11 +69,16 @@ def run(case_root: Path) -> dict:
                 except (OSError, TimeoutError, urllib.error.URLError):
                     pass
                 if process.poll() is not None:
-                    output = process.stdout.read() if process.stdout else ""
+                    output, _ = process.communicate(timeout=5)
                     raise RuntimeError(f"QUOTELAB server exited before startup: {output}")
                 time.sleep(0.2)
             else:
-                output = process.stdout.read() if process.stdout else ""
+                process.terminate()
+                try:
+                    output, _ = process.communicate(timeout=5)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    output, _ = process.communicate(timeout=5)
                 raise RuntimeError(f"QUOTELAB server did not become ready: {output}")
 
             status, health = request(base, "/api/health")

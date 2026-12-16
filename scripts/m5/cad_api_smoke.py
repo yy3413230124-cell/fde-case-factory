@@ -4,8 +4,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import socket
 import subprocess
 import sys
+import time
 import tempfile
 import urllib.error
 import urllib.request
@@ -27,25 +29,43 @@ def request(base: str, path: str, method: str = "GET", body: dict | None = None)
         return error.code, error.read(), error.headers
 
 
+def free_port() -> int:
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        return int(sock.getsockname()[1])
+
+
 def start_server(case_root: Path, db_path: Path):
     server_file = case_root / "product" / "server.py"
     if not server_file.is_file():
         raise FileNotFoundError(f"CAD server not found: {server_file}")
+    port = free_port()
     process = subprocess.Popen(
-        [sys.executable, str(server_file), "--db", str(db_path), "--port", "0"],
+        [sys.executable, str(server_file), "--db", str(db_path), "--port", str(port)],
         cwd=case_root,
         stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
         text=True,
     )
-    assert process.stdout is not None
-    line = process.stdout.readline().strip()
-    prefix = "CAD Parts Lab on http://127.0.0.1:"
-    if process.poll() is not None or not line.startswith(prefix):
-        stderr = process.stderr.read() if process.stderr else ""
+    base = f"http://127.0.0.1:{port}"
+    for _ in range(80):
+        try:
+            status, raw, _ = request(base, "/healthz")
+            if status == 200 and json.loads(raw).get("storage") == "sqlite":
+                return process, str(port)
+        except (OSError, TimeoutError, urllib.error.URLError):
+            pass
+        if process.poll() is not None:
+            output, _ = process.communicate(timeout=5)
+            raise RuntimeError(f"CAD server exited before startup: {output}")
+        time.sleep(0.15)
+    process.terminate()
+    try:
+        output, _ = process.communicate(timeout=5)
+    except subprocess.TimeoutExpired:
         process.kill()
-        raise RuntimeError(f"CAD server did not start. stdout={line!r}; stderr={stderr!r}")
-    return process, line[len(prefix) :]
+        output, _ = process.communicate(timeout=5)
+    raise RuntimeError(f"CAD server did not become ready: {output}")
 
 
 def stop_server(process: subprocess.Popen) -> None:

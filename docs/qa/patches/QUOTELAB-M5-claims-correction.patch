@@ -1,0 +1,76 @@
+--- a/source_original/source/README.md
++++ b/source_original/source/README.md
+@@ -37,12 +37,14 @@
+ 
+ 复现：`python cases/17-quoting-engine/bench.py`
+ 
+-**结论**：显式成本模型直接把 MAPE 从 58.4% 打到 13.2%——"把老师傅脑子里的账
+-变成企业数据资产"本身就是最大收益；数据飞轮再降 30% 到 9.2%，且校准样本越多
+-越准（k=30 时 13.9% ≈ 裸规则库，说明飞轮需要最小样本量，冷启动要靠规则库）。
+-注意 k=30 略差于规则库是真实规律：小样本校准会过拟合，这也解释了原案例
+-"前两个月一直在磨合微调"。响应时间从"卡几天"到毫秒级，送审字段占比 <50%
+-对应"相关工作量减少 50%+"。
++**结论**：显式成本模型在这组固定种子的合成数据上，把 MAPE 从 58.4% 降到 13.2%；
++数据飞轮在 k=150 时进一步降到 9.2%。k=30 时为 13.9%，略差于裸规则库，说明
++小样本校准并不保证收益，冷启动仍需依靠显式规则库。
++
++置信分流测试另以 200 条合成样本、每条 1 个低置信字段构造代理场景，得到字段送审
++占比 16.7%（1/6），并验证其低于 50% 的测试阈值。该字段比例不是人工工时或总工作量
++的测量，也不能证明真实工作量减少 50%+。原案例背景中关于响应时间的叙述未由本次
++基准测试测量，不作为本次实验结论。
+ 
+ ## 测试
+ 
+--- a/source_original/source/bench.py
++++ b/source_original/source/bench.py
+@@ -11,7 +11,7 @@ from pathlib import Path
+ sys.path.insert(0, str(Path(__file__).parent))
+ 
+ from data_gen import gen_specs
+-from solution import CalibratedQuote, ExpertQuote, RuleQuote, mape
++from solution import CalibratedQuote, ExpertQuote, RuleQuote, human_review_ratio, mape
+ 
+ DATA = Path(__file__).parent / "data" / "rfqs.json"
+ 
+@@ -41,11 +41,14 @@ def main() -> None:
+ 
+     base = rows[1][1]
+     best = rows[-1][1]
++    review_fixture = [{**s, "low_conf_fields": 1} for s in specs[:200]]
++    review_ratio = human_review_ratio(review_fixture)
+     print(f"\n结论：裸规则库已优于老师傅估法（可解释、可复用）；"
+           f"人工校准回填（数据飞轮）把 MAPE 从 {base:.1%} 降到 {best:.1%}"
+-          f"（- {(1 - best / base) * 100:.0f}%）。"
+-          f"叠加结构化置信分流（人工只审低置信字段，占比 <50%），"
+-          f"对应原案例'相关工作量减少 50%+、响应从天级到秒级'。")
++          f"（- {(1 - best / base) * 100:.0f}%）。")
++    print(f"合成字段分流代理指标：200 条样本 × 每条 1 个低置信字段，"
++          f"送审字段占比 {review_ratio:.1%}。")
++    print("该比例只表示字段级送审占比，不等于人工工时/总工作量节省，也不测量响应时延。")
+ 
+ 
+ if __name__ == "__main__":
+--- a/source_original/source/solution.py
++++ b/source_original/source/solution.py
+@@ -11,8 +11,8 @@
+                    （岭回归，特征=工艺/材料/公差哑变量 + log 数量），把规则库
+                    拉回真实世界。对应"AI 报价 → 人审 → 回填 → 下次更准"。
+ 
+-置信分流：结构化字段置信度 < 0.9 的送人工复核。原案例验收：相关工作量 -50%
+-（这里以"人工需复核的字段占比"度量，目标 <50%）。
++置信分流：结构化字段置信度 < 0.9 的送人工复核。
++本项目只用“低置信字段送审占比”作为合成数据代理指标，目标 <50%；它不是人工工时、总工作量或响应时延的测量。
+ """
+ from __future__ import annotations
+ 
+--- a/source_original/source/test_solution.py
++++ b/source_original/source/test_solution.py
+@@ -53,7 +53,7 @@
+ 
+ 
+ def test_human_review_below_half():
+-    """原案例验收：相关工作量减少 50% 以上 → 送审字段占比 < 50%。"""
++    """合成数据代理指标：低置信字段送审占比 < 50%，不代表真实工时节省。"""
+     specs = gen_specs(seed=7, n=200)
+     specs = [{**s, "low_conf_fields": 1} for s in specs]  # 每张图纸平均 1 个低置信字段
+     assert human_review_ratio(specs) < 0.5

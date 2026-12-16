@@ -43,7 +43,7 @@
 - Factory HTML：6 个标题、7 张 Markdown 图片、1 个本地 CSV 链接；发布目录包含 CSV。
 - 本轮 Chromium 产品浏览器 E2E：BLOCKED，见第 4 节。
 
-### 3.2 QUOTELAB
+### 3.1.1 CAD API 本轮新增 18 项检查\n\n在独立 SQLite 临时库上重新启动本地服务并执行 18 项 API 断言，全部通过。覆盖健康检查、3 个发布规格、48/47/46/空值边界、46 mm 冲突拒绝且不生成快照、47 mm 锁定、H-001 读取与 CSV 快照、工程师禁止创建草稿、管理员创建/查看/发布草稿、工程师发布后可见，以及服务重启后的 SQLite 持久化。测试数据库 SHA-256：`f06c4c3a0894d2b3dc110018cc64492a384367c834a60cb0b55a54edd13ccbe9`。\n\n### 3.2 QUOTELAB
 
 - `tests/test_api.py` + `tests/test_review_boundaries.py`：9/9 PASS（在隔离副本补齐 README 入口后）。
 - 原始算法 `test_solution.py`：6/6 PASS。
@@ -60,7 +60,7 @@
 - 独立几何核验：PASS；24 行、72 项 hard checks，最大距离差 0.000486598 m，最大面积差 0.000469031 m²。输入是包内已保存的 `evidence/v1/api.json`，不是本轮新 Node 运行。
 - `case/build_article.py` 重建文章 HTML 后，`audit/check.py` 仍 PASS，说明重建输出与包内完整性清单一致。
 - Node 6 个源文件语法检查、Python compileall：PASS。
-- `npm ci` 未能完成：npm registry DNS 返回 `EAI_AGAIN`，且本机没有所需依赖缓存；因此本轮没有新跑 Node API / sensitivity / app runtime。
+- 当前容器只有 Node 22.16.0，没有 Node 24。再次执行 `npm ci --no-audit --no-fund` 超时；日志显示 `registry.npmjs.org` 多个 tarball 请求连续返回 `EAI_AGAIN`。不完整的 `node_modules` 已清理。随后 `node --check` 对全部 `.mjs` 源文件通过，但 `npm test` 因缺少 `polyclip-ts` 无法启动；本轮没有新跑 Node API / sensitivity / app runtime。
 - 包内没有 PDF；Factory PDF 生成仍需可用 Chromium。
 
 ### 3.4 PCB Atlas

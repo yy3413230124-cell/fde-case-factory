@@ -1,0 +1,255 @@
+{
+  "status": "PASS",
+  "case": "quotelab",
+  "started_at": "2026-12-16T04:51:12+00:00",
+  "finished_at": "2026-12-16T04:51:20+00:00",
+  "browser": "Chromium 160.0.8195.19",
+  "checks_passed": 30,
+  "checks_total": 30,
+  "checks": [
+    {
+      "name": "rfq_seed_600",
+      "passed": true,
+      "detail": 600
+    },
+    {
+      "name": "rfq_detail_matches_backend",
+      "passed": true,
+      "detail": "RFQ0000"
+    },
+    {
+      "name": "breakdown_sums_to_rule_cost",
+      "passed": true,
+      "detail": {
+        "recomputed": 196.64,
+        "rule_cost": 196.64,
+        "breakdown": {
+          "rounding_adjustment": -0.01,
+          "weight_kg": 0.9516,
+          "material_cost": 12.85,
+          "labor_cost": 111.38,
+          "finish_cost": 60.0,
+          "management_cost": 12.42,
+          "quantity_factor": 1.0,
+          "unit_cost": 196.64,
+          "total_cost": 19664.38
+        }
+      }
+    },
+    {
+      "name": "low_confidence_field_detected",
+      "passed": true,
+      "detail": [
+        "tolerance"
+      ]
+    },
+    {
+      "name": "ui_matches_backend_quote_price",
+      "passed": true,
+      "detail": "残差校准模型 · CAL-BASE-001\n¥202.62 / 件\n订单参考总额：¥20,261.78\n这是模型生成的参考单价，仍需结合企业利润策略和人工审批。\n材料成本\n¥12.85\n加工成本\n¥111.38\n表面处理\n¥60.00\n管理费用\n¥12.42\n分项舍入差\n¥-0.01\n数量折扣系数\n1\n规则成本估算 / 件\n¥196.64\n计算依据：RULE-BASE-001 · 模型版本：CAL-BASE-001。报价记录已写入本地数据库。\n待人工确认 · REV_b9a0ea58e6\n\n打开复核队列\n\n查看报价档案 →"
+    },
+    {
+      "name": "training_opt_in_default_off",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "confirmed_price_not_prefilled",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original_quote_unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "manual_review_quote_saved",
+      "passed": true,
+      "detail": "QTE_6a5ac241b8"
+    },
+    {
+      "name": "revision_traceability",
+      "passed": true,
+      "detail": {
+        "orig": "RFQ_9762e45ee4",
+        "revised": "RFQ_82c8d08c4d"
+      }
+    },
+    {
+      "name": "training_sample_recorded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "archive_lists_both_quotes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate_trained_81_samples",
+      "passed": true,
+      "detail": "CAL-002"
+    },
+    {
+      "name": "candidate_not_auto_activated",
+      "passed": true,
+      "detail": {
+        "baseline_version": "CAL-BASE-001",
+        "baseline_mape": 9.16,
+        "candidate_mape": 9.91,
+        "delta_pp": 0.75
+      }
+    },
+    {
+      "name": "overview_shows_active_model_metrics",
+      "passed": true,
+      "detail": {
+        "active": 9.16,
+        "candidate": 9.91,
+        "text": "老师傅经验基线\n58.41%\n企业成本规则\n13.15%\n残差校准模型\n9.16%"
+      }
+    },
+    {
+      "name": "evaluation_shows_active_model_not_candidate",
+      "passed": true,
+      "detail": {
+        "active": 9.16,
+        "candidate": 9.91
+      }
+    },
+    {
+      "name": "evaluation_pill_names_active_version",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "evaluation_record_uses_active_model",
+      "passed": true,
+      "detail": "CAL-BASE-001"
+    },
+    {
+      "name": "persisted_after_restart",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "reader_html_exists",
+      "passed": true,
+      "detail": "D:\\fde-case-harness\\cases\\quotelab\\dist\\非标制造智能报价-FDE实战.html"
+    },
+    {
+      "name": "offline_reader_no_external_or_errors",
+      "passed": true,
+      "detail": {
+        "external": [],
+        "errors": [],
+        "images_ok": true
+      }
+    },
+    {
+      "name": "article_route_serves_repaired_article",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "name": "docs_markdown_images_exist",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "docs_claims_updated",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "docs_index_images_served",
+      "passed": true,
+      "detail": [
+        [
+          "../screenshots/01_经营总览_真实浏览器.png",
+          200
+        ],
+        [
+          "../screenshots/01_经营总览_真实浏览器.png",
+          200
+        ],
+        [
+          "../screenshots/02_报价计算结果_真实浏览器.png",
+          200
+        ],
+        [
+          "../screenshots/04_人工复核队列_真实浏览器.png",
+          200
+        ],
+        [
+          "../screenshots/08_报价档案_真实浏览器.png",
+          200
+        ],
+        [
+          "../assets/diagrams/01_业务闭环.png",
+          200
+        ],
+        [
+          "../assets/diagrams/03_成本拆解.png",
+          200
+        ],
+        [
+          "../assets/diagrams/02_工程架构.png",
+          200
+        ],
+        [
+          "../screenshots/05_成本规则版本_真实浏览器.png",
+          200
+        ],
+        [
+          "../screenshots/06_数据飞轮训练_真实浏览器.png",
+          200
+        ],
+        [
+          "../assets/diagrams/04_数据飞轮.png",
+          200
+        ],
+        [
+          "../assets/diagrams/05_模型评测.png",
+          200
+        ],
+        [
+          "../screenshots/03_询价管理_真实浏览器.png",
+          200
+        ],
+        [
+          "../screenshots/07_模型评测中心_真实浏览器.png",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "docs_index_claims_updated",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "reader_markdown_has_gfm_tables",
+      "passed": true,
+      "detail": "# 非标制造智能报价：从成本估算到人工复核\n\n![真实 Chromium 工作台](../screenshots/quote-01-workbench.png)\n\n教学模拟；从真实运行的本地服务截图。不构成企业报价或发布审批。\n\n## 01｜我先追问：你算完以后，要把这个数交给谁？\n\n场景推演：销售收到一笔 100 件的询价，想在当天答复。报价员可以先录入 304、铣削、镀锌和体积 120 cm³。工艺负责人没有确认公差，这四个值却不会因为少了一项就不能录。旧流程的麻烦在于表格很可能照样吐出一个单价，而接手的同事看不出它是估算、模型参考，还是同意对外发出的价格。\n\n\n 我没有规定「数据不齐就一律不算」。先允许算内部草稿，在结果旁保留复核任务、原始输入和规则版本；只要公差尚未核对，工作台就告诉接手人下一步要找谁看什么。当前教学版根本没有客户发布按钮，也没有利润政策、权限认证或正式审批流。\n\n\n 这就是 FDE 在这个案例里的职责： 把「快点报价」翻译成可测的交接规则。目标不是让顾客更快收到任意一个价，而是让报价、工艺和销售共享一条可以复查的计算链。\n\n## 02｜为什么不用大模型直接报一个数字？\n\n| 方案 | 能解决的问题与代价 |\n| --- | --- |\n| 把询价扔给模型 | 能帮助整理含糊文字，但受训练数据与上下文影响，不能凭空确认材料费、工时或公差；一个「看起来合理」的"
+    },
+    {
+      "name": "no_page_errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no_browser_console_errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no_network_errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "console_entries": 0,
+  "network_errors": 0
+}

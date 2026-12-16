@@ -1,0 +1,93 @@
+diff --git a/product/server.py b/product/server.py
+index 2479f2e..8437edd 100644
+--- a/product/server.py
++++ b/product/server.py
+@@ -25,7 +25,7 @@ def init(dbpath):
+            B INTEGER NOT NULL, material TEXT NOT NULL, PRIMARY KEY(id,revision));
+         CREATE TABLE IF NOT EXISTS handoffs(no INTEGER PRIMARY KEY, snapshot TEXT NOT NULL);
+         """)
+-        for p in json.loads((ROOT/'seed.json').read_text()):
++        for p in json.loads((ROOT/'seed.json').read_text(encoding='utf-8')):
+             db.execute('INSERT OR IGNORE INTO parts VALUES(?,?,?,?,?,?,?,?)',
+                        (p['id'],p['revision'],'published',p['name'],p['d'],p['D'],p['B'],p['material']))
+ 
+diff --git a/tests/browser_replay.py b/tests/browser_replay.py
+index f161420..d749df0 100644
+--- a/tests/browser_replay.py
++++ b/tests/browser_replay.py
+@@ -116,5 +116,5 @@ with sync_playwright() as w:
+  assert not network,network
+  results.update(published_variant=new,role_fixture_403=True,engineer_draft_hidden=True,engineer_fresh_released_visible=True,no_page_errors=True,no_external_requests=True)
+  result={'revision':rev,'base_url':base,'browser':'Chromium '+browser.version,'backend':'local loopback, SQLite','iteration':tag,'results':results,'screenshots':marks}
+- (ROOT/'evidence'/('browser-'+tag+'.json')).write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
++ (ROOT/'evidence'/('browser-'+tag+'.json')).write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+  print(json.dumps({'revision':rev,'browser':result['browser'],'assertions':results,'screenshots':len(marks)},ensure_ascii=False))
+diff --git a/tests/native_fit_mobile.py b/tests/native_fit_mobile.py
+index e1829d5..d31c873 100644
+--- a/tests/native_fit_mobile.py
++++ b/tests/native_fit_mobile.py
+@@ -15,5 +15,5 @@ with sync_playwright() as w:
+  assert p.evaluate('document.documentElement.scrollWidth')==390
+  p.locator('#fit-panel').screenshot(path=f)
+  r={'revision':source_version(R),'browser':'Chromium '+browser.version,'file':str(f.relative_to(R)),'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'viewport':p.viewport_size,'device_pixel_ratio':p.evaluate('devicePixelRatio'),'url':p.url,'steps':['390 原生工作台打开 BRG-200 R1','仅外径上限填 47','读取可交复核，未提交锁定'],'time':datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}
+- (R/'evidence/native-fit-result-v1.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
++ (R/'evidence/native-fit-result-v1.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+  print(r['revision'],r['sha256'])
+diff --git a/tests/reordered_response.py b/tests/reordered_response.py
+index db014cb..087fb28 100644
+--- a/tests/reordered_response.py
++++ b/tests/reordered_response.py
+@@ -39,6 +39,6 @@ async def main():
+   await expect(p.locator('#lock-button')).to_be_enabled()
+   await expect(p.locator('.fit-row[data-state=fail]')).to_have_count(0)
+   payload={'revision':source_version(root),'browser':'Chromium '+b.version,'input_order':[46,48],'server_results':['conflict','fit'],'delivered_order':[48,46],'UI_final':'fit (48)','no_old_result_overwrite':True}
+-  (root/'evidence/reordered-v1.json').write_text(json.dumps(payload,indent=2)+'\n')
++  (root/'evidence/reordered-v1.json').write_text(json.dumps(payload,indent=2)+'\n',encoding='utf-8')
+   print(payload)
+ asyncio.run(main())
+diff --git a/tests/test_model.py b/tests/test_model.py
+index 1c0864c..a625406 100644
+--- a/tests/test_model.py
++++ b/tests/test_model.py
+@@ -3,7 +3,7 @@ from pathlib import Path
+ ROOT=Path(__file__).resolve().parents[1]
+ sys.path.insert(0,str(ROOT/'product'))
+ from model import assess,tenth,csv_snapshot
+-P=json.loads((ROOT/'product'/'seed.json').read_text())
++P=json.loads((ROOT/'product'/'seed.json').read_text(encoding='utf-8'))
+ class NominalTests(unittest.TestCase):
+  def common(self,**kwargs):return dict(dict(shaft='20',housing='48',width='14'),**kwargs)
+  def test_four_bounds(self):
+diff --git a/tests/version_receipt.py b/tests/version_receipt.py
+index 3f0af18..526b14d 100644
+--- a/tests/version_receipt.py
++++ b/tests/version_receipt.py
+@@ -5,7 +5,7 @@ def source_version(root):
+  pack=root/'workflow/product-version.json'
+  if not pack.is_file():
+   return subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+- d=json.loads(pack.read_text())
++ d=json.loads(pack.read_text(encoding='utf-8'))
+  for n,h in d['product_files'].items():
+   assert hashlib.sha256((root/n).read_bytes()).hexdigest()==h,n
+  return d['product_revision']
+diff --git a/workflow/product-version.json b/workflow/product-version.json
+index 5597f4c..03923e9 100644
+--- a/workflow/product-version.json
++++ b/workflow/product-version.json
+@@ -1,5 +1,5 @@
+ {
+-  "product_revision": "9e481ea320751bd7712968522659667e4f9c5f31",
++  "product_revision": "9e481ea320751bd7712968522659667e4f9c5f31-m5-windows-utf8",
+   "product_files": {
+     "product/model.py": "4e3fe675709281fce3f9e943f6632c0ce5b8643ca39e75650a78a98dd44b8b75",
+     "product/run.sh": "50bcd5a82e439a17546d14fcd647711ee031f6a42d9929f37ff7e6453b295386",
+@@ -8,7 +8,7 @@
+     "product/scratch/v0-1797243103160189509.sqlite": "1645299d8683382b2f4e4a919724ca520c31a2bb06a4211525eed8b3fb14fd3e",
+     "product/scratch/v1-1797243202200543615.sqlite": "80f9d094900de4321014479b5c6e799b186a8c4dcca2948e52afb968c124f3a5",
+     "product/seed.json": "3cb99410f1a2f4b93b182e8ce7c15ab930d019d679b63bc31ac5113d7fa6fabc",
+-    "product/server.py": "312ccb932eda5cfd4311801ab0ba3c10274e7c850b4dd05ebdecc020c58391fa",
++    "product/server.py": "ad894d06afd8793499eabc8f97241df911e8832382d0cdccc578a4450273b9ed",
+     "product/web/app.js": "136115b67bc416a12cc95f21887b3832542bdba81ac68ad4f9b5a2b12c15a69c",
+     "product/web/index.html": "34106905ed59e958b588a4abc4f7ab6dd8953739a9e2e47aa84eaf37da1eafe2",
+     "product/web/screen.css": "b29e3ce4be739c0fe29bf1105b65f6ad1ca73b7dfe6a0e732ff251bfb12daa66",

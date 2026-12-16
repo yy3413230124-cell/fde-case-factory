@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "case_root": "D:\\fde-case-harness\\cases\\cad",
+  "checks_passed": 18,
+  "checks": [
+    "healthz",
+    "published catalog seed",
+    "check boundary 48",
+    "check boundary 47",
+    "check boundary 46",
+    "check boundary empty",
+    "reject conflicting lock",
+    "conflict creates no snapshot",
+    "lock valid boundary",
+    "read handoff snapshot",
+    "export CSV snapshot",
+    "engineer cannot create draft",
+    "admin creates draft",
+    "engineer cannot see draft",
+    "admin sees draft",
+    "admin publishes draft",
+    "engineer sees published part",
+    "SQLite restart persistence"
+  ],
+  "database_sha256": "d52e353654adb7a5e9849f57f5e266731d3139763bd6f07b2feb9d65b0ff69ee"
+}

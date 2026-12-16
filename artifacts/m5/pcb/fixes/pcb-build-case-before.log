@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\fde-case-harness\cases\pcb\build_case.py", line 18, in <module>
+    for p in Path('case-study.md').read_text().strip().split('\n\n'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\a0124\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0x80 in position 14: illegal multibyte sequence

@@ -1,0 +1,318 @@
+{
+  "revision": "9e481ea320751bd7712968522659667e4f9c5f31-m5-windows-utf8",
+  "base_url": "http://127.0.0.1:8152",
+  "browser": "Chromium 160.0.8195.19",
+  "backend": "local loopback, SQLite",
+  "iteration": "m5-2026-12-16-after-fix",
+  "results": {
+    "baseline": {
+      "id": "BRG-200",
+      "revision": 1,
+      "mode": "exploded",
+      "bore": 20,
+      "envelope": {
+        "minDiameter": 37.01,
+        "maxDiameter": 47,
+        "width": 14
+      },
+      "camera": [
+        49,
+        57,
+        107
+      ],
+      "objects": 13,
+      "kind": "WebGL parametric mesh"
+    },
+    "section": {
+      "id": "BRG-200",
+      "revision": 1,
+      "mode": "section",
+      "bore": 20,
+      "envelope": {
+        "minDiameter": 37.01,
+        "maxDiameter": 47,
+        "width": 14
+      },
+      "camera": [
+        -22.388,
+        88.023,
+        94.402
+      ],
+      "objects": 13,
+      "kind": "WebGL parametric mesh"
+    },
+    "switched_variant": {
+      "id": "BRG-201",
+      "revision": 1,
+      "mode": "exploded",
+      "bore": 25,
+      "envelope": {
+        "minDiameter": 42.01,
+        "maxDiameter": 52,
+        "width": 15
+      },
+      "camera": [
+        54.21,
+        63.065,
+        118.384
+      ],
+      "objects": 13,
+      "kind": "WebGL parametric mesh"
+    },
+    "refusal_status": 422,
+    "refusal_no_snapshot": true,
+    "csv_row": {
+      "交接号": "H-001",
+      "状态": "已锁定",
+      "规格号": "BRG-200",
+      "规格修订": "1",
+      "孔径 d (mm)": "20",
+      "外径 D (mm)": "47",
+      "宽度 B (mm)": "14",
+      "材料标签": "轴承钢 / 黄铜保持架",
+      "轴径 (mm)": "20",
+      "外径上限 (mm)": "47",
+      "宽度上限 (mm)": "14",
+      "件数": "2",
+      "用途": "输送模组驱动端复核",
+      "名义预筛": "可交复核"
+    },
+    "boundary_48_47_46_empty": [
+      "fit",
+      "fit",
+      "conflict",
+      "pending"
+    ],
+    "published_variant": {
+      "id": "BRG-231",
+      "revision": 1,
+      "mode": "exploded",
+      "bore": 20,
+      "envelope": {
+        "minDiameter": 35.12,
+        "maxDiameter": 44,
+        "width": 12
+      },
+      "camera": [
+        45.872,
+        53.362,
+        100.17
+      ],
+      "objects": 13,
+      "kind": "WebGL parametric mesh"
+    },
+    "role_fixture_403": true,
+    "engineer_draft_hidden": true,
+    "engineer_fresh_released_visible": true,
+    "no_page_errors": true,
+    "no_external_requests": true
+  },
+  "screenshots": [
+    {
+      "file": "evidence\\screens\\m5-2026-12-16-after-fix\\workbench-1440.png",
+      "sha256": "3eb2443d7ae19857367be27141cbee760d618587263d5e69732042d8fdc59c8a",
+      "url": "http://127.0.0.1:8152/",
+      "steps": [
+        "打开已发布 BRG-200 · R1",
+        "读取分解几何、48/14 名义边界"
+      ],
+      "capture": "Chromium page screenshot",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "device_pixel_ratio": 2,
+      "time": "2026-12-16T04:05:27+00:00"
+    },
+    {
+      "file": "evidence\\screens\\m5-2026-12-16-after-fix\\model-exploded-1440.png",
+      "sha256": "ecd3355f5d28f2aeefb8f7bb665ee32f11cfed32ea69e0a5637c2acc7eefffcb",
+      "url": "http://127.0.0.1:8152/",
+      "steps": [
+        "打开 BRG-200 · R1",
+        "查看分解几何"
+      ],
+      "capture": "Chromium locator #model-panel",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "device_pixel_ratio": 2,
+      "time": "2026-12-16T04:05:27+00:00"
+    },
+    {
+      "file": "evidence\\screens\\m5-2026-12-16-after-fix\\model-section-1440.png",
+      "sha256": "1eb844c5cd9748135f7cfc56c4ce0740c7e79b752789d62b186906d3c4031207",
+      "url": "http://127.0.0.1:8152/",
+      "steps": [
+        "旋转同一规格",
+        "切到半剖"
+      ],
+      "capture": "Chromium locator #model-panel",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "device_pixel_ratio": 2,
+      "time": "2026-12-16T04:05:27+00:00"
+    },
+    {
+      "file": "evidence\\screens\\m5-2026-12-16-after-fix\\fit-boundary-1440.png",
+      "sha256": "f3749028fcd9505d491712d5934f85833c60d6a4ac33831fa5ce902ae58ee8c5",
+      "url": "http://127.0.0.1:8152/",
+      "steps": [
+        "外径上限 48 → 47，仍可交复核"
+      ],
+      "capture": "Chromium locator #fit-panel",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "device_pixel_ratio": 2,
+      "time": "2026-12-16T04:05:28+00:00"
+    },
+    {
+      "file": "evidence\\screens\\m5-2026-12-16-after-fix\\fit-blocked-1440.png",
+      "sha256": "347f873b3bd27dd4069d46af13b3e6077ff1ae5a33c14e925f5d751ec14dd25f",
+      "url": "http://127.0.0.1:8152/",
+      "steps": [
+        "同一规格外径空间由 47 改 46",
+        "仅外径冲突、锁定禁用"
+      ],
+      "capture": "Chromium locator #fit-panel",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "device_pixel_ratio": 2,
+      "time": "2026-12-16T04:05:28+00:00"
+    },
+    {
+      "file": "evidence\\screens\\m5-2026-12-16-after-fix\\handoff-1440.png",
+      "sha256": "dda8eb5dfe129f711fe5507becd176f20420ef86d571185355fad0fe7d8746bc",
+      "url": "http://127.0.0.1:8152/handoff?focus=H-001",
+      "steps": [
+        "锁定后打开 H-001",
+        "刷新、下载并核对 CSV"
+      ],
+      "capture": "Chromium locator #H-001",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "device_pixel_ratio": 2,
+      "time": "2026-12-16T04:05:30+00:00"
+    },
+    {
+      "file": "evidence\\screens\\m5-2026-12-16-after-fix\\workbench-390.png",
+      "sha256": "79e1d942e644f8682fb80142e485a810a88a7186bb141627b196cea83fbb922a",
+      "url": "http://127.0.0.1:8152/",
+      "steps": [
+        "390 宽原生渲染",
+        "已发布 BRG-200 分解视图"
+      ],
+      "capture": "Chromium page screenshot",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "device_pixel_ratio": 2,
+      "time": "2026-12-16T04:05:30+00:00"
+    },
+    {
+      "file": "evidence\\screens\\m5-2026-12-16-after-fix\\model-exploded-390.png",
+      "sha256": "76b17bb09e1af341033f51c1575c3d8f7948ea4561f52d7bfa7614bb19d70bf6",
+      "url": "http://127.0.0.1:8152/",
+      "steps": [
+        "390 宽原生渲染",
+        "BRG-200 分解视图"
+      ],
+      "capture": "Chromium locator #model-panel",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "device_pixel_ratio": 2,
+      "time": "2026-12-16T04:05:31+00:00"
+    },
+    {
+      "file": "evidence\\screens\\m5-2026-12-16-after-fix\\model-section-390.png",
+      "sha256": "571d78eefdeb9e1c0c9074c0e4d4565b3ea047b2d655b4d7e88c78c323e24074",
+      "url": "http://127.0.0.1:8152/",
+      "steps": [
+        "390 宽原生渲染",
+        "切换同一对象半剖"
+      ],
+      "capture": "Chromium locator #model-panel",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "device_pixel_ratio": 2,
+      "time": "2026-12-16T04:05:31+00:00"
+    },
+    {
+      "file": "evidence\\screens\\m5-2026-12-16-after-fix\\fit-blocked-390.png",
+      "sha256": "530a705a67c9ba54c72e31e93aaea78660f14d7ddb296d9e8a715299bd123659",
+      "url": "http://127.0.0.1:8152/",
+      "steps": [
+        "390 宽输入 46",
+        "只外径失败，锁定被拒"
+      ],
+      "capture": "Chromium locator #fit-panel",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "device_pixel_ratio": 2,
+      "time": "2026-12-16T04:05:31+00:00"
+    },
+    {
+      "file": "evidence\\screens\\m5-2026-12-16-after-fix\\handoff-390.png",
+      "sha256": "0e09ef56acc452dcdfc2a819daf7b6e1d1be3eec5e79a6e4e9310b2ad5cfc3d0",
+      "url": "http://127.0.0.1:8152/handoff",
+      "steps": [
+        "在独立手机上下文打开锁定记录"
+      ],
+      "capture": "Chromium locator #H-001",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "device_pixel_ratio": 2,
+      "time": "2026-12-16T04:05:31+00:00"
+    },
+    {
+      "file": "evidence\\screens\\m5-2026-12-16-after-fix\\draft-1440.png",
+      "sha256": "51479938e55fb8a6ba838037184d27bd708faf6ac83229cf85d2d53fbb1c8c5b",
+      "url": "http://127.0.0.1:8152/admin",
+      "steps": [
+        "管理员录入 BRG-231 草稿",
+        "尚待发布"
+      ],
+      "capture": "Chromium locator #admin",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "device_pixel_ratio": 2,
+      "time": "2026-12-16T04:05:32+00:00"
+    },
+    {
+      "file": "evidence\\screens\\m5-2026-12-16-after-fix\\published-1440.png",
+      "sha256": "8353496966e2f170fc4392df9c0c9f10a020e57fd85b33b85700d664b9e8da9e",
+      "url": "http://127.0.0.1:8152/",
+      "steps": [
+        "BRG-231 发布后，重新打开工程师目录",
+        "检索到 + 生成 44 mm 实际渲染几何"
+      ],
+      "capture": "Chromium page screenshot",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "device_pixel_ratio": 2,
+      "time": "2026-12-16T04:05:34+00:00"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "engine": "160.0.8195.19",
+  "checks": [
+    "界面触发真实计算",
+    "费用拆解合计",
+    "待复核创建",
+    "回流默认关闭",
+    "人工价不预填",
+    "原报价及原询价不变",
+    "修正生成来源可追踪的新询价",
+    "沿用原成本规则",
+    "80 条合成基础样本 + 1 条人工教学标签",
+    "同一留出集比较且未启用候选",
+    "移动 390px 无横向溢出"
+  ],
+  "browser_errors": [],
+  "original": {
+    "id": "QTE_88e6d42208",
+    "rfq_id": "RFQ_0f32c33154",
+    "model_key": "calibrated",
+    "unit_price": 202.62,
+    "total_price": 20261.78,
+    "rule_cost": 196.64,
+    "model_version": "CAL-BASE-001",
+    "rules_version": "RULE-BASE-001",
+    "breakdown": {
+      "rounding_adjustment": -0.01,
+      "weight_kg": 0.9516,
+      "material_cost": 12.85,
+      "labor_cost": 111.38,
+      "finish_cost": 60.0,
+      "management_cost": 12.42,
+      "quantity_factor": 1.0,
+      "unit_cost": 196.64,
+      "total_cost": 19664.38
+    },
+    "is_simulated": false,
+    "created_at": "2026-12-16T04:23:22.235647"
+  },
+  "revised": {
+    "id": "QTE_4f046e38fc",
+    "rfq_id": "RFQ_2b90977694",
+    "model_key": "manual_review",
+    "unit_price": 188.8,
+    "total_price": 18880.0,
+    "rule_cost": 164.88,
+    "model_version": "MANUAL-REVIEW",
+    "rules_version": "RULE-BASE-001",
+    "breakdown": {
+      "rounding_adjustment": 0.0,
+      "weight_kg": 0.9516,
+      "material_cost": 12.85,
+      "labor_cost": 82.5,
+      "finish_cost": 60.0,
+      "management_cost": 9.53,
+      "quantity_factor": 1.0,
+      "unit_cost": 164.88,
+      "total_cost": 16488.13
+    },
+    "is_simulated": false,
+    "created_at": "2026-12-16T04:23:22.661505"
+  },
+  "original_rfq": {
+    "id": "RFQ_0f32c33154",
+    "material": "304",
+    "process": "铣削",
+    "finish": "镀锌",
+    "tolerance": "精密",
+    "volume_cm3": 120.0,
+    "qty": 100,
+    "source": "user_input",
+    "source_ref": null,
+    "status": "人工复核完成",
+    "created_at": "2026-12-16T04:23:22.229649",
+    "low_conf_fields": [
+      "tolerance"
+    ],
+    "is_simulated": false
+  },
+  "revised_rfq": {
+    "id": "RFQ_2b90977694",
+    "material": "304",
+    "process": "铣削",
+    "finish": "镀锌",
+    "tolerance": "普通",
+    "volume_cm3": 120.0,
+    "qty": 100,
+    "source": "revised_from",
+    "source_ref": "RFQ_0f32c33154",
+    "status": "人工复核完成",
+    "created_at": "2026-12-16T04:23:22.658936",
+    "low_conf_fields": [],
+    "is_simulated": false
+  },
+  "active": "CAL-BASE-001",
+  "candidate": {
+    "version": "CAL-002",
+    "sample_count": 81,
+    "rules_version": "RULE-BASE-001",
+    "active": false,
+    "metrics": {
+      "dataset": {
+        "total": 600,
+        "train": 150,
+        "test": 450,
+        "label": "固定随机种子生成的模拟数据"
+      },
+      "models": [
+        {
+          "key": "expert",
+          "name": "老师傅经验基线",
+          "mape": 58.41
+        },
+        {
+          "key": "rule",
+          "name": "企业成本规则",
+          "mape": 13.15
+        },
+        {
+          "key": "calibrated",
+          "name": "残差校准模型",
+          "mape": 9.91
+        },
+        {
+          "key": "original",
+          "name": "直接拟合人工报价（兼容口径）",
+          "mape": 9.16
+        }
+      ],
+      "comparison_note": "原始实现以 expert_price 为目标直接拟合；残差版本以 expert_price - rule_cost 为目标。两者共享含 rule_cost 的特征，但岭回归的系数惩罚口径不同，因此数值不保证严格相同，应以同一留出集回测为准。加入人工回流样本后，当前生效模型也可能与仅用基础样本训练的兼容基线产生差异。",
+      "candidate_comparison": {
+        "baseline_version": "CAL-BASE-001",
+        "baseline_mape": 9.16,
+        "candidate_mape": 9.91,
+        "delta_pp": 0.75
+      }
+    },
+    "created_at": "2026-12-16T04:23:22.917607"
+  }
+}

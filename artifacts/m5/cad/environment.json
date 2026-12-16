@@ -1,0 +1,40 @@
+{
+  "generated_at_utc": "2026-12-16T04:56:47+00:00",
+  "repository": "https://github.com/yy3413230124-cell/fde-case-factory",
+  "branch": "feat/m5-historical-case-regression-2026-12-16",
+  "base_commit_sha": "645bc25706b7f51f125de012f78b588ca1c484d7",
+  "pull_request": "https://github.com/yy3413230124-cell/fde-case-factory/pull/24",
+  "os": "Windows-11-10.0.26300-SP0",
+  "os_version": "Windows 11 Home China 10.0.26300",
+  "host_arch": "AMD64",
+  "python": "3.12.10",
+  "python_executable": "C:/Users/a0124/AppData/Local/Programs/Python/Python312/python.exe",
+  "node": "v22.16.0",
+  "npm": "10.9.4",
+  "playwright_python": "1.66.0",
+  "playwright_chromium_version": "160.0.8195.19",
+  "playwright_chromium_executable": "C:/Users/a0124/AppData/Local/ms-playwright/chromium-1259/chrome-win64/chrome.exe",
+  "browser_mode": "headless Chromium via Playwright (real Chromium, no GUI automation for product tests)",
+  "note": "Source ZIPs were downloaded from the authorized ChatGPT Personal Library (Murphy Zangwill account) and verified against M5-REGRESSION-REPORT SHA-256 before extraction; originals left untouched in D:/下载.",
+  "case": "三维 CAD 标准件库",
+  "working_copy": "D:/fde-case-harness/cases/cad",
+  "source_zip_name": "三维CAD标准件库-FDE工程与验证候选.zip",
+  "source_zip_sha256": "cc604759eda85c6f65f6d5cfb6b2a98c97c56b54857004ce6e47845da3a74f77",
+  "zip_entries": 139,
+  "uncompressed_bytes": 8657241,
+  "commands": [
+    "python scripts/m5/cad_api_smoke.py --case-root D:/fde-case-harness/cases/cad --output artifacts/m5/cad/test-results/cad-api-smoke.json",
+    "cd cases/cad && python tests/test_model.py",
+    "cd cases/cad && python tests/ai_counterexample.py",
+    "cd cases/cad && python product/server.py --db ... --port 8152; CAD_URL=... CAD_ITERATION=m5-2026-12-16-after-fix python tests/browser_replay.py",
+    "python scripts/m5/cad_browser_regression.py --case-root D:/fde-case-harness/cases/cad --output-dir artifacts/m5/cad"
+  ],
+  "summary": {
+    "api_smoke": "18/18 PASS",
+    "algorithm_tests": "4/4 PASS",
+    "ai_counterexample": "PASS",
+    "case_browser_replay": "PASS (13 screenshots)",
+    "m5_chromium_regression": "23/23 PASS",
+    "independent_reviews": "visual/business/article PASS"
+  }
+}

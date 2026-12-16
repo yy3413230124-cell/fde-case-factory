@@ -138,3 +138,15 @@ fdecase qa <workspace>
 - 保存实际运行命令、环境版本、stdout/stderr、截图、HTML/PDF、SHA-256 和 Manifest。
 - 区分历史证据、本轮自动化结果、独立人工评审和正式签收。
 - 不将合成教学数据描述为真实客户、真实业务收益或生产部署。
+
+## 8. Windows 本地真实回归补充（2026-12-16）
+
+- 三个案例原始 ZIP 校验后解压到独立目录；执行前无需额外设置 `PYTHONUTF8`（三个案例的 Windows GBK 文本 I/O 缺陷已由补丁修复；如使用未打补丁的原始包，请先应用对应补丁）。
+- QUOTELAB 补丁顺序更新为三份：先 `QUOTELAB-M5-packaging-fix.patch`、再 `QUOTELAB-M5-claims-correction.patch`、最后 `QUOTELAB-M5-review-remediation.patch`；每份均先 `git apply --check` 再 `git apply`。
+- 新增可复跑真实 Chromium 回归脚本（headless Chromium，不依赖桌面焦点）：
+  - `python scripts/m5/cad_browser_regression.py --case-root <cad> --output-dir artifacts/m5/cad`
+  - `python scripts/m5/quotelab_browser_regression.py --case-root <quotelab> --output-dir artifacts/m5/quotelab`
+  - `python scripts/m5/quotelab_docs_screenshots.py --case-root <quotelab>`
+  - `python scripts/m5/pcb_browser_regression.py --case-root <pcb> --output-dir artifacts/m5/pcb`
+- PCB 文章构建顺序：`python build_offline.py` → `python verify_product.py`（生成包含 `00-measure-initial.png` 的证据截图）→ `python build_case.py` → `python verify_article.py`。
+- 证据目录规范与验收结论见 `docs/qa/M5-REGRESSION-REPORT.md` §8 与 `artifacts/m5/<case>/`。

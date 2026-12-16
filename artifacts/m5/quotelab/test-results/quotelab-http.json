@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "checks_passed": 12,
+  "checks": [
+    "health and 600 seeded RFQs",
+    "synthetic-data notice",
+    "create user RFQ",
+    "quote creates review task",
+    "publish new rules version",
+    "reject training without confirmed price",
+    "failed review remains pending",
+    "revision uses explicit manual label",
+    "original RFQ is not overwritten",
+    "revision reuses original rules snapshot",
+    "candidate training remains inactive",
+    "candidate does not auto-activate"
+  ],
+  "database_sha256": "c87b2b172502625b8c049d8cfbc3b58da9668afebe67b572eace4ca27580d9ef",
+  "candidate": "CAL-003",
+  "candidate_comparison": {
+    "baseline_version": "CAL-002",
+    "baseline_mape": 9.15,
+    "candidate_mape": 9.59,
+    "delta_pp": 0.44
+  }
+}

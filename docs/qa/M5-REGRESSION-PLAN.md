@@ -120,3 +120,11 @@
 - CAD 本轮新增 18 项 API 检查，包含 SQLite 重启持久化；结果写入 M5 执行报告。
 
 - 新增 `scripts/m5/cad_api_smoke.py`，以标准库自动启动 CAD 本地服务并完成 18 项 API 回归；不依赖浏览器，可在 Windows / WSL / Linux 运行。
+
+## 9. 2026-12-16 Windows 真实浏览器回归补充（见执行报告 §8）
+
+- 三维 CAD、QUOTELAB、PCB Atlas 已在 Windows 11 + Playwright Headless Chromium 160 完成真实产品交互、截图、SQLite/localStorage 持久化与离线运行验证，均由独立评审员完成视觉/业务/教学文章评审并 PASS；证据归档于 `artifacts/m5/<case>/`。
+- 新增浏览器回归脚本：`scripts/m5/cad_browser_regression.py`、`scripts/m5/quotelab_browser_regression.py`、`scripts/m5/pcb_browser_regression.py`、`scripts/m5/quotelab_docs_screenshots.py`。
+- 修复三个案例在 Windows 默认 GBK 下的 UTF-8 文本 I/O 问题，分别形成 `CAD-M5-windows-utf8-fix.patch`、`PCB-M5-windows-utf8-fix.patch`，并纳入 QUOTELAB packaging 补丁；重新生成并验证可应用到原始 ZIP 的 `QUOTELAB-M5-packaging-fix.patch`，新增整改补丁 `QUOTELAB-M5-review-remediation.patch`；`.gitattributes` 固定 `*.patch text eol=lf`。
+- 独立评审发现的 QUOTELAB 候选误标为生效模型（B-01）、docs 缺图/旧数据/截图不一致（C-01/C-06）、reader markdown 表格塌陷（C-02），以及 PCB 预置 AN-0002 无法批准（B-01）、学员越界可见未关闭记录（B-02）、文章裁剪与时序（A-01/A-02）均已整改并复验，整改前后证据保留。
+- 城市规划选址（Node 24、npm、API/几何测试、PDF）与 Factory CLI 四案例出版 QA 仍未完成，M5 整体保持 PARTIAL。

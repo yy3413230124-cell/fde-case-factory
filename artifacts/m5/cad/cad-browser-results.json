@@ -1,0 +1,206 @@
+{
+  "status": "PASS",
+  "case": "cad",
+  "started_at": "2026-12-16T04:24:18+00:00",
+  "finished_at": "2026-12-16T04:24:26+00:00",
+  "browser": "Chromium 160.0.8195.19",
+  "base_url": "http://127.0.0.1:64918",
+  "checks_passed": 23,
+  "checks_total": 23,
+  "checks": [
+    {
+      "name": "webgl_model_loaded",
+      "passed": true,
+      "detail": {
+        "id": "BRG-200",
+        "revision": 1,
+        "mode": "exploded",
+        "bore": 20,
+        "envelope": {
+          "minDiameter": 37.01,
+          "maxDiameter": 47,
+          "width": 14
+        },
+        "camera": [
+          49,
+          57,
+          107
+        ],
+        "objects": 13,
+        "kind": "WebGL parametric mesh"
+      }
+    },
+    {
+      "name": "default_spec_20_48_14",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "homepage_fit_status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "catalog_seed_three_parts",
+      "passed": true,
+      "detail": [
+        "BRG-200",
+        "BRG-201",
+        "BRG-202"
+      ]
+    },
+    {
+      "name": "switch_part_model_geometry",
+      "passed": true,
+      "detail": {
+        "id": "BRG-201",
+        "revision": 1,
+        "mode": "exploded",
+        "bore": 25,
+        "envelope": {
+          "minDiameter": 42.01,
+          "maxDiameter": 52,
+          "width": 15
+        },
+        "camera": [
+          54.213,
+          63.064,
+          118.383
+        ],
+        "objects": 13,
+        "kind": "WebGL parametric mesh"
+      }
+    },
+    {
+      "name": "48_mm_nominal_fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "47_mm_boundary_fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "46_mm_conflict_blocks_lock",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "46_mm_api_lock_rejected_422",
+      "passed": true,
+      "detail": "{\"error\": \"名义拦截：未锁定、未生成交接记录。\", \"assessment\": {\"status\": \"conflict\", \"fields\": [{\"measure\": \"d\", \"key\": \"shaft\", \"label\": \"轴径\", \"part\": 20, \"limit\": 20, \"difference\": 0, \"state\": \"pass\"}, {\"measure\": \"D\", \"key\": \"housing\", \"label\": \"外径空间\", \"part\": 47, \"limit\": 46, \"difference\": -1, \"state\": \"fail\"}, "
+    },
+    {
+      "name": "conflict_creates_no_snapshot",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "empty_input_pending",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "zero_input_pending",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "negative_input_pending",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "csv_snapshot_export",
+      "passed": true,
+      "detail": [
+        {
+          "交接号": "H-001",
+          "状态": "已锁定",
+          "规格号": "BRG-200",
+          "规格修订": "1",
+          "孔径 d (mm)": "20",
+          "外径 D (mm)": "47",
+          "宽度 B (mm)": "14",
+          "材料标签": "轴承钢 / 黄铜保持架",
+          "轴径 (mm)": "20",
+          "外径上限 (mm)": "47",
+          "宽度上限 (mm)": "14",
+          "件数": "2",
+          "用途": "输送模组驱动端复核",
+          "名义预筛": "可交复核"
+        }
+      ]
+    },
+    {
+      "name": "engineer_cannot_draft_403",
+      "passed": true,
+      "detail": "{\"error\": \"在本地演练中，只有目录管理员能发布规格。\"}"
+    },
+    {
+      "name": "engineer_cannot_see_unpublished_draft",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "admin_creates_draft",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "engineer_sees_published_draft",
+      "passed": true,
+      "detail": {
+        "id": "BRG-231",
+        "revision": 1,
+        "mode": "exploded",
+        "bore": 20,
+        "envelope": {
+          "minDiameter": 35.12,
+          "maxDiameter": 44,
+          "width": 12
+        },
+        "camera": [
+          45.872,
+          53.362,
+          100.17
+        ],
+        "objects": 13,
+        "kind": "WebGL parametric mesh"
+      }
+    },
+    {
+      "name": "handoff_persists_after_restart",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "published_part_persists_after_restart",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_page_errors",
+      "passed": true,
+      "detail": [
+        "[warning] [.WebGL-0x664c00606a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels @ http://127.0.0.1:50213/",
+        "[warning] [.WebGL-0x664c00606a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels @ http://127.0.0.1:50213/",
+        "[warning] [.WebGL-0x664c00606a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels @ http://127.0.0.1:50213/",
+        "[warning] [.WebGL-0x664c00606a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat) @ http://127.0.0.1:50213/"
+      ]
+    },
+    {
+      "name": "no_browser_console_errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no_network_errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "console_entries": 4,
+  "network_errors": 0
+}

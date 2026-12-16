@@ -1,0 +1,35 @@
+{
+  "test_environment": {
+    "browser": "160.0.8195.19",
+    "gpu": "SwiftShader",
+    "offline": true,
+    "viewports": [
+      1512,
+      390
+    ]
+  },
+  "checks": [
+    "断网下 WebGL 2 渲染",
+    "3.3V 网络选择与 TP3 定位一致",
+    "复测值未由参考上限自动填写",
+    "3.60 超上限不能提交",
+    "工程师能提交合格模拟读数但只进入待复核",
+    "待复核时公开读数仍为 2.86",
+    "主管退回，首轮 3.31 保留在记录历史",
+    "学员不能编辑并只能看已关闭记录",
+    "复核关闭后共用测量键同步 3.29 V",
+    "刷新后复核结果保存",
+    "本地助手使用已复核读数，标明教学数据",
+    "桌面交互无错误无联网请求",
+    "390px 无整页横向溢出"
+  ],
+  "artifact_sha256": {
+    "00-measure-initial.png": "63ad8bcf81dc76c6184a979cac5ccaa8fa97d77fa8b386f6ae8c456ba3d4cf5e",
+    "01-workbench.png": "2a3daf298e4ddd69bf69ea7c228d6166793a2af5f739be74dda962c7d8c45e14",
+    "02-pending.png": "f30b1fcbdf256e435cc07a208ca78651a17ff3755c5b80ebb206a2ecb560e6d0",
+    "03-returned.png": "8620996af8f35fd60d89694fa92477aa37d3b443b2ff26c9ac9578a16672c2fd",
+    "04-closed.png": "2e0890fb585cb55864abb2c27c3d7603da7984f45bf492d987d203d84c055369",
+    "05-measure.png": "cc35486bd8718b21c2a178ca417041afb0419879b95b761900416b5b1dd3b4d2",
+    "06-mobile.png": "5cada5dcfb7ebf00d2415c70e2e25d7d009bb472df53631e0953bb2578a15c09"
+  }
+}

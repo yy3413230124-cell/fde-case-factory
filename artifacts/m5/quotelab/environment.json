@@ -1,0 +1,53 @@
+{
+  "generated_at_utc": "2026-12-16T04:56:47+00:00",
+  "repository": "https://github.com/yy3413230124-cell/fde-case-factory",
+  "branch": "feat/m5-historical-case-regression-2026-12-16",
+  "base_commit_sha": "645bc25706b7f51f125de012f78b588ca1c484d7",
+  "pull_request": "https://github.com/yy3413230124-cell/fde-case-factory/pull/24",
+  "os": "Windows-11-10.0.26300-SP0",
+  "os_version": "Windows 11 Home China 10.0.26300",
+  "host_arch": "AMD64",
+  "python": "3.12.10",
+  "python_executable": "C:/Users/a0124/AppData/Local/Programs/Python/Python312/python.exe",
+  "node": "v22.16.0",
+  "npm": "10.9.4",
+  "playwright_python": "1.66.0",
+  "playwright_chromium_version": "160.0.8195.19",
+  "playwright_chromium_executable": "C:/Users/a0124/AppData/Local/ms-playwright/chromium-1259/chrome-win64/chrome.exe",
+  "browser_mode": "headless Chromium via Playwright (real Chromium, no GUI automation for product tests)",
+  "note": "Source ZIPs were downloaded from the authorized ChatGPT Personal Library (Murphy Zangwill account) and verified against M5-REGRESSION-REPORT SHA-256 before extraction; originals left untouched in D:/下载.",
+  "case": "QUOTELAB 非标制造智能报价",
+  "working_copy": "D:/fde-case-harness/cases/quotelab",
+  "source_zip_name": "非标制造智能报价-工程与验证.zip",
+  "source_zip_sha256": "1e2d895c1d702862ca29b6a4c69fdb41f6a5f2c1801c693b78cd1fa3571bec1e",
+  "zip_entries": 66,
+  "uncompressed_bytes": 4835424,
+  "patches_applied_in_order": [
+    "docs/qa/patches/QUOTELAB-M5-packaging-fix.patch",
+    "docs/qa/patches/QUOTELAB-M5-claims-correction.patch",
+    "docs/qa/patches/QUOTELAB-M5-review-remediation.patch"
+  ],
+  "commands": [
+    "git -C cases/quotelab apply --check/apply docs/qa/patches/QUOTELAB-M5-packaging-fix.patch",
+    "git -C cases/quotelab apply --check/apply docs/qa/patches/QUOTELAB-M5-claims-correction.patch",
+    "git -C cases/quotelab apply --check/apply docs/qa/patches/QUOTELAB-M5-review-remediation.patch",
+    "cd cases/quotelab && python -m pytest -q tests/test_api.py tests/test_review_boundaries.py",
+    "cd cases/quotelab/source_original/source && python -m pytest -q test_solution.py && python bench.py",
+    "cd cases/quotelab && python verification/quote_browser.py",
+    "cd cases/quotelab && python verification/build_quote_reader.py && python verification/verify_quote_reader.py",
+    "python scripts/m5/quotelab_http_smoke.py --case-root D:/fde-case-harness/cases/quotelab --output artifacts/m5/quotelab/test-results/quotelab-http.json",
+    "python scripts/m5/quotelab_browser_regression.py --case-root D:/fde-case-harness/cases/quotelab --output-dir artifacts/m5/quotelab",
+    "python scripts/m5/quotelab_docs_screenshots.py --case-root D:/fde-case-harness/cases/quotelab"
+  ],
+  "summary": {
+    "api_review_tests": "9 passed",
+    "original_algorithm_tests": "6 passed",
+    "benchmark_mape": "58.4% / 13.2% / 13.9% / 9.9% / 9.2%",
+    "field_review_proxy": "16.7% (field-level proxy only; not labor-time or response-time savings)",
+    "http_smoke": "12/12 PASS",
+    "scripted_browser_run": "PASS (11 checks)",
+    "m5_chromium_regression": "30/30 PASS",
+    "reader_verify": "4/4 viewports offline PASS",
+    "independent_reviews": "visual/business/article PASS (after remediation)"
+  }
+}

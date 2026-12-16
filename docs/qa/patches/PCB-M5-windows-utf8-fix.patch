@@ -1,0 +1,58 @@
+diff --git a/build_case.py b/build_case.py
+index 0814c7d..1e79157 100644
+--- a/build_case.py
++++ b/build_case.py
+@@ -15,7 +15,7 @@ def img(path, caption):
+ pages=[]; header=''; paras=[]
+ def end():
+  if header: pages.append((header,paras[:]))
+-for p in Path('case-study.md').read_text().strip().split('\n\n'):
++for p in Path('case-study.md').read_text(encoding='utf-8').strip().split('\n\n'):
+  if p.startswith('#'):
+   end();header=p.split('\n')[0].lstrip('# ');paras=[]
+  elif p.startswith('!['):
+@@ -47,4 +47,4 @@ button.addEventListener('click',()=>{
+  if(!frame.hidden)frame.scrollIntoView({block:'start',behavior:'instant'});
+ });
+ </script></body></html>'''
+-Path('PCB三维检修图谱-FDE图解实战.html').write_text(doc)
++Path('PCB三维检修图谱-FDE图解实战.html').write_text(doc,encoding='utf-8')
+diff --git a/build_offline.py b/build_offline.py
+index 7d9d095..913e454 100644
+--- a/build_offline.py
++++ b/build_offline.py
+@@ -2,10 +2,10 @@ from pathlib import Path
+ import base64,re,json,html
+ def url(s): return 'data:text/javascript;base64,'+base64.b64encode(s.encode()).decode()
+ keys={'three','three/core','three/addons/controls/OrbitControls.js'}
+-code={ 'three/core':Path('vendor/three.core.min.js').read_text(), 'three':Path('vendor/three.module.min.js').read_text().replace('./three.core.min.js','three/core'), 'three/addons/controls/OrbitControls.js':Path('vendor/OrbitControls.js').read_text().replace('./three.module.min.js','three') }
++code={ 'three/core':Path('vendor/three.core.min.js').read_text(encoding='utf-8'), 'three':Path('vendor/three.module.min.js').read_text(encoding='utf-8').replace('./three.core.min.js','three/core'), 'three/addons/controls/OrbitControls.js':Path('vendor/OrbitControls.js').read_text(encoding='utf-8').replace('./three.module.min.js','three') }
+ assert keys==set(code)
+-s=Path('source-standalone.html').read_text()
++s=Path('source-standalone.html').read_text(encoding='utf-8')
+ s=re.sub(r'<script type="importmap">.*?</script>','<script type="importmap">'+json.dumps({'imports':{k:url(v) for k,v in code.items()}},separators=(',',':'))+'</script>',s,flags=re.S)
+ s=s.replace('LIVE PRODUCT PROTOTYPE','维护工作台 / 仿真板卡').replace('PCB 电路板组件与检修图谱','PCB 板卡检修图谱').replace('当前独立原型的业务操作仅在浏览器内模拟，刷新后不会写入数据库。','培训数据在当前浏览器演练；网页不连接设备、仪表或生产数据库。')
+ s=s.replace('可旋转三维板卡 · 元件清单 · 检修记录 · 业务联动 · AI 元件讲解','先在 3.3V 网络找到 TP3，再追踪复测如何进入主管复核。')
+-Path('prototype-offline.html').write_text(s)
++Path('prototype-offline.html').write_text(s,encoding='utf-8')
+diff --git a/verify_article.py b/verify_article.py
+index 7f746dc..5407006 100644
+--- a/verify_article.py
++++ b/verify_article.py
+@@ -43,4 +43,4 @@ for i,page in enumerate(d):
+  assert len(page.get_text().strip())>65 and ink,(i+1,'blank')
+  occupancy.append({'page':i+1,'chars':len(page.get_text()),'top':min(ink)/pmap.height,'bottom':max(ink)/pmap.height,'vertical_span':(max(ink)-min(ink))/pmap.height})
+ print(json.dumps(occupancy,ensure_ascii=False))
+-(r/'evidence'/'reader.json').write_text(json.dumps({'readers':result,'pdf':occupancy,'artifact_sha256':{z.name:hashlib.sha256(z.read_bytes()).hexdigest() for z in (file,pdf)}},ensure_ascii=False,indent=2))
++(r/'evidence'/'reader.json').write_text(json.dumps({'readers':result,'pdf':occupancy,'artifact_sha256':{z.name:hashlib.sha256(z.read_bytes()).hexdigest() for z in (file,pdf)}},ensure_ascii=False,indent=2),encoding='utf-8')
+diff --git a/verify_product.py b/verify_product.py
+index f1dfe2e..8c73ae5 100644
+--- a/verify_product.py
++++ b/verify_product.py
+@@ -97,5 +97,5 @@ with sync_playwright() as pw:
+  done('桌面交互无错误无联网请求',not remote and not errors)
+  mp=open_page(b,390,844,True);done('390px 无整页横向溢出',mp.evaluate("document.documentElement.scrollWidth <= innerWidth"));shot(mp,'06-mobile')
+  rep={'test_environment':{'browser':b.version,'gpu':'SwiftShader','offline':True,'viewports':[1512,390]},'checks':checks,'artifact_sha256':{q.name:hashlib.sha256(q.read_bytes()).hexdigest() for q in out.glob('0*.png')}}
+- (out/'verification.json').write_text(json.dumps(rep,ensure_ascii=False,indent=2))
++ (out/'verification.json').write_text(json.dumps(rep,ensure_ascii=False,indent=2),encoding='utf-8')
+  print(json.dumps(rep,ensure_ascii=False,indent=2))

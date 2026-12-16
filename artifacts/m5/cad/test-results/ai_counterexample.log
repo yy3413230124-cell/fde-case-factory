@@ -1,0 +1,32 @@
+{
+  "stable_id": "BRG-200 / R1",
+  "shaft_mm": 20,
+  "width_limit_mm": 14,
+  "equality_is_not_manufacturing_clearance": true,
+  "rows": [
+    {
+      "outer_limit": 48,
+      "expected": "fit",
+      "strict_wrong_trial": "fit",
+      "workbench": "fit"
+    },
+    {
+      "outer_limit": 47,
+      "expected": "fit",
+      "strict_wrong_trial": "conflict",
+      "workbench": "fit"
+    },
+    {
+      "outer_limit": 46,
+      "expected": "conflict",
+      "strict_wrong_trial": "conflict",
+      "workbench": "conflict"
+    },
+    {
+      "outer_limit": "",
+      "expected": "pending",
+      "strict_wrong_trial": "pending",
+      "workbench": "pending"
+    }
+  ]
+}

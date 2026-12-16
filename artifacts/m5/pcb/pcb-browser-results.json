@@ -1,0 +1,163 @@
+{
+  "status": "PASS",
+  "case": "pcb",
+  "started_at": "2026-12-16T04:21:47+00:00",
+  "finished_at": "2026-12-16T04:21:56+00:00",
+  "browser": "Chromium 160.0.8195.19",
+  "checks_passed": 26,
+  "checks_total": 26,
+  "checks": [
+    {
+      "name": "net_options_match_dataset",
+      "passed": true,
+      "detail": [
+        "all",
+        "VIN24",
+        "5V",
+        "3V3",
+        "GND",
+        "UART_TX",
+        "UART_RX",
+        "RS485_A",
+        "RS485_B",
+        "ADC_SPI",
+        "AIN1",
+        "SWDIO",
+        "SWCLK",
+        "CLK",
+        "RESET"
+      ]
+    },
+    {
+      "name": "offline_webgl2_canvas_rendered",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dataset_counts_match_article",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tp3_detail_matches_dataset",
+      "passed": true,
+      "detail": "与网络关联的测试点。仅有配置测量项的测试点显示模拟电压。\n\n功能分区\n调试与指示\n封装\n测试焊盘\n引脚数量\n1\n连接网络\n1 条\n3.3V输出 · 超出参考范围\n2.86 V\n\n参考 3.14–3.47 V\n\n来源：模拟读数\n\n＋ 登记故障标注"
+    },
+    {
+      "name": "u3_detail_matches_dataset",
+      "passed": true,
+      "detail": "将5V转换为3.3V，为主控与采样区供电。输出读数关联TP3。\n\n功能分区\n电源输入与稳压\n封装\nSOT-223\n引脚数量\n4\n连接网络\n3 条\n3.3V输出 · 超出参考范围\n2.86 V\n\n参考 3.14–3.47 V\n\n来源：模拟读数\n\n查看当前检修记录"
+    },
+    {
+      "name": "u3_net_chips_match_dataset",
+      "passed": true,
+      "detail": [
+        "5V",
+        "3V3",
+        "GND"
+      ]
+    },
+    {
+      "name": "network_members_match_dataset",
+      "passed": true,
+      "detail": "与 U3 直接关联的网络。选择网络后，三维场景会高亮该网络的关联路径。\n\n5V\n3V3\nGND\n\n5V · 5V供电\n关联元件：U2 · L1 · C2 · U3 · TP2 · U4 · R3 · R1 · R2 · C9 · C13 · C14 · C18 · C21\n\n3V3 · 3.3V供电\n关联元件：U3 · C3 · TP3 · U1 · C6 · C7 · C8 · U5 · U6 · J2 · R5 · C11 · LED1 · LED2 · R11 · R1"
+    },
+    {
+      "name": "measurement_row_24v",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "measurement_row_5v",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "measurement_row_3v3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "connections_copy_matches_local_storage_boundary",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "initial_cases_match_dataset",
+      "passed": true,
+      "detail": "AN-0003\nR7 ↗\t终端电阻焊接偏移\t关注\t已关闭\t查看详情\nAN-0002\nC1 ↗\t输入电容焊点接触不良\t关注\t待复核\t复核\nAN-0001\nU3 ↗\t3.3V输出偏低，待排查稳压区\t阻断\t待分析\t查看详情"
+    },
+    {
+      "name": "learner_cannot_read_open_case_in_detail_tab",
+      "passed": true,
+      "detail": "该元件当前没有未关闭的检修标注。\n\n＋ 登记故障标注"
+    },
+    {
+      "name": "learner_bom_hides_open_case_status",
+      "passed": true,
+      "detail": "C1 ↗\t输入滤波电容\n220 µF / 35 V\n\t电源输入与稳压\t铝电解 / Ø9mm\t24.08 V\t—\t标注\nC2 ↗\t5V输出电容\n100 µF / 10 V\n\t电源输入与稳压\t铝电解 / Ø7mm\t5.02 V\t—\t标注\nC3 ↗\t3.3V输出滤波\n47 µF / 6.3 V\n\t电源输入与稳压\t1206\t2.86 V\t—\t标注\nC4 ↗\t时钟负载电容A\n22 pF\n\t主控与时钟\t040"
+    },
+    {
+      "name": "help_removes_fake_reset_claim",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "out_of_range_reading_blocked_with_chinese_message",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pending_review_does_not_change_public_reading",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "return_keeps_first_reading_history",
+      "passed": true,
+      "detail": "待分析 · 阻断\n\n问题描述：TP3模拟读数2.86V，低于3.14V参考下限；检查U3输出焊接与后级负载。\n\n原因分析：仿真：模拟读数偏离参考范围\n\n检修措施：仿真：确认教学任务中的元件关联\n\n复测说明：仿真：同一测试点的复测演练\n\n复测值：3.31 V\n\n处理历史\n登记标注\n检修主管\nTP3模拟读数2.86V，低于3.14V参考下限；检查U3输出焊接与后级负载。\n提交检修\n维修工程师\n仿真：模拟读数偏离参考范围；仿真：确认教学任务中的元件关联；仿真：同一测试点的复测演练；3.31 V\n退回补充\n检修主管\n请补充"
+    },
+    {
+      "name": "approved_reading_updates_shared_measurement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "practice_state_persists_after_reload",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "article_has_seven_sections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "article_images_and_layout_ok",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "embedded_workbench_offline_ready",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "preseeded_pending_case_an0002_can_be_approved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no_external_requests",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no_console_or_page_errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "console_entries": 4,
+  "external_requests": 0
+}

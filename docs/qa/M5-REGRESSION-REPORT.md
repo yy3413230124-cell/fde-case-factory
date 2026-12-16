@@ -1,7 +1,7 @@
 # M5 历史案例回归执行报告
 
 - 执行日期：2026-12-16
-- 状态：**PARTIAL / BLOCKED — 不签发 M5 PASS**
+- 状态：**PARTIAL — 三维CAD / QUOTELAB / PCB Atlas 三案例已完成真实浏览器验收与独立验收（见 §8）；城市规划选址与 Factory PDF/QA 回归仍待完成，M5 暂不签发整体 PASS**
 - Factory 基线：M4 合并提交 `5cd8a452abdd9e85dcd537d5861d7f9e2401e2a6`
 - M5 分支：`feat/m5-historical-case-regression-2026-12-16`
 - 执行环境：Python 3.13.5；Node.js 22.16.0；系统 Chromium；当前宿主浏览器策略禁止所有 URL 导航。
@@ -158,3 +158,36 @@
 四份 `qa-report.md` 均保留 FAIL，具体为 3 个 ERROR：`BROWSER_RUN_FAILED`、`PDF_MISSING`、`DELIVERY_FILE_MISSING`。另对 CAD 与 PCB 尝试 `fdecase render pdf`，同样在 `file://` 导航阶段被策略阻断。没有生成新的 Factory PDF，也没有生成新的浏览器截图；不能签发浏览器 / PDF PASS。
 
 **M5 结论仍为 PARTIAL / BLOCKED。** 新增的真实服务 API、算法、静态资产和 Factory CLI 回归均有结果，但四案例浏览器 E2E、Factory PDF 出版、城市规划 Node 24 运行及人工视觉签收仍未完成。
+
+## 8. 2026-12-16 真实 Windows Chromium 回归与独立验收（三维CAD / QUOTELAB / PCB Atlas）
+
+本节记录在 Windows 11 本地开发环境中补齐的真实产品浏览器回归、问题整改与独立人工评审。**原始案例 ZIP 未修改**：三个原始 ZIP 从授权 ChatGPT Personal Library 下载到 `D:/下载/`，逐一核对 SHA-256 与 §1 表格一致且 ZIP CRC PASS 后，解压到 `D:/fde-case-harness/cases/{cad,quotelab,pcb}` 独立目录执行；原始 ZIP 与大体积资产不进入公开仓库。
+
+### 8.1 环境与证据位置
+
+- 环境：Windows 11 Home China 10.0.26300；Python 3.12.10；Node v22.16.0；npm 10.9.4；Playwright Python 1.66.0；Headless Chromium 160.0.8195.19（真实 Chromium，`playwright install chromium` 安装，非手工截图）。
+- 分支：`feat/m5-historical-case-regression-2026-12-16`（PR #24）。基线 HEAD：`645bc25706b7f51f125de012f78b588ca1c484d7`。
+- 每案例证据目录：`artifacts/m5/<cad|quotelab|pcb>/`，包含 `environment.json`、`test-results/`、`browser-screenshots/`、`console.log`、`network-errors.log`、`application.log`、`visual-review.md`、`business-review.md`、`article-review.md`、`fixes.md`、`final-acceptance.md`、`SHA256SUMS`。整改前独立评审（FAIL）保留在 `reviews-before-remediation/`。
+
+### 8.2 三案例验收结果
+
+| 案例 | 自动化/算法/API | 真实 Chromium 交互 | 持久化/离线 | 独立评审（视觉/业务/文章） | 结论 |
+|---|---|---|---|---|---|
+| 三维 CAD 标准件库 | `cad_api_smoke.py` 18/18 PASS；`test_model.py` 4/4；`ai_counterexample.py` PASS；`browser_replay.py` PASS | `cad_browser_regression.py` 23/23 PASS；覆盖目录、选型、20/47/14、48/47/46/空值、CSV、角色、重启；另有 390 视口/半剖/旋转/草稿发布 13 张 after-fix 截图 | SQLite 服务重启后 H-001 与 BRG-231 保留 | PASS / PASS / PASS | **PASS** |
+| QUOTELAB | `pytest` API+review 9 passed；原始算法 6 passed；`bench.py` MAPE 58.4/13.2/13.9/9.9/9.2 与 16.7% 字段送审代理限定；`quotelab_http_smoke.py` 12/12；`quote_browser.py` PASS | `quotelab_browser_regression.py` 30/30 PASS；覆盖询价浏览/详情、材料工艺参数、规则成本、低置信、人工复核、档案、训练候选（81 条未启用）、评测（生效 CAL-BASE-001 9.16% vs 候选 9.91%）、重启持久化、离线阅读器 | SQLite 重启后报价/训练样本/评测记录保留；阅读器 4 视口离线 PASS | PASS / PASS / PASS | **PASS** |
+| PCB Atlas | `build_offline.py`/`build_case.py` PASS；`verify_product.py` 13 项 PASS；`verify_article.py` 4 视口 + PDF 3 页非空白 | `pcb_browser_regression.py` 26/26 PASS（离线上下文）；覆盖 WebGL2、视图、TP3 定位、U3 详情、网络关系、测量、3.60 中文拦截、3.31 待复核、退回历史、3.29 关闭同步、学员边界、预置 AN-0002 批准、内嵌阅读工作台 | 刷新后 3.29 V 保持（localStorage）；离线文章/原型无外部请求 | PASS / PASS / PASS | **PASS** |
+
+### 8.3 本轮发现并整改的问题
+
+1. **CAD Windows 默认 GBK 编码**：`product/server.py` 与测试脚本读取 UTF-8 文件未显式指定编码，Windows 中文区域产品无法启动。已修复并复验，补丁 `docs/qa/patches/CAD-M5-windows-utf8-fix.patch`（5,972 B，SHA-256 `349b2612bc4da425ddc9c577b95f480f24e50f234735f908fb58c48734ab829b`）；before/after 日志见 `artifacts/m5/cad/fixes/`。
+2. **QUOTELAB 仓库补丁与原始 ZIP 不一致**：旧 `QUOTELAB-M5-packaging-fix.patch` hunk 行数与上下文错误，在原始 ZIP 上报 `corrupt patch`；已按真实 ZIP 重新生成打包补丁（5,782 B，SHA-256 `a28cabc7c6c1dea06252355472113d2b61cfb5f4baae878911e94ee187875f78`，并纳入 `build_quote_reader.py` UTF-8 读取修复），claims 补丁规范为 LF（4,135 B，SHA-256 `f30d741449e2586aa59df0985fc813436d053b5315b4ba52ba21d95bc7fe87c9`）。三份补丁按顺序在全新解压副本 `--check` + `apply` 全部通过。
+3. **QUOTELAB 独立评审阻断已整改**：B-01 前端总览/评测页在候选未启用时误展示候选 9.91% 为“当前生效模型”，已改为按 `active` 模型取指标并新增 4 项浏览器断言（`11-algorithm-evaluation.png` 显示生效 CAL-BASE-001=9.16%）；C-01/C-06 旧 docs 缺图/10.26%/内部环境说明与 docs 截图数据不一致，已更新文本并用 `scripts/m5/quotelab_docs_screenshots.py` 完整跑通报价→复核 188.80→80+1 训练→评测→归档后生成 8 张真实截图（06 显示 81 样本/9.91% vs 9.16%，08 显示 2 份报价）；C-02 `reader/case-study.md` 表格改为 3 张合法 GFM 表。整改补丁 `docs/qa/patches/QUOTELAB-M5-review-remediation.patch`（2,172,247 B，SHA-256 `5e12e4c0d8bde936b8464e82f553c7190dc260c83d7b01293294bfa0c5131e02`）。
+4. **PCB Windows UTF-8 与独立评审阻断已整改**：`build_offline.py`/`build_case.py` 等补齐 UTF-8 编码，补丁 `docs/qa/patches/PCB-M5-windows-utf8-fix.patch`（4,507 B，SHA-256 `0a53a0bc6d41d23878467f7def8516465041cb837b1ca257b5b38b653d3294b6`）；修复预置 AN-0002 缺 `measurementRevision` 导致无法批准（新增独立用例与 `15-an0002-approved.png`）；统一学员角色过滤（列表/详情/BOM/弹窗，新增 `07b-learner-boundary.png`）；修复文章 3 张嵌入图裁剪错误、第 02 节 3.29/2.86 时序冲突并补充边界说明，重建 HTML/PDF 后 `verify_article.py` PASS。
+5. **口径复核**：QUOTELAB 16.7% 仍仅表示 200 条合成样本、每条 1 个低置信字段、按 6 个字段计算的字段送审占比，不代表人工工时/工作量减少 50%，也不测量响应时延；benchmark 与文档保持该限定，无“工作量减少 50%+/响应天级到秒级”宣称。
+6. **仓库补丁换行稳定性**：新增 `.gitattributes` 固定 `*.patch text eol=lf`，避免 Windows `core.autocrlf=true` 检出后补丁不可应用。
+
+### 8.4 M5 仍未关闭的事项
+
+- 城市规划选址：仍需在 Node 24 环境完成依赖安装、API / sensitivity / 新几何核验、Factory PDF 出版与门禁；当前 Windows Node 为 v22.16.0，WSL Node 为 v26.14.0，均非计划要求 Node 24，且本轮未重跑该案例。
+- Factory CLI 的 `fdecase render pdf` / `fdecase qa` 四案例出版门禁尚未在真实 Chromium 环境重跑；本轮新增的是三案例产品自身的真实浏览器回归与独立验收证据，不替代 Factory 出版 QA。
+- 因此三案例可分别签收，**但 M5 整体仍保持 PARTIAL，不进入 M6**。

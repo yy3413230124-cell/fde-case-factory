@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "D:\fde-case-harness\fde-case-factory\scripts\m5\cad_api_smoke.py", line 188, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "D:\fde-case-harness\fde-case-factory\scripts\m5\cad_api_smoke.py", line 178, in main
+    result = run(args.case_root.resolve())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\fde-case-harness\fde-case-factory\scripts\m5\cad_api_smoke.py", line 91, in run
+    process, port = start_server(case_root, db_path)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\fde-case-harness\fde-case-factory\scripts\m5\cad_api_smoke.py", line 60, in start_server
+    raise RuntimeError(f"CAD server exited before startup: {output}")
+RuntimeError: CAD server exited before startup: Traceback (most recent call last):
+  File "D:\fde-case-harness\cases\cad\product\server.py", line 148, in <module>
+    init(c.db)
+  File "D:\fde-case-harness\cases\cad\product\server.py", line 28, in init
+    for p in json.loads((ROOT/'seed.json').read_text()):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\a0124\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xbf in position 54: illegal multibyte sequence
+

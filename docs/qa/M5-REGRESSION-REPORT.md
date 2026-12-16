@@ -37,13 +37,17 @@
 ### 3.1 三维 CAD 标准件库
 
 - `tests/test_model.py` 与 `tests/ai_counterexample.py`：PASS。
-- 本地服务 API：17 项检查 PASS，覆盖规格边界、46/47 mm 冲突、选型锁定、CSV 导出、草稿/发布角色边界。
+- 本地服务 API：18 项独立检查 PASS，覆盖规格边界、46/47 mm 冲突、冲突不生成快照、锁定、CSV 导出、草稿发布、角色可见性与 SQLite 重启持久化。
 - SQLite 重启复核：PASS；H-001 快照与已发布目录状态在服务重启后保留。
 - 已有文章 HTML / PDF 静态复核：PDF 6 页，无空白页。
 - Factory HTML：6 个标题、7 张 Markdown 图片、1 个本地 CSV 链接；发布目录包含 CSV。
 - 本轮 Chromium 产品浏览器 E2E：BLOCKED，见第 4 节。
 
-### 3.1.1 CAD API 本轮新增 18 项检查\n\n在独立 SQLite 临时库上重新启动本地服务并执行 18 项 API 断言，全部通过。覆盖健康检查、3 个发布规格、48/47/46/空值边界、46 mm 冲突拒绝且不生成快照、47 mm 锁定、H-001 读取与 CSV 快照、工程师禁止创建草稿、管理员创建/查看/发布草稿、工程师发布后可见，以及服务重启后的 SQLite 持久化。测试数据库 SHA-256：`f06c4c3a0894d2b3dc110018cc64492a384367c834a60cb0b55a54edd13ccbe9`。\n\n### 3.2 QUOTELAB
+### 3.1.1 CAD API 本轮新增 18 项检查
+
+在独立 SQLite 临时库上重新启动本地服务并执行 18 项 API 断言，全部通过。覆盖健康检查、3 个发布规格、48/47/46/空值边界、46 mm 冲突拒绝且不生成快照、47 mm 锁定、H-001 读取与 CSV 快照、工程师禁止创建草稿、管理员创建/查看/发布草稿、工程师发布后可见，以及服务重启后的 SQLite 持久化。测试数据库 SHA-256：`f06c4c3a0894d2b3dc110018cc64492a384367c834a60cb0b55a54edd13ccbe9`。
+
+### 3.2 QUOTELAB
 
 - `tests/test_api.py` + `tests/test_review_boundaries.py`：9/9 PASS（在隔离副本补齐 README 入口后）。
 - 原始算法 `test_solution.py`：6/6 PASS。
@@ -71,7 +75,16 @@
 - Factory HTML：7 张 Markdown 图片和 1 个本地原型链接；出版目录包含离线原型文件。
 - `verify_product.py` 浏览器交互复验：BLOCKED，见第 4 节。
 
-\n### 本轮补充复核（2026-12-16）\n\n- CAD：`tests/test_model.py` 4/4 PASS；`tests/ai_counterexample.py` 复核 48 / 47 / 46 / 空值四个边界，结果与预期一致。\n- QUOTELAB：在应用两份补丁的隔离副本中，API / review 9/9、算法 6/6 PASS；`bench.py` 可重复输出五组 MAPE，并显示 16.7% 字段送审代理比例。没有将它解释为工时节省。\n- PCB Atlas：`build_offline.py` 与 `build_case.py` 执行成功；`verify_article.py` 无法启动 Playwright Chromium（默认 headless shell 未安装）。使用宿主机系统 Chromium 仍受 `URLBlocklist=[\"*\"]` 阻断，故不签发新浏览器证据。\n- 城市规划：`audit/check.py` 再次得到 100 artifacts、87 receipt files、9/11、`release_authorized=false`；所有 `.mjs` 源文件通过 `node --check`。当前环境仅 Node 22.16.0，无 Node 24；`npm ci` 因 registry DNS `EAI_AGAIN` 超时，产生的部分 `node_modules` 已清理。随后 `npm test` 不具备依赖条件，未宣称通过。\n- Factory QA：四份真实 `qa-report.md` 均保留 FAIL；CAD / QUOTELAB / PCB 的旧 PDF 分别完成 6 / 6 / 3 页静态检查，城市规划 PDF 缺失。浏览器失败是宿主策略阻断，不是案例缺陷通过或被修复。\n\n## 4. M4 QA 与浏览器执行阻断
+
+### 本轮补充复核（2026-12-16）
+
+- CAD：`tests/test_model.py` 4/4 PASS；`tests/ai_counterexample.py` 复核 48 / 47 / 46 / 空值四个边界，结果与预期一致。
+- QUOTELAB：在应用两份补丁的隔离副本中，API / review 9/9、算法 6/6 PASS；`bench.py` 可重复输出五组 MAPE，并显示 16.7% 字段送审代理比例。没有将它解释为工时节省。
+- PCB Atlas：`build_offline.py` 与 `build_case.py` 执行成功；`verify_article.py` 无法启动 Playwright Chromium（默认 headless shell 未安装）。使用宿主机系统 Chromium 仍受 `URLBlocklist=[\"*\"]` 阻断，故不签发新浏览器证据。
+- 城市规划：`audit/check.py` 再次得到 100 artifacts、87 receipt files、9/11、`release_authorized=false`；所有 `.mjs` 源文件通过 `node --check`。当前环境仅 Node 22.16.0，无 Node 24；`npm ci` 因 registry DNS `EAI_AGAIN` 超时，产生的部分 `node_modules` 已清理。随后 `npm test` 不具备依赖条件，未宣称通过。
+- Factory QA：四份真实 `qa-report.md` 均保留 FAIL；CAD / QUOTELAB / PCB 的旧 PDF 分别完成 6 / 6 / 3 页静态检查，城市规划 PDF 缺失。浏览器失败是宿主策略阻断，不是案例缺陷通过或被修复。
+
+## 4. M4 QA 与浏览器执行阻断
 
 四个 Factory Workspace 的 `fdecase qa` 均已运行。内容结构、Markdown 图片/链接、栅格图片、SVG 检查均完成；CAD / QUOTELAB / PCB 的现有 PDF 分别通过 6 / 6 / 3 页静态页面检查。城市规划没有 PDF，因此报告正确标记 PDF_MISSING。
 

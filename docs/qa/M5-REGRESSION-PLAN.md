@@ -110,7 +110,7 @@
 ## 8. M5 回归发现与修复
 
 - 发现 Factory HTML renderer 只复制 Markdown 图片，不复制本地普通链接。CAD 案例的 H-001 CSV 和 PCB Atlas 离线 HTML 原型在源工作区存在，但出版目录中会缺失，导致文章链接失效。
-- 已在 M5 分支扩展本地链接打包：保留 assets 相对路径、复制 CSV / HTML 等本地文件，并拒绝路径越界、缺失文件、符号链接和不支持的 URL scheme；新增覆盖下载文件、原型文件、缺失链接和路径穿越的测试。
+- 已在 M5 分支扩展本地链接打包：保留 assets 相对路径、复制 CSV / HTML 等本地文件，并拒绝路径越界、缺失文件、符号链接和不支持的 URL scheme；新增覆盖下载文件、原型文件、缺失链接、路径穿越、符号链接拒绝和不安全 URL 不生成可点击链接的测试。
 - 增加 FDE_CHROMIUM / CHROMIUM_PATH 可选环境变量，允许本地指定 Chromium 可执行文件；不绕过宿主机浏览器策略。
 - QUOTELAB 包发现根目录缺少后端 /readme 路由所需的 README.md，且浏览器验证脚本仍指向已不存在的 quote-v2/deps 目录。已准备独立补丁并在副本中验证，不覆盖 Personal Library 原始包。
 - 当前执行容器的 Chromium 企业策略为 URLBlocklist: ["*"]。即使指定系统 Chromium，访问 file:// 和本机 HTTP 仍返回 ERR_BLOCKED_BY_ADMINISTRATOR；不得通过删除或绕过该策略来伪造通过结果。

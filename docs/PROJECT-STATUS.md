@@ -137,19 +137,20 @@ M6 再选择一个新的代表性项目，验证 Factory 六阶段完整闭环�
 5. 每轮将完成项、未完成项、阻塞、证据路径和下一步写回 GitHub。
 6. 任何里程碑状态变化都同步更新本文件和 README；禁止只在聊天中宣布完成。
 
-## 9. 本地同步命令
+## 9. Codex 本地同步命令
 
-在 WSL 的仓库目录执行：
+当前远端执行分支包含 Codex 任务书提交，而 main 后续增加了项目状态同步文档；两条分支存在分叉。先检查本地工作区干净，再把 main 合并进执行分支：
 
 ```bash
 cd ~/projects/fde-case-factory
 git fetch origin --prune
 git switch codex/fresh-m5-rebuild 2>/dev/null || git switch --track -c codex/fresh-m5-rebuild origin/codex/fresh-m5-rebuild
-git merge --ff-only origin/main
+git status --short --branch
+git merge --no-edit origin/main
 git status --short --branch
 ```
 
-若 `git merge --ff-only origin/main` 因分支已产生独立提交而失败，不要强制重置或覆盖工作区；先检查 `git status`、`git log --oneline --graph --decorate -12` 和 `git diff origin/main...HEAD`，再决定安全合并方式。
+若工作区有未提交修改，先检查并妥善保存；若合并冲突，停止并逐项审查。禁止 `git reset --hard`、强制覆盖、强推或删除任务书提交。合并成功后，确认 `docs/PROJECT-STATUS.md`、`AGENTS.md`、README、PRD 和 M5 任务书均可读取。
 
 ---
 

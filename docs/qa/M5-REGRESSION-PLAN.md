@@ -118,3 +118,5 @@
 - 新增 QUOTELAB 证据口径修正补丁，明确区分字段送审占比与真实工时 / 响应时延。
 
 - CAD 本轮新增 18 项 API 检查，包含 SQLite 重启持久化；结果写入 M5 执行报告。
+
+- 新增 `scripts/m5/cad_api_smoke.py`，以标准库自动启动 CAD 本地服务并完成 18 项 API 回归；不依赖浏览器，可在 Windows / WSL / Linux 运行。

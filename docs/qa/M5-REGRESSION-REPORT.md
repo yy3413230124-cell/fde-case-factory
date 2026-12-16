@@ -191,3 +191,25 @@
 - 城市规划选址：仍需在 Node 24 环境完成依赖安装、API / sensitivity / 新几何核验、Factory PDF 出版与门禁；当前 Windows Node 为 v22.16.0，WSL Node 为 v26.14.0，均非计划要求 Node 24，且本轮未重跑该案例。
 - Factory CLI 的 `fdecase render pdf` / `fdecase qa` 四案例出版门禁尚未在真实 Chromium 环境重跑；本轮新增的是三案例产品自身的真实浏览器回归与独立验收证据，不替代 Factory 出版 QA。
 - 因此三案例可分别签收，**但 M5 整体仍保持 PARTIAL，不进入 M6**。
+
+## 9. 2026-12-16 城市规划选址独立静态复核补充
+
+本节记录在独立容器中对 Personal Library 原始工程 ZIP 的再次核验。ZIP 解压到隔离工作副本执行，原始 Library 文件未修改。
+
+- **输入完整性：**`城市规划选址-工程与验证.zip`，72,929,843 B；SHA-256 `bf2e23991233915e355a02999fb31fe30fa3f8bc8c7659facea082b154f2149a`；`unzip -t` 全部 CRC PASS。
+- **发布审计：**`python audit/check.py` PASS；100 artifacts、87 receipt files；门禁仍为 9/11，`release_authorized=false`。
+- **失败注入：**`python audit/replay_checks.py` PASS。临时恢复工作区 62 commits、worktree clean；错误门禁计数、非法 evidence reference、被修改的 receipt、缺失 PNG 均被拒绝；临时副本的计数刷新仍保持 9/11，没有改变源包。
+- **几何独立复算：**`python tests/geometry.py evidence/v1/api.json` PASS；24 行、72 项 hard checks；最大距离差 0.000486598 m，最大面积差 0.000469031 m²。**输入仍是包内历史 `evidence/v1/api.json`，不是本轮新 Node API 输出。**
+- **文章构建：**在第二个隔离副本执行 `python case/build_article.py`，`case/index.html` 构建前后 SHA-256 均为 `b8e26464c490ed3b9d2b5decaa8fc49bde47e580d3c3fd25a44a9f25f38e2121`；重建后 `audit/check.py` 仍 PASS。
+- **静态语法：**Python compileall PASS；7 个 `.mjs` 文件在 Node 22.16.0 下 `node --check` PASS，仅证明语法可解析，不替代 Node 24 运行验收。
+
+### 本轮仍无法关闭的运行阻断
+
+- 当前容器没有 Node 24，只有 Node 22.16.0；案例 README 明确要求 Node 24。
+- `npm ci --offline --no-audit --no-fund` 因 `ENOTCACHED` 失败，缺少 `wkt-parser@1.9.0`；在线探测 `registry.npmjs.org` 时 DNS 无法解析。
+- Chromium 托管策略仍为 `URLBlocklist=["*"]`，不能通过删除策略或其他方式绕过；因此本轮不执行 Factory PDF / 浏览器 QA。
+- 未生成新的 Node API 输出，故不把历史几何复算提升为本轮 API / sensitivity / 新几何验收。
+
+机器可读结果：[M5-CITY-STATIC-AUDIT-2026-12-16.json](evidence/M5-CITY-STATIC-AUDIT-2026-12-16.json)。
+
+**结论：**本轮补强了城市规划源包完整性、Python 审计、失败注入、历史输出几何复算和文章 HTML 可重复构建证据；Node 24 / npm / 新 API 与 sensitivity / 新几何 / Factory PDF 和浏览器 QA 仍未完成，M5 保持 PARTIAL。

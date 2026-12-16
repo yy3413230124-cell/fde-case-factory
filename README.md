@@ -60,11 +60,11 @@ FDE Case Factory 是 FDE 教学案例的本地优先、文件驱动生产系统�
 | M1 Workspace / CLI / 文件审计 / 状态与恢复 | 已完成 |
 | M2 策划与视觉任务管理 | 已完成 |
 | M3 Markdown → HTML / PDF 数字出版 | 已完成 |
-| M4 出版质量引擎 | 独立验收 PASS；Windows / Ubuntu 双平台 CI 通过，PR #21 待合并 |
-| M5 历史案例回归验证 | 未开始 |
-| M6 V1.0 完整生产验证 | 未开始 |
+| M4 出版质量引擎 | 已合并；独立验收 PASS，Windows / Ubuntu 双平台 CI 通过 |
+| M5 四案例全新制作与 Factory 端到端生产验证 | Issue #25 已建立；等待 Codex 提交可核验的新制作成果；历史成品禁止复用 |
+| M6 V1.0 完整生产验证 | 未开始；须在 M5 四案例完成人类最终验收后进入 |
 
-
+整体状态和跨 Agent 接手要求见 [docs/PROJECT-STATUS.md](docs/PROJECT-STATUS.md)。
 
 ## CLI（当前已实现）
 

@@ -2,9 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from typer.testing import CliRunner
-
 import pytest
+from typer.testing import CliRunner
 
 from fdecase.cli import app
 from fdecase.publishing.renderer import _launch_chromium, render_html, render_pdf

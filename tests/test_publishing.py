@@ -4,6 +4,8 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
+import pytest
+
 from fdecase.cli import app
 from fdecase.publishing.renderer import _launch_chromium, render_html, render_pdf
 from fdecase.workspace import WorkspaceError, create_workspace
@@ -195,3 +197,37 @@ def test_launch_chromium_uses_host_executable_when_configured(monkeypatch) -> No
 
     monkeypatch.delenv("FDE_CHROMIUM")
     assert _launch_chromium(fake) == {"executable_path": "/usr/bin/chromium"}
+
+
+def test_render_html_rejects_symlink_local_links(tmp_path: Path) -> None:
+    workspace = create_workspace(tmp_path / "case", "symlink-link", "Symlink Link", "technical")
+    outside = tmp_path / "outside.csv"
+    outside.write_text("private,data\\n", encoding="utf-8")
+    link = workspace / "assets" / "downloads" / "outside.csv"
+    link.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        link.symlink_to(outside)
+    except (OSError, NotImplementedError) as error:
+        pytest.skip(f"symlink creation is unavailable on this host: {error}")
+    (workspace / "article.md").write_text(
+        "# Symlink link\\n\\n[Download](assets/downloads/outside.csv)\\n",
+        encoding="utf-8",
+    )
+    try:
+        render_html(workspace)
+    except WorkspaceError as error:
+        assert "Symbolic-link local assets are not supported" in str(error)
+    else:
+        raise AssertionError("Renderer accepted a symlink local link")
+
+
+def test_render_html_does_not_emit_unsupported_url_schemes(tmp_path: Path) -> None:
+    workspace = create_workspace(tmp_path / "case", "unsafe-scheme", "Unsafe Scheme", "technical")
+    (workspace / "article.md").write_text(
+        "# Unsafe scheme\\n\\n[Run](javascript:alert(1))\\n",
+        encoding="utf-8",
+    )
+    output = render_html(workspace)
+    html = output.read_text(encoding="utf-8")
+    assert 'href="javascript:' not in html
+    assert "[Run](javascript:alert(1))" in html  # unsafe URL is rendered as plain text, not a link
